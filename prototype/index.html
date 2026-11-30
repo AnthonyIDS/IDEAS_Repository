@@ -159,8 +159,9 @@ body.resizing { cursor: ew-resize; user-select: none; }
 .snip-steps li.done .dot { background: var(--ok); border-color: var(--ok); color: #04210f; font-size: 0; }
 .snip-steps li.done .dot::after { content: "✓"; font-size: 0.75rem; }
 #snipActions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-#snipActions #applySnippet { grid-column: 1 / -1; justify-content: center; padding: 11px; font-size: 0.98rem; }
-#snipActions button:not(#applySnippet) { justify-content: center; font-size: 0.84rem; padding: 7px 8px; }
+#snipActions #applySnippet, #snipActions #insertSnippet { grid-column: 1 / -1; justify-content: center; padding: 11px; font-size: 0.98rem; }
+#snipActions #insertSnippet { padding: 8px; font-size: 0.9rem; border-color: rgba(79, 216, 255, 0.45); }
+#snipActions button:not(#applySnippet):not(#insertSnippet) { justify-content: center; font-size: 0.84rem; padding: 7px 8px; }
 .snip-tip { margin: 0; font-size: 0.84rem; padding: 9px 12px; border-radius: 10px; background: rgba(242, 181, 44, 0.08); border: 1px solid rgba(242, 181, 44, 0.3); color: #f6deab; }
 .snip-tip code { font-family: var(--font-code); background: rgba(0, 0, 0, 0.3); padding: 0 5px; border-radius: 4px; font-size: 0.92em; color: #fff; }
 .section-label { margin: 0; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted); font-weight: 700; }
@@ -389,6 +390,7 @@ body.resizing { cursor: ew-resize; user-select: none; }
           </ul>
           <div id="snipActions">
             <button class="primary" id="applySnippet" type="button" disabled>✦ Apply snippet</button>
+            <button id="insertSnippet" type="button" disabled title="Click in the page where the design should go, then select this to add it with placeholder text you can type over">⤓ Insert placeholder at cursor</button>
             <button id="undoSnippet" type="button" disabled>↶ Undo</button>
             <button id="clearSnippets" type="button" disabled>Remove all</button>
             <button id="unsnip" type="button" disabled title="Highlight any part of the Preview (or click inside a snippet), then select this to remove its formatting">Make basic text</button>
@@ -404,7 +406,7 @@ body.resizing { cursor: ew-resize; user-select: none; }
             <span id="snipFilterCount" role="status" aria-live="polite"></span>
           </div>
           <div class="snip-variants" id="snipVariants" role="radiogroup" aria-label="Snippet design" hidden></div>
-          <p class="snip-note" id="snipNote">Click into the page to fix wording directly. To take a snippet off, click inside it and select <strong>Make basic text</strong>. <a href="../html-code.html" target="_blank" rel="noopener">See all snippets ↗</a></p>
+          <p class="snip-note" id="snipNote">No text to restyle yet? Click where the design should go and select <strong>Insert placeholder at cursor</strong>, then type over the [bracketed] words. Click into the page to fix wording directly. To take a snippet off, click inside it and select <strong>Make basic text</strong>. <a href="../html-code.html" target="_blank" rel="noopener">See all snippets ↗</a></p>
         </div>
       </aside>
 
@@ -1191,6 +1193,7 @@ This assignment is worth 50 points. Review the rubric attached below before you 
   let library = [];
   let savedRange = null;
   let lastCaret = null; // where the cursor last was in the Preview, for Make basic text
+  let caretAt = null; // the same spot as a range, for Insert placeholder at cursor
   let selected = -1;
   const BLOCK = 'p,h1,h2,h3,h4,h5,h6,ul,ol,table,details,blockquote,hr,pre';
   const clean = s => (s || '').replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
@@ -1262,6 +1265,7 @@ This assignment is worth 50 points. Review the rubric attached below before you 
 
   // Short directions for snippets whose text format isn't obvious, matched to the category name.
   const SNIP_TIPS = [
+    [/request activity/i, 'Start with a heading for the title. Describe each option as <code>Option: when to choose it</code>, then put one request per line ending in its option, like <code>Find a peer-reviewed article (Library database)</code>. Words after it become the feedback.'],
     [/quick check/i, 'Highlight the question and its answers. End the correct answer with <code>*</code>, like <code>Check reliable sources *</code>.'],
     [/true\s*\/\s*false/i, 'Put each statement on its own line ending in <code>(True)</code> or <code>(False)</code>. Words after it become the feedback.'],
     [/flashcard/i, 'Write one card per line as <code>Term: definition</code>, or give each card a heading with its answer below.'],
@@ -1374,6 +1378,7 @@ This assignment is worth 50 points. Review the rubric attached below before you 
     $('snipHighlighted').textContent = blocks.length ? `Highlighted: ${blocks.length} ${blocks.length === 1 ? 'block' : 'blocks'} of text` : 'Highlight text in the Preview';
     $('stepDesign').classList.toggle('done', selected >= 0);
     $('applySnippet').disabled = selected < 0 || !code.value || !blocks.length;
+    $('insertSnippet').disabled = selected < 0 || !(inCodeView() || !code.value || cursorRange());
     $('undoSnippet').disabled = manualHtml !== null ? !history.length : !ops.length;
     $('clearSnippets').disabled = manualHtml !== null || !ops.length;
     $('unsnip').disabled = !code.value || !basicTargets();
@@ -1391,7 +1396,7 @@ This assignment is worth 50 points. Review the rubric attached below before you 
     if (sel && sel.rangeCount && !sel.isCollapsed && preview.contains(sel.getRangeAt(0).commonAncestorContainer)) {
       savedRange = sel.getRangeAt(0).cloneRange();
     }
-    if (sel && sel.rangeCount && preview.contains(sel.anchorNode)) lastCaret = sel.anchorNode;
+    if (sel && sel.rangeCount && preview.contains(sel.anchorNode)) { lastCaret = sel.anchorNode; caretAt = sel.getRangeAt(0).cloneRange(); }
     clearTimeout(updateSnipButtons.t);
     updateSnipButtons.t = setTimeout(updateSnipButtons, 60);
   });
@@ -1759,6 +1764,168 @@ This assignment is worth 50 points. Review the rubric attached below before you 
       }
     }
 
+    // Request Activity: one request per line ending in the option that fits it in brackets, like
+    // "Find a peer-reviewed article (Library database)". Words after it become the feedback. Lines like
+    // "Library database: when you need scholarly sources" before the requests describe the options, and a
+    // "Takeaway:" or "Directions:" line fills those parts. Builds one card per request, with Previous/Next links.
+    const reqCards = Array.from(root.querySelectorAll('section')).filter(s => s.querySelector('details'));
+    if (reqCards.length && /Request \d+ of \d+/.test(root.textContent)) {
+      const head = blocks[0] && isHeading(blocks[0]) && blocks.length > 1 ? plain(blocks[0]) : '';
+      const lines = textLines(head ? blocks.slice(1) : blocks);
+      const defs = [], reqs = [];
+      let takeaway = '', directions = '';
+      lines.forEach(line => {
+        let m;
+        if ((m = line.match(/^takeaway\s*:\s*(.+)$/i))) takeaway = m[1];
+        else if ((m = line.match(/^directions?\s*:\s*(.+)$/i))) directions = m[1];
+        else if ((m = line.match(/^(.*?\S)\s*[([]\s*([^()[\]]{1,40}?)\s*[)\]]\s*[.:\-–—]?\s*(.*)$/)) && (!defs.length || defs.some(d => d.name.toLowerCase() === m[2].toLowerCase()))) reqs.push({ text: m[1], pick: m[2], why: m[3] });
+        else if (!reqs.length && (m = line.match(/^([^:]{1,40}):\s+(.+)$/))) defs.push({ name: m[1], about: m[2] });
+        else reqs.push({ text: line, pick: '', why: '' });
+      });
+      const names = defs.map(d => d.name);
+      reqs.forEach(r => { if (r.pick && !names.some(n => n.toLowerCase() === r.pick.toLowerCase())) names.push(r.pick); });
+      ['[Option A]', '[Option B]'].forEach(n => { if (names.length < 2) names.push(n); });
+      let unmarked = 0;
+      reqs.forEach(r => { r.pick = r.pick ? names.find(n => n.toLowerCase() === r.pick.toLowerCase()) : (unmarked++, names[0]); });
+      const n = reqs.length;
+      // Take out a sample part along with the line break before it.
+      const drop = el => { const w = el.previousSibling; if (w && w.nodeType === 3 && !w.nodeValue.trim()) w.remove(); el.remove(); };
+      if (!n) { if (head) setText(root.querySelector('h3') || root, head); return { nodes: [root] }; }
+      const WORDS = ['', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'TEN'];
+      const word = WORDS[n] || String(n);
+      // IDs come from the content, so they stay the same each time the page rebuilds but differ between activities.
+      let hash = 0;
+      for (const ch of head + lines.join('|')) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+      const uid = 'request-activity-' + hash.toString(36);
+      const id = i => `${uid}-${i}`;
+
+      const [intro, optionsBox] = Array.from(root.children);
+      const title = intro && intro.querySelector('h3');
+      if (title && head) title.textContent = head;
+      const kicker = intro && intro.querySelector('p');
+      if (kicker && /REQUESTS?/.test(kicker.textContent)) kicker.textContent = n === 1 ? 'SORT ONE REQUEST' : `SORT ${word} REQUESTS`;
+      // What each option means.
+      const optLines = optionsBox ? Array.from(optionsBox.children).filter(p => p.querySelector('strong')) : [];
+      if (optLines.length) {
+        const made = names.map((name, i) => {
+          const p = optLines[Math.min(i === names.length - 1 ? optLines.length - 1 : 0, optLines.length - 1)].cloneNode(true);
+          const strong = p.querySelector('strong');
+          strong.textContent = name + ':';
+          while (strong.nextSibling) strong.nextSibling.remove();
+          const def = defs.find(d => d.name === name);
+          p.appendChild(document.createTextNode(' ' + (def ? def.about : `[Describe when students should choose ${name}.]`)));
+          return p;
+        });
+        made.forEach(p => { optionsBox.insertBefore(p, optLines[0]); optionsBox.insertBefore(document.createTextNode('\n    '), optLines[0]); });
+        optLines.forEach(drop);
+      }
+      // Numbered jump links.
+      const jump = root.querySelector('nav');
+      const jumpTpl = jump && jump.querySelector('a');
+      if (jumpTpl) {
+        jump.textContent = '';
+        reqs.forEach((r, i) => {
+          const a = jumpTpl.cloneNode(false);
+          a.setAttribute('href', '#' + id(i + 1));
+          a.setAttribute('aria-label', `Go to Request ${i + 1} of ${n}`);
+          a.textContent = String(i + 1);
+          jump.append(a, ' ');
+        });
+      }
+      // One card per request, with a choice for each option.
+      const mid = reqCards[1] || reqCards[0], last = reqCards[reqCards.length - 1];
+      const navLinks = s => Array.from(s.querySelectorAll('nav a'));
+      const firstNext = navLinks(reqCards[0]).pop(), prevTpl = navLinks(mid)[0], nextTpl = navLinks(mid).pop(), restartTpl = navLinks(last).pop();
+      const choices = Array.from(mid.querySelectorAll('details'));
+      const goodTpl = choices.find(d => /good choice/i.test(d.textContent)) || choices[0];
+      const weakTpl = choices.find(d => d !== goodTpl) || goodTpl;
+      const navLink = (tpl, href, label) => { const a = tpl.cloneNode(true); a.setAttribute('href', '#' + href); a.setAttribute('aria-label', label); return a; };
+      const cards = reqs.map((r, k) => {
+        const i = k + 1;
+        const s = mid.cloneNode(true);
+        s.id = id(i);
+        s.setAttribute('aria-labelledby', id(i) + '-heading');
+        const h = s.querySelector('h4');
+        h.id = id(i) + '-heading';
+        h.textContent = `Request ${i} of ${n}`;
+        if (h.nextElementSibling) h.nextElementSibling.textContent = r.text;
+        const old = Array.from(s.querySelectorAll('details'));
+        names.forEach(name => {
+          const right = name === r.pick;
+          const d = (right ? goodTpl : weakTpl).cloneNode(true);
+          const sum = d.querySelector('summary');
+          sum.textContent = name;
+          sum.setAttribute('aria-label', `Request ${i}: ${name}. Show feedback.`);
+          const fb = Array.from(d.querySelectorAll('div > p')).pop();
+          if (fb) fb.textContent = right ? (r.why || `[Explain why ${name} is the better choice for Request ${i}.]`) : `[Explain why ${name} is less suitable for Request ${i}.]`;
+          old[0].parentNode.insertBefore(d, old[0]);
+          old[0].parentNode.insertBefore(document.createTextNode('\n        '), old[0]);
+        });
+        old.forEach(drop);
+        const foot = Array.from(s.children).pop();
+        const count = foot && foot.querySelector('p');
+        if (count) count.textContent = `REQUEST ${i} OF ${n}`;
+        const nav = foot && foot.querySelector('nav');
+        if (nav) {
+          nav.setAttribute('aria-label', `Request ${i} navigation`);
+          nav.textContent = '';
+          const links = [];
+          if (i > 1 && prevTpl) links.push(navLink(prevTpl, id(i - 1), `Previous Request: Request ${i - 1} of ${n}`));
+          if (i === 1 && n > 1 && firstNext) links.push(navLink(firstNext, id(2), `Next Request: Request 2 of ${n}`));
+          else if (i > 1 && i < n && nextTpl) links.push(navLink(nextTpl, id(i + 1), `Next Request: Request ${i + 1} of ${n}`));
+          else if (i === n && n > 1 && restartTpl) links.push(navLink(restartTpl, id(1), `Back to Start: Request 1 of ${n}`));
+          links.forEach((a, j) => { if (j) nav.append(' '); nav.append(a); });
+          if (!links.length) nav.remove();
+        }
+        return s;
+      });
+      const win = reqCards[0].parentNode;
+      if (win.id) win.id = uid + '-window';
+      if (win.hasAttribute('aria-label')) win.setAttribute('aria-label', 'Request activity cards');
+      cards.forEach(c => { win.insertBefore(c, reqCards[0]); win.insertBefore(document.createTextNode('\n    '), reqCards[0]); });
+      reqCards.forEach(drop);
+      // The review lists each request under the option that fits it.
+      const review = Array.from(root.querySelectorAll('details')).find(d => !win.contains(d));
+      if (review) {
+        if (review.id) review.id = uid + '-review';
+        const rh = review.querySelector('h4');
+        if (rh) { rh.id = uid + '-review-heading'; rh.textContent = n === 1 ? 'Your request, sorted.' : `Your ${word.toLowerCase()} requests, sorted.`; }
+        const cols = Array.from(review.querySelectorAll('h5')).map(h5 => h5.parentNode);
+        if (cols.length) {
+          const short = t => (t.length > 60 ? t.slice(0, 57).replace(/\s+\S*$/, '') + '…' : t);
+          const made = names.map(name => {
+            const col = cols[0].cloneNode(true);
+            col.querySelector('h5').textContent = name;
+            const ul = col.querySelector('ul');
+            const liTpl = ul && ul.querySelector('li');
+            if (ul && liTpl) {
+              ul.textContent = '';
+              const mine = reqs.map((r, k) => [r, k + 1]).filter(([r]) => r.pick === name);
+              (mine.length ? mine : [[{ text: 'None in this set' }, 0]]).forEach(([r, i]) => {
+                const li = liTpl.cloneNode(false);
+                li.textContent = i ? `Request ${i}: ${short(r.text)}` : r.text;
+                ul.append('\n                    ', li);
+              });
+              ul.append('\n                ');
+            }
+            return col;
+          });
+          made.forEach(c => { cols[0].parentNode.insertBefore(c, cols[0]); cols[0].parentNode.insertBefore(document.createTextNode('\n            '), cols[0]); });
+          cols.forEach(drop);
+        }
+        const tk = Array.from(review.querySelectorAll('p')).find(p => /^Takeaway:/.test(clean(p.textContent)));
+        if (tk && takeaway) { const st = tk.querySelector('strong'); while (st && st.nextSibling) st.nextSibling.remove(); tk.append(' ' + takeaway); }
+      }
+      if (directions) {
+        const dp = Array.from(root.querySelectorAll('p')).find(p => /\[Add any course-specific directions/.test(p.textContent));
+        if (dp) dp.textContent = dp.textContent.replace(/\[Add any course-specific directions[^\]]*\]/, directions);
+      }
+      const notes = [];
+      if (unmarked) notes.push(`${unmarked} request(s) had no option, so they were set to ${names[0]}. End each request with the option in brackets.`);
+      if (names.some(x => /^\[/.test(x))) notes.push('Replace the [Option] names with your own.');
+      return { nodes: [root], note: notes.join(' ') };
+    }
+
     // Flashcards: "Term: definition" lines (or a heading per card with its answer below) become cards.
     if (summaries.some(s => /^Card\s+\d+\b/i.test(s))) {
       const tpls = Array.from(root.querySelectorAll('details'));
@@ -2077,6 +2244,85 @@ This assignment is worth 50 points. Review the rubric attached below before you 
     if (sel) sel.removeAllRanges();
     say(`Applied “${snip.name}”. ${op.note || 'Undo removes it.'}`);
   });
+  // Insert placeholder at cursor: the chosen design goes in as it is on the HTML Code page, with its
+  // [bracketed] sample words, where the cursor is. Its first placeholder is highlighted so typing replaces it.
+  function inCodeView() { return !$('codeWrap').hidden && $('previewWrap').hidden; }
+  function cursorRange() {
+    const sel = window.getSelection();
+    if (sel && sel.rangeCount && preview.contains(sel.getRangeAt(0).startContainer)) return sel.getRangeAt(0);
+    return caretAt && preview.contains(caretAt.startContainer) ? caretAt : null;
+  }
+  const INLINE = /^(SPAN|A|STRONG|B|EM|I|IMG|CODE)$/;
+  $('insertSnippet').addEventListener('click', () => {
+    const snip = library[selected];
+    if (!snip) { say('Pick a design first.'); return; }
+    // In the HTML view, the code goes in at the text cursor.
+    if (inCodeView()) {
+      const s = code.selectionStart, e = code.selectionEnd;
+      const before = code.value.slice(0, s), gap = !s || /\n\s*$/.test(before) || INLINE.test((parse(snip.html).firstElementChild || {}).tagName || '') ? '' : '\n';
+      code.focus();
+      code.setRangeText(gap + snip.html + '\n', s, e, 'end');
+      code.dispatchEvent(new Event('input'));
+      const at = code.value.indexOf('[', s);
+      const end = at >= 0 ? code.value.indexOf(']', at) : -1;
+      if (at >= 0 && end > at && end < s + gap.length + snip.html.length) code.setSelectionRange(at, end + 1);
+      say(`Inserted “${snip.name}” with placeholder text. Replace the [bracketed] words with your own.`);
+      return;
+    }
+    const empty = !code.value;
+    const range = cursorRange();
+    if (!range && !empty) { say('Click in the page where the design should go first.'); return; }
+    history.push(manualHtml !== null ? manualHtml : code.value);
+    const nodes = Array.from(parse(snip.html).childNodes).filter(n => n.nodeType === 1);
+    const put = (n, parent, ref) => { parent.insertBefore(n, ref); parent.insertBefore(document.createTextNode('\n'), ref); };
+    if (empty) {
+      preview.innerHTML = '';
+      preview.contentEditable = 'true';
+      nodes.forEach(n => put(n, preview, null));
+    } else if (nodes.length === 1 && INLINE.test(nodes[0].tagName)) {
+      // A small inline design, like an emoji, goes right at the cursor.
+      const r = range.cloneRange();
+      r.collapse(true);
+      r.insertNode(document.createTextNode(' '));
+      r.insertNode(nodes[0]);
+    } else {
+      // A block design goes after the line, list or box the cursor is in. An empty line is replaced.
+      const node = range.endContainer;
+      const el = node.nodeType === 1 ? node : node.parentElement;
+      let box = null;
+      for (let n = el; n && n !== preview; n = n.parentElement) if (n.matches('div[style], blockquote') && !isTemplateCard(n)) { box = n; break; }
+      let spot = el === preview ? (preview.childNodes[range.endOffset] || null) : (widgetOf(el) || box || el.closest(BLOCK));
+      if (spot && spot !== preview && !preview.contains(spot)) spot = null;
+      if (el === preview) nodes.forEach(n => put(n, preview, spot));
+      else if (!spot || spot === preview) nodes.forEach(n => put(n, preview, null));
+      else {
+        const emptyLine = spot.tagName === 'P' && !clean(spot.textContent) && !spot.querySelector('img');
+        const ref = spot.nextSibling;
+        spot.parentNode.insertBefore(document.createTextNode('\n'), ref);
+        nodes.forEach(n => put(n, spot.parentNode, ref));
+        if (emptyLine) spot.remove();
+      }
+    }
+    // Highlight the first [placeholder] so typing replaces it.
+    const walker = document.createTreeWalker(nodes[0].parentNode || preview, NodeFilter.SHOW_TEXT);
+    let first = null;
+    for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+      if (!nodes.some(n => n === t || n.contains(t))) continue;
+      const m = t.nodeValue.match(/\[[^\]]+\]/);
+      if (m) { first = [t, m.index, m.index + m[0].length]; break; }
+    }
+    savedRange = null;
+    setManual(serialize(preview));
+    const sel = window.getSelection();
+    if (first && sel) {
+      const r = document.createRange();
+      r.setStart(first[0], first[1]); r.setEnd(first[0], first[2]);
+      preview.focus();
+      sel.removeAllRanges(); sel.addRange(r);
+      (first[0].parentElement || preview).scrollIntoView({ block: 'center', behavior: 'smooth' });
+    } else if (nodes[0] && nodes[0].scrollIntoView) nodes[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
+    say(first ? `Inserted “${snip.name}”. Its first placeholder is highlighted: type to replace it, then fill in the other [bracketed] words.` : `Inserted “${snip.name}”. Edit its sample wording to fit.`);
+  });
   $('undoSnippet').addEventListener('click', () => {
     if (manualHtml !== null) {
       const prev = history.pop();
@@ -2213,6 +2459,7 @@ This assignment is worth 50 points. Review the rubric attached below before you 
     $('previewWrap').hidden = edit && codeHere;
     src.hidden = !edit && codeHere;
     wrap.hidden = !codeHere;
+    updateSnipButtons();
     try { localStorage.setItem('t2tp-tab', views.tab); localStorage.setItem('t2tp-views', JSON.stringify({ src: views.src, edit: views.edit })); } catch (e) {}
     window.scrollTo({ top: 0 });
   }
