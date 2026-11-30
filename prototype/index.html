@@ -218,6 +218,10 @@ body.resizing { cursor: ew-resize; user-select: none; }
 #preview .ic-Table--hover-row tbody tr:hover { background-color: #e6eef5; }
 #preview ::selection { background: #b9ecff; color: #0b1a2a; }
 #preview button { all: revert; }
+/* Request Activity cards slide one at a time in Canvas. Here they are stacked, so every request can be seen and edited.
+   This only changes the Preview; the Canvas HTML keeps its one-at-a-time layout. */
+#preview div[role="region"][id$="-window"] { flex-wrap: wrap !important; overflow: visible !important; }
+#preview div[role="region"][id$="-window"] > section + section { border-top: 6px solid #d7e2ec; }
 #preview[contenteditable="true"] { cursor: text; }
 #preview[contenteditable="true"]:focus { outline: none; box-shadow: inset 0 0 0 3px rgba(79, 216, 255, 0.55); }
 /* A banner still waiting for its image address shows as a dashed box with its alt text. */
