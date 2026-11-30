@@ -309,6 +309,7 @@
       <button class="nav-button" type="button" onclick="showPage('banners', this)">Banners</button>
        <button class="nav-button" type="button" onclick="showPage('clickable-info-icon', this)">ⓘ Clickable Info Icon</button>
       <button class="nav-button" type="button" onclick="showPage('quick-check', this)">✅ Quick Check Quiz</button>
+      <button class="nav-button" type="button" onclick="showPage('request-activity', this)">Request Activity</button>
       <button class="nav-button" type="button" onclick="showPage('flashcards', this)">🗂️ Flashcards</button>
       <button class="nav-button" type="button" onclick="showPage('true-false-challenge', this)">✅ True / False Challenge</button>
      
@@ -2969,6 +2970,272 @@
 </section>
 
     
+
+    <section id="request-activity" class="snippet-page">
+      <h2 class="snippet-title">Request Activity</h2>
+      <h3>One Request at a Time — Three-Request Template</h3>
+      <p>A reusable Canvas self-check with three requests, two choices per request, expandable feedback, and Previous Request / Next Request navigation. Based on the version edited in Canvas.</p>
+      <ol>
+        <li>Replace the bracketed activity title, requests, option labels, descriptions, feedback, review labels, takeaway, and optional directions. Update the option names in the <code>aria-label</code> text too.</li>
+        <li>The sample answer pattern is <strong>Option A, Option B, Option A</strong>. If your answers differ, update each option’s feedback text and background color, and move its request to the correct review list.</li>
+        <li>Keep each <code>id</code> and its matching <code>href</code> or <code>aria-labelledby</code> together. If you paste multiple copies into one Canvas page, give each copy its own ID prefix.</li>
+        <li>Paste the HTML into a Canvas Page, save, and check Student View. If the card shifts after resizing or rotating the screen, select a numbered request to re-center it.</li>
+      </ol>
+      <p>Uses standard HTML and inline styles; no scripts or outside hosting are needed for the activity. All three requests remain available in reading order to screen readers. This is practice only; it does not save answers or calculate a grade.</p>
+      <p class="preview-label">Preview</p>
+      <div class="preview-box">
+<!-- Replace all bracketed placeholders before using this activity.
+Keep the IDs and matching href/aria-labelledby values together.
+This template uses Option A for Requests 1 and 3 and Option B for Request 2.
+If you change the intended choices, update the feedback, colors, and review lists.
+For more than one copy on the same Canvas page, use a different ID prefix for each copy.
+-->
+<div style="font-family: Arial, sans-serif; color: #17324d; line-height: 1.6;">
+<div style="padding: 24px; border-radius: 13px 13px 0 0; border-bottom: 4px solid #f2a900; background: #00406e; color: #ffffff;">
+    <p style="margin: 0 0 12px; font-size: 13px;">SORT THREE REQUESTS</p>
+    <h3 style="margin: 0 0 12px; color: #ffffff; font-family: Georgia, serif; font-size: 28px; line-height: 1.25;">[Activity Title]</h3>
+    <p style="margin: 0;">Choose an option, read the feedback, then use <strong>Next Request</strong> to move on.</p>
+</div>
+<div style="padding: 20px 24px; background: #f7fafc; border-bottom: 1px solid #b7cbdc;">
+    <p style="margin: 0 0 8px;"><strong style="color: #00406e;">[Option A]:</strong> [Describe when students should choose Option A.]</p>
+    <p style="margin: 0 0 14px;"><strong style="color: #00406e;">[Option B]:</strong> [Describe when students should choose Option B.]</p>
+    <p style="margin: 0; font-size: 14px;">Keyboard: Tab to a choice, then press Enter or Space for feedback. Use Enter to activate the Previous and Next navigation buttons.</p>
+</div>
+<nav style="display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; border-bottom: 1px solid #b7cbdc; background: #ffffff;" aria-label="Jump to a request"><a style="display: inline-block; padding: 10px 14px; border-radius: 6px; background: #f7fafc; color: #00406e; text-decoration: underline; border: 1px solid #72899c;" href="#three-request-template-1" aria-label="Go to Request 1 of 3">1</a> <a style="display: inline-block; padding: 10px 14px; border-radius: 6px; background: #f7fafc; color: #00406e; text-decoration: underline; border: 1px solid #72899c;" href="#three-request-template-2" aria-label="Go to Request 2 of 3">2</a> <a style="display: inline-block; padding: 10px 14px; border-radius: 6px; background: #f7fafc; color: #00406e; text-decoration: underline; border: 1px solid #72899c;" href="#three-request-template-3" aria-label="Go to Request 3 of 3">3</a> </nav>
+<div id="three-request-template-window" style="display: flex; flex-wrap: nowrap; align-items: stretch; width: 100%; max-width: 100%; overflow: hidden;" role="region" aria-label="Three-request activity cards">
+    <section id="three-request-template-1" style="display: flex; flex-direction: column; flex: 0 0 100%; width: 100%; min-width: 100%; max-width: 100%; background: #ffffff; color: #17324d;" aria-labelledby="three-request-template-heading-1">
+        <div style="padding: 24px;">
+            <h4 id="three-request-template-heading-1" style="margin: 0 0 16px; color: #00406e; font-size: 16px;">Request 1 of 3</h4>
+            <p style="margin: 0 0 18px; font-family: Georgia, serif; font-size: 24px; line-height: 1.45;">[Enter request 1 or a short scenario here.]</p>
+            <p style="margin: 0; font-size: 15px;"><strong>Which option fits best?</strong> Open your choice to read the feedback.</p>
+        </div>
+        <details style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; background: #f7fafc; color: #17324d;">
+            <summary style="padding: 16px 24px; cursor: pointer; color: #00406e;" aria-label="Request 1: [Option A]. Show feedback.">[Option A]</summary>
+            <div style="padding: 16px 24px; background: #edf7f1; color: #17324d;">
+                <p style="margin: 0 0 8px;"><strong>Good choice.</strong></p>
+                <p style="margin: 0;">[Explain why Option A is the better choice for Request 1.]</p>
+            </div>
+        </details>
+        <details style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; background: #f7fafc; color: #17324d;">
+            <summary style="padding: 16px 24px; cursor: pointer; color: #00406e;" aria-label="Request 1: [Option B]. Show feedback.">[Option B]</summary>
+            <div style="padding: 16px 24px; background: #fff6e5; color: #17324d;">
+                <p style="margin: 0 0 8px;"><strong>Consider the other option.</strong></p>
+                <p style="margin: 0;">[Explain why Option B is less suitable for Request 1.]</p>
+            </div>
+        </details>
+        <div style="margin-top: auto; padding: 22px 24px 26px; border-top: 1px solid #d7e2ec; background: #f7fafc;">
+            <p style="margin: 0 0 10px; color: #435d72; font-size: 12px;">REQUEST 1 OF 3</p>
+            <nav style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px;" aria-label="Request 1 navigation"><a style="display: flex; align-items: center; justify-content: center; gap: 12px; flex: 0 1 280px; margin-left: auto; min-width: 0px; min-height: 58px; padding: 14px 20px; border-radius: 12px; background: #00406e; color: #ffffff; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; outline-offset: 3px; border: 1px solid #00406e;" href="#three-request-template-2" aria-label="Next Request: Request 2 of 3"><span>Next Request</span> <span style="display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); color: #ffffff; font-size: 20px; line-height: 1;" aria-hidden="true">&rarr;</span></a></nav>
+        </div>
+    </section>
+    <section id="three-request-template-2" style="display: flex; flex-direction: column; flex: 0 0 100%; width: 100%; min-width: 100%; max-width: 100%; background: #ffffff; color: #17324d;" aria-labelledby="three-request-template-heading-2">
+        <div style="padding: 24px;">
+            <h4 id="three-request-template-heading-2" style="margin: 0 0 16px; color: #00406e; font-size: 16px;">Request 2 of 3</h4>
+            <p style="margin: 0 0 18px; font-family: Georgia, serif; font-size: 24px; line-height: 1.45;">[Enter request 2 or a short scenario here.]</p>
+            <p style="margin: 0; font-size: 15px;"><strong>Which option fits best?</strong> Open your choice to read the feedback.</p>
+        </div>
+        <details style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; background: #f7fafc; color: #17324d;">
+            <summary style="padding: 16px 24px; cursor: pointer; color: #00406e;" aria-label="Request 2: [Option A]. Show feedback.">[Option A]</summary>
+            <div style="padding: 16px 24px; background: #fff6e5; color: #17324d;">
+                <p style="margin: 0 0 8px;"><strong>Consider the other option.</strong></p>
+                <p style="margin: 0;">[Explain why Option A is less suitable for Request 2.]</p>
+            </div>
+        </details>
+        <details style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; background: #f7fafc; color: #17324d;">
+            <summary style="padding: 16px 24px; cursor: pointer; color: #00406e;" aria-label="Request 2: [Option B]. Show feedback.">[Option B]</summary>
+            <div style="padding: 16px 24px; background: #edf7f1; color: #17324d;">
+                <p style="margin: 0 0 8px;"><strong>Good choice.</strong></p>
+                <p style="margin: 0;">[Explain why Option B is the better choice for Request 2.]</p>
+            </div>
+        </details>
+        <div style="margin-top: auto; padding: 22px 24px 26px; border-top: 1px solid #d7e2ec; background: #f7fafc;">
+            <p style="margin: 0 0 10px; color: #435d72; font-size: 12px;">REQUEST 2 OF 3</p>
+            <nav style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px;" aria-label="Request 2 navigation"><a style="display: flex; align-items: center; justify-content: center; gap: 12px; flex: 1 1 220px; min-width: 0px; min-height: 58px; padding: 14px 20px; border-radius: 12px; background: #ffffff; color: #00406e; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; outline-offset: 3px; border: 1px solid #6b879d;" href="#three-request-template-1" aria-label="Previous Request: Request 1 of 3"><span style="display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: #e8f0f7; color: #00406e; font-size: 20px; line-height: 1;" aria-hidden="true">&larr;</span> <span>Previous Request</span></a> <a style="display: flex; align-items: center; justify-content: center; gap: 12px; flex: 1 1 220px; min-width: 0px; min-height: 58px; padding: 14px 20px; border-radius: 12px; background: #00406e; color: #ffffff; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; outline-offset: 3px; border: 1px solid #00406e;" href="#three-request-template-3" aria-label="Next Request: Request 3 of 3"><span>Next Request</span> <span style="display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); color: #ffffff; font-size: 20px; line-height: 1;" aria-hidden="true">&rarr;</span></a></nav>
+        </div>
+    </section>
+    <section id="three-request-template-3" style="display: flex; flex-direction: column; flex: 0 0 100%; width: 100%; min-width: 100%; max-width: 100%; background: #ffffff; color: #17324d;" aria-labelledby="three-request-template-heading-3">
+        <div style="padding: 24px;">
+            <h4 id="three-request-template-heading-3" style="margin: 0 0 16px; color: #00406e; font-size: 16px;">Request 3 of 3</h4>
+            <p style="margin: 0 0 18px; font-family: Georgia, serif; font-size: 24px; line-height: 1.45;">[Enter request 3 or a short scenario here.]</p>
+            <p style="margin: 0; font-size: 15px;"><strong>Which option fits best?</strong> Open your choice to read the feedback.</p>
+        </div>
+        <details style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; background: #f7fafc; color: #17324d;">
+            <summary style="padding: 16px 24px; cursor: pointer; color: #00406e;" aria-label="Request 3: [Option A]. Show feedback.">[Option A]</summary>
+            <div style="padding: 16px 24px; background: #edf7f1; color: #17324d;">
+                <p style="margin: 0 0 8px;"><strong>Good choice.</strong></p>
+                <p style="margin: 0;">[Explain why Option A is the better choice for Request 3.]</p>
+            </div>
+        </details>
+        <details style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; background: #f7fafc; color: #17324d;">
+            <summary style="padding: 16px 24px; cursor: pointer; color: #00406e;" aria-label="Request 3: [Option B]. Show feedback.">[Option B]</summary>
+            <div style="padding: 16px 24px; background: #fff6e5; color: #17324d;">
+                <p style="margin: 0 0 8px;"><strong>Consider the other option.</strong></p>
+                <p style="margin: 0;">[Explain why Option B is less suitable for Request 3.]</p>
+            </div>
+        </details>
+        <div style="margin-top: auto; padding: 22px 24px 26px; border-top: 1px solid #d7e2ec; background: #f7fafc;">
+            <p style="margin: 0 0 10px; color: #435d72; font-size: 12px;">REQUEST 3 OF 3</p>
+            <nav style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px;" aria-label="Request 3 navigation"><a style="display: flex; align-items: center; justify-content: center; gap: 12px; flex: 1 1 220px; min-width: 0px; min-height: 58px; padding: 14px 20px; border-radius: 12px; background: #ffffff; color: #00406e; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; outline-offset: 3px; border: 1px solid #6b879d;" href="#three-request-template-2" aria-label="Previous Request: Request 2 of 3"><span style="display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: #e8f0f7; color: #00406e; font-size: 20px; line-height: 1;" aria-hidden="true">&larr;</span> <span>Previous Request</span></a> <a style="display: flex; align-items: center; justify-content: center; gap: 12px; flex: 1 1 220px; min-width: 0px; min-height: 58px; padding: 14px 20px; border-radius: 12px; background: #00406e; color: #ffffff; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; outline-offset: 3px; border: 1px solid #00406e;" href="#three-request-template-1" aria-label="Back to Start: Request 1 of 3"><span>Back to Start</span> <span style="display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); color: #ffffff; font-size: 20px; line-height: 1;" aria-hidden="true">↺</span></a></nav>
+        </div>
+    </section>
+    </div>
+<details id="three-request-template-review" style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; color: #17324d; background: #f7fafc;">
+    <summary style="padding: 16px 24px; cursor: pointer; color: #00406e;">Review the suggested sorting</summary>
+    <div style="padding: 24px;">
+        <h4 id="three-request-template-review-heading" style="margin: 0 0 18px; color: #00406e; font-size: 24px;">Your three requests, sorted.</h4>
+        <p style="margin: 0 0 18px;">Compare these suggested starting points with your choices. This is a self-check; answers are not saved or graded.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1 1 220px; min-width: 0;">
+                <h5 style="margin: 0 0 10px; color: #00406e; font-size: 18px;">[Option A]</h5>
+                <ul style="margin: 0; padding-left: 22px;">
+                    <li style="margin-bottom: 8px;">Request 1: [Short label for request 1]</li>
+                    <li style="margin-bottom: 8px;">Request 3: [Short label for request 3]</li>
+                </ul>
+            </div>
+            <div style="flex: 1 1 220px; min-width: 0;">
+                <h5 style="margin: 0 0 10px; color: #00406e; font-size: 18px;">[Option B]</h5>
+                <ul style="margin: 0; padding-left: 22px;">
+                    <li style="margin-bottom: 8px;">Request 2: [Short label for request 2]</li>
+                </ul>
+            </div>
+        </div>
+        <p style="margin: 20px 0 0; border-left: 4px solid #f2a900; padding-left: 16px;"><strong>Takeaway:</strong> [Summarize the main lesson students should take away from this activity.]</p>
+    </div>
+</details>
+<div style="padding: 18px 24px; border-top: 1px solid #b7cbdc; border-radius: 0 0 13px 13px; background: #f7fafc; color: #435d72; font-size: 14px;">
+    <p style="margin: 0 0 8px;">Practice only; no answers or grades are recorded. [Add any course-specific directions or reminders here.]</p>
+</div>
+</div>
+      </div>
+      <p class="code-label">Canvas HTML</p>
+      <div class="copy-controls">
+        <button class="copy-html-button" type="button" data-copy-target="request-activity-code" aria-controls="request-activity-code">Copy HTML</button>
+        <span class="copy-status" role="status" aria-live="polite"></span>
+      </div>
+      <pre><code id="request-activity-code">&lt;!-- Replace all bracketed placeholders before using this activity.
+Keep the IDs and matching href/aria-labelledby values together.
+This template uses Option A for Requests 1 and 3 and Option B for Request 2.
+If you change the intended choices, update the feedback, colors, and review lists.
+For more than one copy on the same Canvas page, use a different ID prefix for each copy.
+--&gt;
+&lt;div style="font-family: Arial, sans-serif; color: #17324d; line-height: 1.6;"&gt;
+&lt;div style="padding: 24px; border-radius: 13px 13px 0 0; border-bottom: 4px solid #f2a900; background: #00406e; color: #ffffff;"&gt;
+    &lt;p style="margin: 0 0 12px; font-size: 13px;"&gt;SORT THREE REQUESTS&lt;/p&gt;
+    &lt;h3 style="margin: 0 0 12px; color: #ffffff; font-family: Georgia, serif; font-size: 28px; line-height: 1.25;"&gt;[Activity Title]&lt;/h3&gt;
+    &lt;p style="margin: 0;"&gt;Choose an option, read the feedback, then use &lt;strong&gt;Next Request&lt;/strong&gt; to move on.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div style="padding: 20px 24px; background: #f7fafc; border-bottom: 1px solid #b7cbdc;"&gt;
+    &lt;p style="margin: 0 0 8px;"&gt;&lt;strong style="color: #00406e;"&gt;[Option A]:&lt;/strong&gt; [Describe when students should choose Option A.]&lt;/p&gt;
+    &lt;p style="margin: 0 0 14px;"&gt;&lt;strong style="color: #00406e;"&gt;[Option B]:&lt;/strong&gt; [Describe when students should choose Option B.]&lt;/p&gt;
+    &lt;p style="margin: 0; font-size: 14px;"&gt;Keyboard: Tab to a choice, then press Enter or Space for feedback. Use Enter to activate the Previous and Next navigation buttons.&lt;/p&gt;
+&lt;/div&gt;
+&lt;nav style="display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; border-bottom: 1px solid #b7cbdc; background: #ffffff;" aria-label="Jump to a request"&gt;&lt;a style="display: inline-block; padding: 10px 14px; border-radius: 6px; background: #f7fafc; color: #00406e; text-decoration: underline; border: 1px solid #72899c;" href="#three-request-template-1" aria-label="Go to Request 1 of 3"&gt;1&lt;/a&gt; &lt;a style="display: inline-block; padding: 10px 14px; border-radius: 6px; background: #f7fafc; color: #00406e; text-decoration: underline; border: 1px solid #72899c;" href="#three-request-template-2" aria-label="Go to Request 2 of 3"&gt;2&lt;/a&gt; &lt;a style="display: inline-block; padding: 10px 14px; border-radius: 6px; background: #f7fafc; color: #00406e; text-decoration: underline; border: 1px solid #72899c;" href="#three-request-template-3" aria-label="Go to Request 3 of 3"&gt;3&lt;/a&gt; &lt;/nav&gt;
+&lt;div id="three-request-template-window" style="display: flex; flex-wrap: nowrap; align-items: stretch; width: 100%; max-width: 100%; overflow: hidden;" role="region" aria-label="Three-request activity cards"&gt;
+    &lt;section id="three-request-template-1" style="display: flex; flex-direction: column; flex: 0 0 100%; width: 100%; min-width: 100%; max-width: 100%; background: #ffffff; color: #17324d;" aria-labelledby="three-request-template-heading-1"&gt;
+        &lt;div style="padding: 24px;"&gt;
+            &lt;h4 id="three-request-template-heading-1" style="margin: 0 0 16px; color: #00406e; font-size: 16px;"&gt;Request 1 of 3&lt;/h4&gt;
+            &lt;p style="margin: 0 0 18px; font-family: Georgia, serif; font-size: 24px; line-height: 1.45;"&gt;[Enter request 1 or a short scenario here.]&lt;/p&gt;
+            &lt;p style="margin: 0; font-size: 15px;"&gt;&lt;strong&gt;Which option fits best?&lt;/strong&gt; Open your choice to read the feedback.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;details style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; background: #f7fafc; color: #17324d;"&gt;
+            &lt;summary style="padding: 16px 24px; cursor: pointer; color: #00406e;" aria-label="Request 1: [Option A]. Show feedback."&gt;[Option A]&lt;/summary&gt;
+            &lt;div style="padding: 16px 24px; background: #edf7f1; color: #17324d;"&gt;
+                &lt;p style="margin: 0 0 8px;"&gt;&lt;strong&gt;Good choice.&lt;/strong&gt;&lt;/p&gt;
+                &lt;p style="margin: 0;"&gt;[Explain why Option A is the better choice for Request 1.]&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/details&gt;
+        &lt;details style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; background: #f7fafc; color: #17324d;"&gt;
+            &lt;summary style="padding: 16px 24px; cursor: pointer; color: #00406e;" aria-label="Request 1: [Option B]. Show feedback."&gt;[Option B]&lt;/summary&gt;
+            &lt;div style="padding: 16px 24px; background: #fff6e5; color: #17324d;"&gt;
+                &lt;p style="margin: 0 0 8px;"&gt;&lt;strong&gt;Consider the other option.&lt;/strong&gt;&lt;/p&gt;
+                &lt;p style="margin: 0;"&gt;[Explain why Option B is less suitable for Request 1.]&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/details&gt;
+        &lt;div style="margin-top: auto; padding: 22px 24px 26px; border-top: 1px solid #d7e2ec; background: #f7fafc;"&gt;
+            &lt;p style="margin: 0 0 10px; color: #435d72; font-size: 12px;"&gt;REQUEST 1 OF 3&lt;/p&gt;
+            &lt;nav style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px;" aria-label="Request 1 navigation"&gt;&lt;a style="display: flex; align-items: center; justify-content: center; gap: 12px; flex: 0 1 280px; margin-left: auto; min-width: 0px; min-height: 58px; padding: 14px 20px; border-radius: 12px; background: #00406e; color: #ffffff; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; outline-offset: 3px; border: 1px solid #00406e;" href="#three-request-template-2" aria-label="Next Request: Request 2 of 3"&gt;&lt;span&gt;Next Request&lt;/span&gt; &lt;span style="display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); color: #ffffff; font-size: 20px; line-height: 1;" aria-hidden="true"&gt;&amp;rarr;&lt;/span&gt;&lt;/a&gt;&lt;/nav&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section id="three-request-template-2" style="display: flex; flex-direction: column; flex: 0 0 100%; width: 100%; min-width: 100%; max-width: 100%; background: #ffffff; color: #17324d;" aria-labelledby="three-request-template-heading-2"&gt;
+        &lt;div style="padding: 24px;"&gt;
+            &lt;h4 id="three-request-template-heading-2" style="margin: 0 0 16px; color: #00406e; font-size: 16px;"&gt;Request 2 of 3&lt;/h4&gt;
+            &lt;p style="margin: 0 0 18px; font-family: Georgia, serif; font-size: 24px; line-height: 1.45;"&gt;[Enter request 2 or a short scenario here.]&lt;/p&gt;
+            &lt;p style="margin: 0; font-size: 15px;"&gt;&lt;strong&gt;Which option fits best?&lt;/strong&gt; Open your choice to read the feedback.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;details style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; background: #f7fafc; color: #17324d;"&gt;
+            &lt;summary style="padding: 16px 24px; cursor: pointer; color: #00406e;" aria-label="Request 2: [Option A]. Show feedback."&gt;[Option A]&lt;/summary&gt;
+            &lt;div style="padding: 16px 24px; background: #fff6e5; color: #17324d;"&gt;
+                &lt;p style="margin: 0 0 8px;"&gt;&lt;strong&gt;Consider the other option.&lt;/strong&gt;&lt;/p&gt;
+                &lt;p style="margin: 0;"&gt;[Explain why Option A is less suitable for Request 2.]&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/details&gt;
+        &lt;details style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; background: #f7fafc; color: #17324d;"&gt;
+            &lt;summary style="padding: 16px 24px; cursor: pointer; color: #00406e;" aria-label="Request 2: [Option B]. Show feedback."&gt;[Option B]&lt;/summary&gt;
+            &lt;div style="padding: 16px 24px; background: #edf7f1; color: #17324d;"&gt;
+                &lt;p style="margin: 0 0 8px;"&gt;&lt;strong&gt;Good choice.&lt;/strong&gt;&lt;/p&gt;
+                &lt;p style="margin: 0;"&gt;[Explain why Option B is the better choice for Request 2.]&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/details&gt;
+        &lt;div style="margin-top: auto; padding: 22px 24px 26px; border-top: 1px solid #d7e2ec; background: #f7fafc;"&gt;
+            &lt;p style="margin: 0 0 10px; color: #435d72; font-size: 12px;"&gt;REQUEST 2 OF 3&lt;/p&gt;
+            &lt;nav style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px;" aria-label="Request 2 navigation"&gt;&lt;a style="display: flex; align-items: center; justify-content: center; gap: 12px; flex: 1 1 220px; min-width: 0px; min-height: 58px; padding: 14px 20px; border-radius: 12px; background: #ffffff; color: #00406e; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; outline-offset: 3px; border: 1px solid #6b879d;" href="#three-request-template-1" aria-label="Previous Request: Request 1 of 3"&gt;&lt;span style="display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: #e8f0f7; color: #00406e; font-size: 20px; line-height: 1;" aria-hidden="true"&gt;&amp;larr;&lt;/span&gt; &lt;span&gt;Previous Request&lt;/span&gt;&lt;/a&gt; &lt;a style="display: flex; align-items: center; justify-content: center; gap: 12px; flex: 1 1 220px; min-width: 0px; min-height: 58px; padding: 14px 20px; border-radius: 12px; background: #00406e; color: #ffffff; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; outline-offset: 3px; border: 1px solid #00406e;" href="#three-request-template-3" aria-label="Next Request: Request 3 of 3"&gt;&lt;span&gt;Next Request&lt;/span&gt; &lt;span style="display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); color: #ffffff; font-size: 20px; line-height: 1;" aria-hidden="true"&gt;&amp;rarr;&lt;/span&gt;&lt;/a&gt;&lt;/nav&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section id="three-request-template-3" style="display: flex; flex-direction: column; flex: 0 0 100%; width: 100%; min-width: 100%; max-width: 100%; background: #ffffff; color: #17324d;" aria-labelledby="three-request-template-heading-3"&gt;
+        &lt;div style="padding: 24px;"&gt;
+            &lt;h4 id="three-request-template-heading-3" style="margin: 0 0 16px; color: #00406e; font-size: 16px;"&gt;Request 3 of 3&lt;/h4&gt;
+            &lt;p style="margin: 0 0 18px; font-family: Georgia, serif; font-size: 24px; line-height: 1.45;"&gt;[Enter request 3 or a short scenario here.]&lt;/p&gt;
+            &lt;p style="margin: 0; font-size: 15px;"&gt;&lt;strong&gt;Which option fits best?&lt;/strong&gt; Open your choice to read the feedback.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;details style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; background: #f7fafc; color: #17324d;"&gt;
+            &lt;summary style="padding: 16px 24px; cursor: pointer; color: #00406e;" aria-label="Request 3: [Option A]. Show feedback."&gt;[Option A]&lt;/summary&gt;
+            &lt;div style="padding: 16px 24px; background: #edf7f1; color: #17324d;"&gt;
+                &lt;p style="margin: 0 0 8px;"&gt;&lt;strong&gt;Good choice.&lt;/strong&gt;&lt;/p&gt;
+                &lt;p style="margin: 0;"&gt;[Explain why Option A is the better choice for Request 3.]&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/details&gt;
+        &lt;details style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; background: #f7fafc; color: #17324d;"&gt;
+            &lt;summary style="padding: 16px 24px; cursor: pointer; color: #00406e;" aria-label="Request 3: [Option B]. Show feedback."&gt;[Option B]&lt;/summary&gt;
+            &lt;div style="padding: 16px 24px; background: #fff6e5; color: #17324d;"&gt;
+                &lt;p style="margin: 0 0 8px;"&gt;&lt;strong&gt;Consider the other option.&lt;/strong&gt;&lt;/p&gt;
+                &lt;p style="margin: 0;"&gt;[Explain why Option B is less suitable for Request 3.]&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/details&gt;
+        &lt;div style="margin-top: auto; padding: 22px 24px 26px; border-top: 1px solid #d7e2ec; background: #f7fafc;"&gt;
+            &lt;p style="margin: 0 0 10px; color: #435d72; font-size: 12px;"&gt;REQUEST 3 OF 3&lt;/p&gt;
+            &lt;nav style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px;" aria-label="Request 3 navigation"&gt;&lt;a style="display: flex; align-items: center; justify-content: center; gap: 12px; flex: 1 1 220px; min-width: 0px; min-height: 58px; padding: 14px 20px; border-radius: 12px; background: #ffffff; color: #00406e; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; outline-offset: 3px; border: 1px solid #6b879d;" href="#three-request-template-2" aria-label="Previous Request: Request 2 of 3"&gt;&lt;span style="display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: #e8f0f7; color: #00406e; font-size: 20px; line-height: 1;" aria-hidden="true"&gt;&amp;larr;&lt;/span&gt; &lt;span&gt;Previous Request&lt;/span&gt;&lt;/a&gt; &lt;a style="display: flex; align-items: center; justify-content: center; gap: 12px; flex: 1 1 220px; min-width: 0px; min-height: 58px; padding: 14px 20px; border-radius: 12px; background: #00406e; color: #ffffff; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; outline-offset: 3px; border: 1px solid #00406e;" href="#three-request-template-1" aria-label="Back to Start: Request 1 of 3"&gt;&lt;span&gt;Back to Start&lt;/span&gt; &lt;span style="display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); color: #ffffff; font-size: 20px; line-height: 1;" aria-hidden="true"&gt;↺&lt;/span&gt;&lt;/a&gt;&lt;/nav&gt;
+        &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;/div&gt;
+&lt;details id="three-request-template-review" style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; color: #17324d; background: #f7fafc;"&gt;
+    &lt;summary style="padding: 16px 24px; cursor: pointer; color: #00406e;"&gt;Review the suggested sorting&lt;/summary&gt;
+    &lt;div style="padding: 24px;"&gt;
+        &lt;h4 id="three-request-template-review-heading" style="margin: 0 0 18px; color: #00406e; font-size: 24px;"&gt;Your three requests, sorted.&lt;/h4&gt;
+        &lt;p style="margin: 0 0 18px;"&gt;Compare these suggested starting points with your choices. This is a self-check; answers are not saved or graded.&lt;/p&gt;
+        &lt;div style="display: flex; flex-wrap: wrap; gap: 20px;"&gt;
+            &lt;div style="flex: 1 1 220px; min-width: 0;"&gt;
+                &lt;h5 style="margin: 0 0 10px; color: #00406e; font-size: 18px;"&gt;[Option A]&lt;/h5&gt;
+                &lt;ul style="margin: 0; padding-left: 22px;"&gt;
+                    &lt;li style="margin-bottom: 8px;"&gt;Request 1: [Short label for request 1]&lt;/li&gt;
+                    &lt;li style="margin-bottom: 8px;"&gt;Request 3: [Short label for request 3]&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+            &lt;div style="flex: 1 1 220px; min-width: 0;"&gt;
+                &lt;h5 style="margin: 0 0 10px; color: #00406e; font-size: 18px;"&gt;[Option B]&lt;/h5&gt;
+                &lt;ul style="margin: 0; padding-left: 22px;"&gt;
+                    &lt;li style="margin-bottom: 8px;"&gt;Request 2: [Short label for request 2]&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;p style="margin: 20px 0 0; border-left: 4px solid #f2a900; padding-left: 16px;"&gt;&lt;strong&gt;Takeaway:&lt;/strong&gt; [Summarize the main lesson students should take away from this activity.]&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/details&gt;
+&lt;div style="padding: 18px 24px; border-top: 1px solid #b7cbdc; border-radius: 0 0 13px 13px; background: #f7fafc; color: #435d72; font-size: 14px;"&gt;
+    &lt;p style="margin: 0 0 8px;"&gt;Practice only; no answers or grades are recorded. [Add any course-specific directions or reminders here.]&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <p style="margin-top: 16px; font-size: 14px;">Activity format inspired by <a href="https://academy.claude.com/courses/claude-101/what-is-claude">Claude Academy</a>; this template uses editable placeholder content.</p>
+    </section>
 
     <section id="flashcards" class="snippet-page">
       <h2 class="snippet-title">🗂️ Flashcards</h2>
