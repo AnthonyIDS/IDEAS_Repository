@@ -360,7 +360,6 @@ body.resizing { cursor: ew-resize; user-select: none; }
             <li><code>YouTube URL</code><span>Alone on a line: embedded video</span></li>
             <li><code>a | b</code><span>Table row (or tab-separated). First row is the header.</span></li>
             <li><code>Caption:</code><span>Line above a table becomes its caption</span></li>
-            <li><code>Banner: url</code><span>Then a description. Apply the Banners snippet on the Edit tab to make it an image.</span></li>
           </ul>
         </div>
         <div class="panel cheat">
@@ -1214,7 +1213,8 @@ This assignment is worth 50 points. Review the rubric attached below before you 
       const seen = {};
       // Categories in the order of the page's navigation buttons, then any section without one.
       const order = Array.from(doc.querySelectorAll('.nav-button')).map(b => (b.getAttribute('onclick') || '').match(/showPage\('([^']+)'/)).filter(Boolean).map(m => m[1]);
-      const sections = Array.from(doc.querySelectorAll('section.snippet-page'));
+      // The Banners designs are left out of the Prototype's snippet dock.
+      const sections = Array.from(doc.querySelectorAll('section.snippet-page')).filter(s => s.id !== 'banners');
       sections.sort((a, b) => {
         const ia = order.indexOf(a.id), ib = order.indexOf(b.id);
         return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
@@ -1280,7 +1280,6 @@ This assignment is worth 50 points. Review the rubric attached below before you 
     [/button/i, 'Highlight a line with a link. Its words become the button label.'],
     [/horizontal line/i, 'The line is added just above the text you highlight.'],
     [/call ?out|chunking|example/i, 'Highlight the text for the box. Start with a heading to give the box that title. In the Purple box, your text becomes the prompt.'],
-    [/banner/i, 'Highlight one line with the image address from Canvas Files and a short description, like <code>Banner: https://…/preview Students in the lab</code>. The address becomes the image and the words become its alt text.'],
     [/emoji/i, 'The emoji goes at the start of the line you highlight, or replaces an emoji already there. Its label is read aloud, so keep your words beside it.'],
     [/header|heading/i, 'Highlight a line to restyle it as this heading.']
   ];
