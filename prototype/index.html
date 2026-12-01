@@ -326,6 +326,8 @@ body.resizing { cursor: ew-resize; user-select: none; }
               <button type="button" role="tab" id="tabSrcText" aria-selected="true" aria-controls="source">Your text</button>
               <button type="button" role="tab" id="tabSrcCode" aria-selected="false" aria-controls="codeWrap" tabindex="-1">HTML</button>
             </div>
+            <button class="small" id="docxBtn" type="button" title="Open a filled-in Word file (.docx). It replaces Your text, and is read in your browser, not uploaded.">Open Word file</button>
+            <input type="file" id="docxInput" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden />
             <button class="small" id="exampleBtn" type="button">Load example</button>
             <button class="small" id="clearBtn" type="button">Clear</button>
           </div>
@@ -370,6 +372,7 @@ body.resizing { cursor: ew-resize; user-select: none; }
               <li class="wide">Section names like <em>Module Overview</em>, <em>To Do List</em>, <em>Purpose</em>, <em>Directions</em>, <em>Resource 1: …</em>, <em>Step 1: …</em> or <em>Connect to Practice</em> become styled headings.</li>
               <li class="wide">Each line is its own paragraph. Indent two spaces to nest a list.</li>
               <li class="wide">Pasting from Word or Google Docs keeps headings, bold, lists, links and tables.</li>
+              <li class="wide">For the <strong>Assignment</strong> style, fill in the <a href="templates/Assignment-Word-Template.docx" download>Assignment Word template</a>, then select <em>Open Word file</em> (or paste it). <em>NOTE:</em> starts a note box, <em>Callout Box:</em> boxes the list under it, and <em>Image:</em> with <em>Alt text:</em> adds a picture.</li>
               <li class="wide">Snippets, Quick Checks, Flashcards and emoji are added on the <strong>Edit</strong> tab.</li>
             </ul>
           </details>
@@ -498,6 +501,8 @@ body.resizing { cursor: ew-resize; user-select: none; }
   const BOX_PRACTICE = 'background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;';
   const BOX_TIP = 'background: #f7fafc; border-left: 6px solid #f2a900; padding: 18px; border-radius: 10px; margin: 18px 0;';
   const BOX_REMEMBER = 'background: #e8f0f7; border-left: 6px solid #00406e; padding: 20px; border-radius: 12px; margin-top: 22px;';
+  // "Blue Call Out Box" from the Callout Box page of html-code.html (Assignment "Callout Box:" lines).
+  const BOX_BLUE = 'background: #e8f0f7; border-left: 6px solid #003366; padding: 20px; border-radius: 8px; color: #17324d;';
   const BOX_AI = 'background-color: #fff5f5; border-width: 5px 1px 1px; border-style: solid; border-color: #b42332 #edc6c6 #edc6c6; border-radius: 12px; padding: 24px; margin: 20px 0px; font-family: Arial, sans-serif; color: #27343b; line-height: 1.7;';
   // Table design from the Tables page of html-code.html ("Table with Hover and Dark Border").
   const TABLE_ATTRS = 'class="ic-Table ic-Table--hover-row" style="border-collapse: collapse; width: 100%; border: 1px solid #000000;"';
@@ -623,7 +628,8 @@ This assignment is worth 50 points. Review the rubric attached below before you 
     return `<a href="${esc(href)}" target="_blank" rel="noopener">${text}</a>`;
   }
   function inline(text) {
-    const re = /\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)|(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]'])/g;
+    // Link text may hold one [placeholder] of its own: [[Reading title]](https://...).
+    const re = /\[((?:[^\[\]]|\[[^\[\]]*\])+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)|(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]'])/g;
     let out = '', last = 0, m;
     while ((m = re.exec(text))) {
       out += emphasis(esc(text.slice(last, m.index)));
@@ -741,12 +747,13 @@ This assignment is worth 50 points. Review the rubric attached below before you 
         const k = headingKind(tok.text, cfg);
         const next = tokens.slice(i + 1).find(t => t.type !== 'blank');
         if (k && !/[.!?]$/.test(tok.text)) { out.push({ type: 'heading', level: k, text: tok.text.replace(/:\s*$/, '') }); return; }
-        if (next && next.type !== 'heading' && looksLikeTitle(tok.text) && !/^\*\*.*:\*\*$/.test(tok.text)) {
+        if (!cfg.trustHeadings && next && next.type !== 'heading' && looksLikeTitle(tok.text) && !/^\*\*.*:\*\*$/.test(tok.text)) {
           out.push({ type: 'heading', level: 2, text: tok.text }); return;
         }
         const call = tok.text.match(/^(?:\*\*)?(strategy for success|strategy tip|tip|helpful tip|remember|important|reminder|note)(?:\*\*)?\s*:(?:\*\*)?\s*(.*)$/i);
         if (call) {
-          const label = call[1].replace(/\b\w/g, c => c.toUpperCase()).replace(/\bFor\b/, 'for');
+          // A label typed in capitals (NOTE:) stays that way.
+          const label = call[1] === call[1].toUpperCase() ? call[1] : call[1].replace(/\b\w/g, c => c.toUpperCase()).replace(/\bFor\b/, 'for');
           out.push({ type: 'callout', tone: /remember|important|reminder|note/i.test(call[1]) ? 'remember' : 'tip', label, text: call[2] });
           return;
         }
@@ -769,13 +776,14 @@ This assignment is worth 50 points. Review the rubric attached below before you 
     // items: li tokens; returns [html, nextIndex]
     const baseIndent = items[start].indent;
     const tag = items[start].ordered ? 'ol' : 'ul';
-    const typeAttr = items[start].ordered && items[start].alpha ? ' style="list-style-type: lower-alpha;"' : (opts.olStyle && tag === 'ol' ? ` style="${opts.olStyle}"` : '');
+    const typeAttr = items[start].ordered && items[start].alpha ? ' style="list-style-type: lower-alpha;"' : (opts.olStyle && tag === 'ol' ? ` style="${opts.olStyle}"` :
+      (tag === 'ul' && opts.inside === 'ol' ? ' style="list-style-type: disc;"' : ''));
     const lines = [`${pad}<${tag}${typeAttr}>`];
     let i = start;
     const lis = [];
     while (i < items.length && items[i].indent >= baseIndent) {
       if (items[i].indent > baseIndent + 1) {
-        const [sub, ni] = renderList(items, i, pad + '        ', false, {});
+        const [sub, ni] = renderList(items, i, pad + '        ', false, { inside: tag });
         if (lis.length) lis[lis.length - 1].children.push(sub);
         i = ni; continue;
       }
@@ -858,6 +866,14 @@ This assignment is worth 50 points. Review the rubric attached below before you 
         firstP = false;
       } else if (b.type === 'video') out.push(renderVideo(b, pad));
       else if (b.type === 'callout') out.push(renderCallout(b, pad));
+      else if (b.type === 'image') out.push(`${pad}<p><img src="${esc(b.src)}" alt="${esc(b.alt)}" /></p>`);
+      else if (b.type === 'box') {
+        out.push(`${pad}<div style="${BOX_BLUE}">`);
+        if (b.heading) out.push(`${pad}    <h4 style="color: #003366;">${inline(b.heading.replace(/^\*\*(.*)\*\*$/, '$1'))}</h4>`);
+        const body = renderBody(b.blocks, pad + '    ', {});
+        if (body) out.push(body);
+        out.push(`${pad}</div>`);
+      }
       else if (b.type === 'hr') out.push(`${pad}${HR}`);
       else if (b.type === 'table') out.push(renderTable(b, pad));
       i++;
@@ -920,9 +936,58 @@ This assignment is worth 50 points. Review the rubric attached below before you 
     return {tokens, hasPromptBanner: banner >= 0};
   }
 
+  /* Assignment Word template lines (see the Assignment Word template in the repository):
+     "Image: <address> [alt text]" with an optional "Alt text: ..." line after it becomes a picture, and
+     "Callout Box: <heading>" puts the list (or paragraph) right after it in the Blue Call Out Box. */
+  function assignmentExtras(tokens) {
+    const out = [];
+    const nextIdx = i => { let j = i + 1; while (j < tokens.length && tokens[j].type === 'blank') j++; return j; };
+    for (let i = 0; i < tokens.length; i++) {
+      const t = tokens[i];
+      const text = t.type === 'p' ? t.text : '';
+      let m = text.match(/^(?:\*\*)?image(?:\*\*)?\s*:\s*(?:\*\*)?\s*(.*)$/i);
+      if (m) {
+        let rest = m[1].trim(), src = '';
+        const md = rest.match(/^\[[^\]]*\]\((\S+?)\)\s*/);
+        const br = rest.match(/^(\[[^\]]*\])\s*/);
+        const url = rest.match(/^(https?:\/\/\S+)\s*/);
+        if (md) { src = md[1]; rest = rest.slice(md[0].length); }
+        else if (url) { src = url[1]; rest = rest.slice(url[0].length); }
+        else if (br) { src = br[1]; rest = rest.slice(br[0].length); }
+        if (src) {
+          let alt = rest.replace(/^[-–—:]\s*/, '');
+          const j = nextIdx(i);
+          const a = tokens[j] && tokens[j].type === 'p' && tokens[j].text.match(/^(?:\*\*)?alt(?:ernative)?[ -]text(?:\*\*)?\s*:\s*(?:\*\*)?\s*(.*)$/i);
+          if (a) { alt = a[1]; i = j; }
+          out.push({ type: 'image', src, alt: alt.replace(/\*\*|__/g, '').trim() });
+          continue;
+        }
+      }
+      m = text.match(/^(?:\*\*)?(?:call[- ]?out )?box(?:\*\*)?\s*:\s*(?:\*\*)?\s*(.*?)(?:\*\*)?$/i);
+      if (m) {
+        const blocks = [];
+        let j = nextIdx(i);
+        if (tokens[j] && tokens[j].type === 'li') {
+          // The box holds the whole list, nested items included.
+          while (j < tokens.length && (tokens[j].type === 'li' || (tokens[j].type === 'blank' && tokens[j + 1] && tokens[j + 1].type === 'li'))) blocks.push(tokens[j++]);
+          i = j - 1;
+        } else if (tokens[j] && tokens[j].type === 'p') { blocks.push(tokens[j]); i = j; }
+        out.push({ type: 'box', heading: m[1].trim(), blocks });
+        continue;
+      }
+      out.push(t);
+    }
+    return out;
+  }
+
   function convert(text, styleKey) {
-    const cfg = STYLES[styleKey];
-    const raw = tokenize(text);
+    let cfg = STYLES[styleKey];
+    let raw = tokenize(text);
+    if (styleKey === 'assignment') {
+      raw = assignmentExtras(raw);
+      // With Word heading styles (## and ### lines) in the text, only those lines become headings.
+      if (raw.some(t => t.type === 'heading' && t.forced && t.level >= 2)) cfg = { ...cfg, trustHeadings: true };
+    }
     const input = styleKey === 'assignment' ? assignmentInput(raw) : {tokens: raw};
     const tokens = classify(input.tokens, cfg).map(t => t.type === 'assignmentBody' ? {...t, type: 'p'} : t);
     const titleTok = tokens.find(t => t.type === 'title');
@@ -1008,7 +1073,8 @@ This assignment is worth 50 points. Review the rubric attached below before you 
 
     if (cfg.family === 'assignment') {
       sections.forEach((s, i) => {
-        if (i || !input.hasPromptBanner) out.push(HR);
+        // No rule between the banner and a first section that follows it directly.
+        if (i || (!input.hasPromptBanner && intro.some(b => b.type !== 'blank'))) out.push(HR);
         out.push(`<h3 style="color: ${BLUE};"><strong>${headingText(s.heading)}</strong></h3>`);
         // Assignment 2 puts academic integrity and AI-use expectations in its red policy card.
         if (styleKey === 'assignment-2' && /academic integrity|\bai\b|artificial intelligence|collaboration|honesty|plagiarism|policy/i.test(s.heading)) {
@@ -1118,7 +1184,16 @@ This assignment is worth 50 points. Review the rubric attached below before you 
         }
         let text = inlineText(node);
         // Word list paragraphs keep their bullet as text.
-        if (/MsoListParagraph/.test(node.className || '')) text = text.replace(/^\s*[·•o§▪]\s+/, '- ');
+        // Word list paragraphs (any with mso-list) keep their bullet or number as text; level 2+ is indented.
+        const msoList = (node.getAttribute('style') || '').match(/mso-list:\s*l\d+\s+level(\d+)/);
+        if (msoList || /MsoList/.test(node.className || '')) {
+          const pad = '  '.repeat(msoList ? Math.max(0, +msoList[1] - 1) : 0);
+          const body = text.replace(/\s+/g, ' ').trim().replace(/^[·•o§▪\uF0B7\uF0A7]\s+/, '- ');
+          if (!body) return;
+          const isItem = /^(- |(\d{1,3}|[a-zA-Z])[.)] )/.test(body);
+          lines.push(pad + (isItem || !msoList ? body : '- ' + body.replace(/^[ivxlc]+[.)] /i, '')));
+          return;
+        }
         text.split('\n').forEach(l => { if (l.trim()) lines.push(l.replace(/\s+/g, ' ').trim()); });
         return;
       }
@@ -1133,6 +1208,167 @@ This assignment is worth 50 points. Review the rubric attached below before you 
     Array.from(doc.body.childNodes).forEach(n => walk(n, 0));
     flush();
     return lines.join('\n');
+  }
+
+  /* ---------- Open a Word file (.docx) ----------
+     Reads the file in the browser (nothing is uploaded) and writes the same text lines a paste from Word gives:
+     Title / Heading 1 = #, Heading 2 = ##, Heading 3+ = ###, bullets and numbers with their levels,
+     bold, italic, links, and tables. Pictures stored in Word leave an "Image:" line with their alt text. */
+  async function unzipEntries(buf) {
+    const dv = new DataView(buf), bytes = new Uint8Array(buf);
+    let eocd = -1;
+    for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    if (eocd < 0) throw new Error('not a zip');
+    const count = dv.getUint16(eocd + 10, true);
+    let p = dv.getUint32(eocd + 16, true);
+    const files = {};
+    for (let n = 0; n < count; n++) {
+      const method = dv.getUint16(p + 10, true), size = dv.getUint32(p + 20, true);
+      const nameLen = dv.getUint16(p + 28, true), extraLen = dv.getUint16(p + 30, true), commentLen = dv.getUint16(p + 32, true);
+      const local = dv.getUint32(p + 42, true);
+      const name = new TextDecoder().decode(bytes.subarray(p + 46, p + 46 + nameLen));
+      files[name] = { method, size, local };
+      p += 46 + nameLen + extraLen + commentLen;
+    }
+    return async name => {
+      const f = files[name];
+      if (!f) return null;
+      const start = f.local + 30 + dv.getUint16(f.local + 26, true) + dv.getUint16(f.local + 28, true);
+      const data = bytes.subarray(start, start + f.size);
+      if (f.method === 0) return new TextDecoder().decode(data);
+      const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      return await new Response(stream).text();
+    };
+  }
+  async function docxToMarkup(buf) {
+    const read = await unzipEntries(buf);
+    const xml = s => s ? new DOMParser().parseFromString(s, 'application/xml') : null;
+    const doc = xml(await read('word/document.xml'));
+    if (!doc) throw new Error('no document');
+    const styles = xml(await read('word/styles.xml'));
+    const numbering = xml(await read('word/numbering.xml'));
+    const rels = xml(await read('word/_rels/document.xml.rels'));
+    const kids = (el, name) => el ? Array.from(el.children).filter(c => c.localName === name) : [];
+    const kid = (el, name) => kids(el, name)[0] || null;
+    const attr = (el, name) => el ? (el.getAttribute('w:' + name) ?? el.getAttribute(name)) : null;
+    const on = el => !!el && !/^(0|false|none)$/.test(attr(el, 'val') || '');
+    // Styles: heading level and list numbering by style id.
+    const styleInfo = {};
+    if (styles) Array.from(styles.getElementsByTagName('w:style')).forEach(st => {
+      const id = attr(st, 'styleId'), name = (attr(kid(st, 'name'), 'val') || '').toLowerCase();
+      const ppr = kid(st, 'pPr');
+      const outline = attr(kid(ppr, 'outlineLvl'), 'val');
+      let level = name === 'title' ? 1 : (name.match(/^heading (\d)$/) || [])[1];
+      if (!level && outline !== null && outline !== undefined) level = +outline + 1;
+      styleInfo[id] = { level: level ? Math.min(+level, 3) : 0, numPr: kid(ppr, 'numPr'), based: attr(kid(st, 'basedOn'), 'val') };
+    });
+    const styleOf = id => { let s = styleInfo[id], guard = 0; const out = { level: 0, numPr: null };
+      while (s && guard++ < 10) { out.level = out.level || s.level; out.numPr = out.numPr || s.numPr; s = styleInfo[s.based]; } return out; };
+    // Numbering: is a list level a bullet or a number?
+    const abstractFmt = {}, numToAbs = {};
+    if (numbering) {
+      Array.from(numbering.getElementsByTagName('w:abstractNum')).forEach(a => {
+        const lv = {};
+        kids(a, 'lvl').forEach(l => { lv[attr(l, 'ilvl')] = attr(kid(l, 'numFmt'), 'val') || 'bullet'; });
+        abstractFmt[attr(a, 'abstractNumId')] = lv;
+      });
+      Array.from(numbering.getElementsByTagName('w:num')).forEach(n => { numToAbs[attr(n, 'numId')] = attr(kid(n, 'abstractNumId'), 'val'); });
+    }
+    const links = {};
+    if (rels) Array.from(rels.getElementsByTagName('Relationship')).forEach(r => { links[r.getAttribute('Id')] = r.getAttribute('Target'); });
+    let pictures = 0;
+
+    function runs(el, out, href) {
+      Array.from(el.children).forEach(c => {
+        const n = c.localName;
+        if (n === 'r') {
+          const rpr = kid(c, 'rPr');
+          const fmt = { b: on(kid(rpr, 'b')), i: on(kid(rpr, 'i')), href };
+          Array.from(c.children).forEach(x => {
+            if (x.localName === 't') out.push({ ...fmt, text: x.textContent });
+            else if (x.localName === 'tab') out.push({ ...fmt, text: ' ' });
+            else if (x.localName === 'br' || x.localName === 'cr') out.push({ ...fmt, text: '\n' });
+            else if (x.localName === 'noBreakHyphen') out.push({ ...fmt, text: '-' });
+            else if (x.localName === 'drawing' || x.localName === 'pict' || x.localName === 'object') {
+              const pr = x.getElementsByTagNameNS('*', 'docPr')[0];
+              const alt = pr ? (pr.getAttribute('descr') || pr.getAttribute('title') || '') : '';
+              pictures++;
+              out.push({ text: `\nImage: (upload this picture to Canvas Files and put its address here) ${alt.replace(/\s+/g, ' ').trim()}\n` });
+            }
+          });
+        } else if (n === 'hyperlink') {
+          const id = c.getAttribute('r:id');
+          runs(c, out, id && links[id] ? links[id] : href);
+        } else if (['smartTag', 'ins', 'sdt', 'sdtContent', 'fldSimple', 'customXml'].includes(n)) runs(n === 'sdt' ? (kid(c, 'sdtContent') || c) : c, out, href);
+      });
+      return out;
+    }
+    function inlineMarkup(segs) {
+      // Join neighbouring pieces with the same formatting, then mark them up.
+      const merged = [];
+      segs.forEach(s => {
+        const last = merged[merged.length - 1];
+        if (last && !s.text.includes('\n') && !last.text.includes('\n') && last.b === s.b && last.i === s.i && last.href === s.href) last.text += s.text;
+        else merged.push({ ...s });
+      });
+      let out = '', i = 0;
+      while (i < merged.length) {
+        const s = merged[i];
+        const wrap = t => {
+          if (!t.trim() || t.includes('\n')) return t;
+          let r = t;
+          if (s.i) r = r.replace(/^(\s*)(.*?)(\s*)$/s, '$1*$2*$3');
+          if (s.b) r = r.replace(/^(\s*)(.*?)(\s*)$/s, '$1**$2**$3');
+          return r;
+        };
+        if (s.href && /^(https?:|mailto:)/.test(s.href)) {
+          // A link may span pieces with different formatting.
+          let t = '', j = i;
+          while (j < merged.length && merged[j].href === s.href) { const m = merged[j]; t += (m.b && m.text.trim() ? `**${m.text.trim()}**` : m.text); j++; }
+          const plain = t.replace(/\*\*/g, '').trim();
+          out += plain && plain !== s.href ? `[${t.trim()}](${s.href})` : s.href;
+          i = j; continue;
+        }
+        out += wrap(s.text);
+        i++;
+      }
+      return out;
+    }
+    const lines = [];
+    function para(p) {
+      const ppr = kid(p, 'pPr');
+      const sid = attr(kid(ppr, 'pStyle'), 'val');
+      const st = styleOf(sid);
+      const text = inlineMarkup(runs(p, []));
+      const numPr = kid(ppr, 'numPr') || st.numPr;
+      const numId = attr(kid(numPr, 'numId'), 'val');
+      if (st.level && text.trim()) { lines.push('#'.repeat(st.level) + ' ' + text.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim()); return; }
+      if (numPr && numId && numId !== '0' && text.trim()) {
+        const ilvl = +(attr(kid(numPr, 'ilvl'), 'val') || 0);
+        const fmt = (abstractFmt[numToAbs[numId]] || {})[ilvl] || 'bullet';
+        const mark = fmt === 'bullet' || fmt === 'none' ? '- ' : /letter/i.test(fmt) ? 'a. ' : '1. ';
+        lines.push('  '.repeat(ilvl) + mark + text.replace(/\s+/g, ' ').trim());
+        return;
+      }
+      text.split('\n').forEach(l => { if (l.trim()) lines.push(l.replace(/\s+/g, ' ').trim()); });
+    }
+    function table(tbl) {
+      const grid = kids(tbl, 'tr').map(tr => kids(tr, 'tc').map(tc => kids(tc, 'p').map(p => inlineMarkup(runs(p, []))).join(' ').replace(/\s+/g, ' ').replace(/\|/g, '/').trim()));
+      if (grid.length && Math.max(...grid.map(r => r.length)) >= 2) {
+        grid.forEach((r, i) => { lines.push('| ' + r.join(' | ') + ' |'); if (i === 0) lines.push('|' + r.map(() => ' --- ').join('|') + '|'); });
+      } else grid.forEach(r => r.forEach(c => { if (c) lines.push(c); }));
+      lines.push('');
+    }
+    function block(el) {
+      Array.from(el.children).forEach(c => {
+        if (c.localName === 'p') para(c);
+        else if (c.localName === 'tbl') table(c);
+        else if (c.localName === 'sdt') block(kid(c, 'sdtContent') || c);
+        else if (c.localName === 'customXml') block(c);
+      });
+    }
+    block(kid(doc.documentElement, 'body'));
+    return { markup: lines.join('\n').replace(/\n{3,}/g, '\n\n').trim(), pictures };
   }
 
   /* ---------- UI ---------- */
@@ -2417,6 +2653,28 @@ This assignment is worth 50 points. Review the rubric attached below before you 
     run();
     markStylePending();
     say('Applied the ' + styleSel.options[styleSel.selectedIndex].text + ' style' + (hadEdits ? '. Direct edits in the Preview or HTML were replaced; snippets were kept.' : '.'));
+  });
+  // Open Word file: same as pasting the document's text where the cursor is.
+  $('docxBtn').addEventListener('click', () => $('docxInput').click());
+  $('docxInput').addEventListener('change', async e => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    let res;
+    try { res = await docxToMarkup(await file.arrayBuffer()); }
+    catch (x) { say('That file could not be read. Open it in Word and save it as a .docx file, or copy and paste its text.'); return; }
+    if (!res.markup) { say('That Word file has no text to use.'); return; }
+    // The file replaces Your text; Undo in the message brings the old text back.
+    const before = { text: src.value, ops: ops.slice(), manual: manualHtml, history: history.slice() };
+    src.value = res.markup; ops = []; leaveManual(); run(); updateStat(); selectTab('srctext');
+    const pics = res.pictures;
+    const styleTip = appliedStyle === 'assignment' ? '' : ' To use the Assignment Word template, choose Assignment and select Apply.';
+    say(`Opened ${file.name}.` + (pics ? ` ${pics} picture${pics > 1 ? 's' : ''} stored in Word left an "Image:" line. Upload each to Canvas Files and put its address on that line.` : '') + styleTip,
+      { label: 'Undo', run: () => {
+        src.value = before.text; ops = before.ops; run(); updateStat();
+        if (before.manual !== null) { preview.innerHTML = before.manual; preview.contentEditable = 'true'; history = before.history; setManual(before.manual); }
+        say('Restored your text.');
+      } });
   });
   $('exampleBtn').addEventListener('click', () => {
     src.value = EXAMPLES[STYLES[styleSel.value].family];
