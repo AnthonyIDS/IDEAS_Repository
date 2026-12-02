@@ -151,13 +151,15 @@ body.resizing { cursor: ew-resize; user-select: none; }
 .dock-scroll { flex: 1; overflow-y: auto; align-content: start; padding: 16px 20px 20px; display: grid; gap: 14px; scrollbar-width: thin; scrollbar-color: rgba(130, 170, 230, 0.3) transparent; }
 .snipbar { display: contents; }
 .snip-head { margin: 0; font-size: 1rem; }
-.dock .hdr { padding: 14px 20px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 10px; background: linear-gradient(180deg, rgba(79, 216, 255, 0.06), transparent); }
-.snip-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px; font-size: 0.86rem; color: var(--muted); }
-.snip-steps li { display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line); transition: border-color 0.2s, background 0.2s; }
-.snip-steps .dot { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--muted); font-size: 0.72rem; font-weight: 700; }
+/* The two step chips sit to the right of the "Snippet tools" heading; the action buttons span the full row below. */
+.dock .hdr { padding: 14px 20px 14px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 14px; background: linear-gradient(180deg, rgba(79, 216, 255, 0.06), transparent); }
+.dock .hdr > #snipActions { grid-column: 1 / -1; }
+.snip-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 0.78rem; color: var(--muted); }
+.snip-steps li { display: flex; align-items: center; gap: 7px; min-width: 0; padding: 4px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line); transition: border-color 0.2s, background 0.2s; }
+.snip-steps .dot { display: inline-grid; place-items: center; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--muted); font-size: 0.65rem; font-weight: 700; }
 .snip-steps li.done { color: var(--ink); border-color: rgba(74, 222, 128, 0.4); background: rgba(74, 222, 128, 0.07); }
 .snip-steps li.done .dot { background: var(--ok); border-color: var(--ok); color: #04210f; font-size: 0; }
-.snip-steps li.done .dot::after { content: "✓"; font-size: 0.75rem; }
+.snip-steps li.done .dot::after { content: "✓"; font-size: 0.65rem; }
 #snipActions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 #snipActions #applySnippet, #snipActions #insertSnippet { grid-column: 1 / -1; justify-content: center; padding: 11px; font-size: 0.98rem; }
 #snipActions #insertSnippet { padding: 8px; font-size: 0.9rem; border-color: rgba(79, 216, 255, 0.45); }
@@ -252,6 +254,7 @@ body.resizing { cursor: ew-resize; user-select: none; }
   .brand-mark { display: none; }
   .maintabs [role="tab"] { padding: 8px 10px; font-size: 0.9rem; }
   .dock-scroll { max-height: 60vh; }
+  .dock .hdr { grid-template-columns: 1fr; }
   #snipActions { grid-template-columns: 1fr 1fr; }
   select { min-width: 0; flex: 1 1 100%; }
   main, .stylebar, .top-inner { padding-left: 12px; padding-right: 12px; }
