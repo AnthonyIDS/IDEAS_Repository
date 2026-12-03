@@ -483,78 +483,43 @@ footer { margin-top: 22px; display: flex; justify-content: space-between; flex-w
 </template>
 
 <template id="example-break-even">
-<div style="max-width: 760px; margin: 16px 0; padding: 20px; border: 1px solid #b8c9d6; border-top: 5px solid #00406e; border-radius: 12px; background-color: #ffffff; color: #17324d; font-family: Arial, sans-serif; line-height: 1.6;">
-
-  <h2 style="margin: 0 0 8px; color: #00406e;">
-    Worked Example: Can You Trust the AI’s Break-Even Estimate?
-  </h2>
-
-  <p>A campus print shop is deciding how many custom T-shirts it needs to sell each month to cover its costs. The owner gives an AI assistant three numbers:</p>
-
-  <ul>
+<h2 style="margin: 0 0 8px; color: #00406e;">Worked Example: Can You Trust the AI&rsquo;s Break-Even Estimate?</h2>
+<p>A campus print shop is deciding how many custom T-shirts it needs to sell each month to cover its costs. The owner gives an AI assistant three numbers:</p>
+<ul>
     <li>Monthly rent and equipment lease: <strong>$3,000</strong></li>
     <li>Selling price: <strong>$20 per shirt</strong></li>
     <li>Materials and printing: <strong>$8 per shirt</strong></li>
-  </ul>
-
-  <div style="margin: 16px 0; padding: 14px 16px; border-left: 5px solid #f2a900; background-color: #f7fafc; color: #17324d;">
-    <p style="margin: 0 0 4px;"><strong>AI assistant’s estimate</strong></p>
-    <blockquote style="margin: 0;">
-      “The shop needs to sell 150 shirts per month to break even.
-      I divided the $3,000 monthly cost by the $20 selling price.”
-    </blockquote>
-  </div>
-
-  <h3 style="margin: 18px 0 4px; color: #00406e;">Your turn</h3>
-  <p style="margin-top: 0;">
-    Would selling 150 shirts cover all of the shop’s costs? Work out the
-    break-even point and write one sentence explaining whether you would
-    use the AI’s estimate. Open as much help as you need.
-  </p>
-
-  <details style="margin: 12px 0; border: 1px solid #b8c9d6; border-radius: 8px;">
-    <summary style="padding: 12px 14px; background-color: #eaf2f8; color: #00406e; cursor: pointer;">
-      <strong>Hint 1: Which costs stay fixed?</strong>
-    </summary>
-    <div style="padding: 0 14px;">
-      <p>Imagine the shop sells zero shirts this month. Which bill would it
-        still owe? Now imagine it sells one shirt. Which additional cost
-        would it incur?</p>
-    </div>
-  </details>
-
-  <details style="margin: 12px 0; border: 1px solid #b8c9d6; border-radius: 8px;">
-    <summary style="padding: 12px 14px; background-color: #eaf2f8; color: #00406e; cursor: pointer;">
-      <strong>Hint 2: How much does each sale contribute?</strong>
-    </summary>
-    <div style="padding: 0 14px;">
-      <p>The shop collects $20 for each shirt and spends $8 to make it.
-        Subtract those amounts to find the <strong>contribution margin per
-        shirt</strong>. How many of those contributions would cover $3,000?</p>
-    </div>
-  </details>
-
-  <details style="margin: 12px 0 0; border: 1px solid #b8c9d6; border-radius: 8px;">
-    <summary style="padding: 12px 14px; background-color: #00406e; color: #ffffff; cursor: pointer;">
-      <strong>Reveal the full solution</strong>
-    </summary>
-    <div style="padding: 0 14px;">
-      <p><strong>The shop breaks even at 250 shirts per month.</strong></p>
-      <ol>
-        <li>Find the contribution margin: $20 − $8 = <strong>$12 per shirt</strong>.</li>
-        <li>Divide the monthly fixed costs by that margin: $3,000 ÷ $12 = <strong>250 shirts</strong>.</li>
-        <li>Check the result: 250 shirts bring in $5,000. Materials and printing cost $2,000.
-          The remaining $3,000 exactly covers rent and the equipment lease.</li>
-      </ol>
-      <p><strong>What went wrong in the AI’s reasoning?</strong>
-        Its division was correct, but it treated the entire $20 selling price
-        as available to pay rent and the lease. At 150 shirts, the shop would
-        still be <strong>$1,200 short</strong> because it also pays $8 to
-        produce each shirt.</p>
-    </div>
-  </details>
-
+</ul>
+<div style="margin: 16px 0; padding: 14px 16px; border-left: 5px solid #f2a900; background-color: #f7fafc; color: #17324d;">
+    <p style="margin: 0 0 4px;"><strong>AI assistant&rsquo;s estimate</strong></p>
+    <blockquote style="margin: 0;">&ldquo;The shop needs to sell 150 shirts per month to break even. I divided the $3,000 monthly cost by the $20 selling price.&rdquo;</blockquote>
 </div>
+<h3 style="margin: 18px 0 4px; color: #00406e;">Your turn</h3>
+<p style="margin-top: 0;">Would selling 150 shirts cover all of the shop&rsquo;s costs? Work out the break-even point and write one sentence explaining whether you would use the AI&rsquo;s estimate. Open as much help as you need.</p>
+<details style="margin: 12px 0px; border-radius: 8px; border: 1px solid #b8c9d6;">
+    <summary style="padding: 12px 14px; background-color: #eaf2f8; color: #00406e; cursor: pointer;"><strong>Hint 1: Which costs stay fixed?</strong></summary>
+    <div style="padding: 0 14px;">
+        <p>Imagine the shop sells zero shirts this month. Which bill would it still owe? Now imagine it sells one shirt. Which additional cost would it incur?</p>
+    </div>
+</details>
+<details style="margin: 12px 0px; border-radius: 8px; border: 1px solid #b8c9d6;">
+    <summary style="padding: 12px 14px; background-color: #eaf2f8; color: #00406e; cursor: pointer;"><strong>Hint 2: How much does each sale contribute?</strong></summary>
+    <div style="padding: 0 14px;">
+        <p>The shop collects $20 for each shirt and spends $8 to make it. Subtract those amounts to find the <strong>contribution margin per shirt</strong>. How many of those contributions would cover $3,000?</p>
+    </div>
+</details>
+<details style="margin: 12px 0px 0px; border-radius: 8px; border: 1px solid #b8c9d6;">
+    <summary style="padding: 12px 14px; background-color: #00406e; color: #ffffff; cursor: pointer;"><strong>Reveal the full solution</strong></summary>
+    <div style="padding: 0 14px;">
+        <p><strong>The shop breaks even at 250 shirts per month.</strong></p>
+        <ol>
+            <li>Find the contribution margin: $20 &minus; $8 = <strong>$12 per shirt</strong>.</li>
+            <li>Divide the monthly fixed costs by that margin: $3,000 &divide; $12 = <strong>250 shirts</strong>.</li>
+            <li>Check the result: 250 shirts bring in $5,000. Materials and printing cost $2,000. The remaining $3,000 exactly covers rent and the equipment lease.</li>
+        </ol>
+        <p><strong>What went wrong in the AI&rsquo;s reasoning?</strong> Its division was correct, but it treated the entire $20 selling price as available to pay rent and the lease. At 150 shirts, the shop would still be <strong>$1,200 short</strong> because it also pays $8 to produce each shirt.</p>
+    </div>
+</details>
 </template>
 
 <script>
