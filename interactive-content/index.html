@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Content | IDEAS Repository</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #f7f7f2; --panel: #fff; --ink: #182d33; --muted: #495e63;
+  --line: #c4ceca; --active: #dcefe6; --accent: #165b4b; --ring: #006b94;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #182426; --panel: #202e31; --ink: #f1f4ec; --muted: #b9c9c8;
+    --line: #51615e; --active: #294a40; --accent: #9dddc6; --ring: #78d5ff; }
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 "Source Sans 3", Arial, sans-serif }
+a { color: var(--accent); text-underline-offset: .2em }
+button, select, textarea { font: inherit }
+button, select { cursor: pointer }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px }
+.skip { position: absolute; left: 1rem; top: -8rem; background: white; color: #142f31; padding: .7rem; z-index: 2 }
+.skip:focus { top: .5rem }
+.wrap { width: min(1170px, 92%); margin-inline: auto }
+header { background: #173b40; color: #fff; border-bottom: 4px solid #dfb459 }
+header .wrap { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 1rem }
+header a { color: white; text-decoration: none }
+header a:hover { text-decoration: underline }
+.brand { display: inline-flex; gap: .65rem; align-items: center }
+.brand b { font-size: 1.17rem; letter-spacing: .09em }
+.brand span { border-left: 1px solid #94a9a8; padding-left: .65rem }
+.prototype { font-size: .9rem }
+main { padding-block: clamp(2rem,5vw,4rem) 3.5rem }
+h1 { margin: 0; font: 500 clamp(2.8rem,6.2vw,5.3rem)/1.02 "Instrument Serif", Georgia, serif; letter-spacing: -.045em }
+.intro { max-width: 66ch; color: var(--muted); margin: .9rem 0 2.3rem; font-size: 1.1rem }
+.workspace { display: grid; grid-template-columns: minmax(220px, .78fr) minmax(0, 2.22fr); gap: clamp(1rem,3vw,2.8rem); align-items: start }
+.label { font: 700 .76rem/1.4 Arial,sans-serif; letter-spacing: .085em; text-transform: uppercase; color: var(--muted) }
+nav h2 { margin: 0 0 .7rem }
+.picker { display: grid; gap: .5rem }
+.picker button { display: grid; grid-template-columns: 1.8rem 1fr; align-items: center; gap: .6rem; text-align: left; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 7px; padding: .85rem .9rem; font-weight: 650 }
+.picker button:hover { border-color: var(--accent) }
+.picker button[aria-pressed=true] { border-color: var(--accent); background: var(--active); box-shadow: inset 4px 0 var(--accent) }
+.glyph { font: bold 1.16rem/1.3 Georgia,serif; color: var(--accent); text-align: center }
+.stage { min-width: 0 }
+.tools { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; flex-wrap: wrap; margin-bottom: .65rem; min-height: 2.05rem }
+.tools h2 { margin: 0 }
+#variants { font-size: .88rem; color: var(--muted) }
+select { max-width: 100%; margin-left: .2rem; color: var(--ink); border: 1px solid var(--line); background: var(--panel); border-radius: 5px; padding: .26rem .4rem }
+.canvas { color-scheme: light; --ring: #006b94; background: white; color: #25363d; border: 1px solid #bac6c7; border-radius: 10px; box-shadow: 0 5px 16px #142e3210 }
+.crumb { margin: 0; padding: .72rem clamp(1rem,3vw,2rem); border-bottom: 1px solid #dae1e4; font: .85rem/1.5 Arial,sans-serif; color: #455d66 }
+.crumb span { color: #667981; padding: 0 .3rem }
+.page { padding: clamp(1rem,3vw,2rem); overflow-wrap: anywhere }
+.page-title { font: 400 clamp(1.5rem,3vw,2rem)/1.22 Arial,sans-serif; margin: 0 0 .65rem; color: #273842 }
+.page-intro { margin: 0 0 1.4rem; color: #40535d }
+#preview { font: 1rem/1.5 Arial,sans-serif }
+.faculty { padding: 1.1rem 0; color: var(--muted); margin: 0 }
+.faculty strong { color: var(--ink) }
+.code { border-top: 1px solid var(--line); padding-top: .8rem }
+.code summary { cursor: pointer; font-weight: bold; color: var(--accent) }
+.code p { margin: .7rem 0; font-size: .95rem }
+textarea { display: block; width: 100%; height: 10rem; padding: .8rem; font: .86rem/1.4 monospace; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 5px }
+#copy { margin: .65rem .5rem 0 0; border: 0; color: #fff; background: #165b4b; border-radius: 5px; padding: .5rem .9rem }
+@media(max-width: 700px) {
+  .workspace { grid-template-columns: minmax(0,1fr) }
+  .picker { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .picker button { padding: .65rem; grid-template-columns: 1fr; gap: 0; font-size: .94rem }
+  .glyph { display: none }
+  .intro { margin-bottom: 1.35rem }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to activities</a>
+<header><div class="wrap">
+  <a class="brand" href="../"><b>IDEAS</b><span>Repository</span></a>
+  <a class="prototype" href="../prototype/">Open prototype ↗</a>
+</div></header>
+<main id="main" class="wrap">
+  <h1>Interactive Content</h1>
+  <p class="intro">Explore four ways to build practice into a Canvas page. Choose an activity and try it as a student would.</p>
+  <noscript>Enable JavaScript to switch between previews, or <a href="../html-code.html">open the original snippet collection</a>.</noscript>
+  <div class="workspace">
+    <nav aria-labelledby="choose"><h2 class="label" id="choose">Choose an activity</h2>
+      <div class="picker">
+        <button type="button" data-activity="quick-check" aria-controls="demo" aria-pressed="true"><span aria-hidden="true" class="glyph">☑</span>Quick Check Quizzes</button>
+        <button type="button" data-activity="request" aria-controls="demo" aria-pressed="false"><span aria-hidden="true" class="glyph">⇄</span>Request Activity</button>
+        <button type="button" data-activity="flashcards" aria-controls="demo" aria-pressed="false"><span aria-hidden="true" class="glyph">▤</span>Flashcards</button>
+        <button type="button" data-activity="true-false" aria-controls="demo" aria-pressed="false"><span aria-hidden="true" class="glyph">±</span>True / False Challenge</button>
+      </div>
+    </nav>
+    <section class="stage" id="demo" aria-labelledby="preview-title">
+      <div class="tools"><h2 class="label" id="preview-title">Canvas page preview</h2>
+        <label id="variants"><span id="variant-label">Example</span> <select id="variant"></select></label>
+      </div>
+      <article class="canvas"><p class="crumb">Sample course <span aria-hidden="true">›</span> Pages</p>
+        <div class="page"><h2 class="page-title" id="lesson"></h2><p class="page-intro" id="directions"></p><div id="preview"></div></div>
+      </article>
+      <p class="faculty"><strong>Teaching idea.</strong> <span id="tip"></span></p>
+      <details class="code" id="reuse"><summary>Use this activity in Canvas</summary>
+        <p>Copy the activity HTML into a Canvas page’s HTML editor. Edit the wording for your course, save, and try the activity in Student View. These examples are ungraded.</p>
+        <label class="label" for="markup">Activity HTML</label><textarea id="markup" readonly spellcheck="false"></textarea>
+        <button id="copy" type="button">Copy HTML</button><span role="status" id="status"></span>
+      </details>
+    </section>
+  </div>
+</main>
+
+<template id="example-bias">
+<div style="font-family: Arial, sans-serif; color: #17324d; line-height: 1.6; border: 1px solid #d7e2ec; border-radius: 14px; padding: 22px; background: #f7fafc;">
+
+<h2 style="color: #00406e; margin-top: 0;">Quick Check</h2>
+
+<p><strong>Which statement best describes AI bias?</strong></p>
+
+<details style="margin-bottom: 12px;">
+
+<summary style="list-style: none; cursor: pointer; padding: 12px 16px; color: #000000; background: #ffffff; border: 1px solid #d7e2ec; border-radius: 10px;">A. AI may reflect patterns or gaps in its training data</summary>
+
+<div style="margin-top: 8px; padding: 14px; background: #e8f6ee; border-left: 5px solid #116149; border-radius: 8px; color: #17324d;"><strong>Correct!</strong> AI can reflect bias from the data it was trained on.</div>
+
+</details>
+
+<details style="margin-bottom: 12px;">
+
+<summary style="list-style: none; cursor: pointer; padding: 12px 16px; color: #000000; background: #ffffff; border: 1px solid #d7e2ec; border-radius: 10px;">B. AI is always neutral</summary>
+
+<div style="margin-top: 8px; padding: 14px; background: #fff0f0; border-left: 5px solid #a62b2b; border-radius: 8px; color: #17324d;"><strong>Not quite.</strong> AI can reflect bias from its training data.</div>
+
+</details>
+
+<details style="margin-bottom: 12px;">
+
+<summary style="list-style: none; cursor: pointer; padding: 12px 16px; color: #000000; background: #ffffff; border: 1px solid #d7e2ec; border-radius: 10px;">C. AI only uses current information</summary>
+
+<div style="margin-top: 8px; padding: 14px; background: #fff0f0; border-left: 5px solid #a62b2b; border-radius: 8px; color: #17324d;"><strong>Not quite.</strong> AI may not always have current information.</div>
+
+</details>
+
+<details>
+
+<summary style="list-style: none; cursor: pointer; padding: 12px 16px; color: #000000; background: #ffffff; border: 1px solid #d7e2ec; border-radius: 10px;">D. AI replaces the need for human judgment</summary>
+
+<div style="margin-top: 8px; padding: 14px; background: #fff0f0; border-left: 5px solid #a62b2b; border-radius: 8px; color: #17324d;"><strong>Not quite.</strong> Human judgment is still important when using AI.</div>
+
+</details>
+
+</div>
+</template>
+
+<template id="example-learning">
+<div style="font-family: Arial, sans-serif; color: #17324d; line-height: 1.6; border: 1px solid #d7e2ec; border-radius: 14px; padding: 22px; background: #f7fafc;">
+
+<h2 style="color: #00406e; margin-top: 0;">Quick Check</h2>
+
+<p><strong>How do Large Language Models primarily learn?</strong></p>
+
+<details style="margin-bottom: 12px;">
+
+<summary style="list-style: none; cursor: pointer; padding: 12px 16px; color: #000000; background: #ffffff; border: 1px solid #d7e2ec; border-radius: 10px;">A. By memorizing a database of facts</summary>
+
+<div style="margin-top: 8px; padding: 14px; background: #fff0f0; border-left: 5px solid #a62b2b; border-radius: 8px; color: #17324d;"><strong>Not quite.</strong> LLMs do not simply memorize facts.</div>
+
+</details>
+
+<details style="margin-bottom: 12px;">
+
+<summary style="list-style: none; cursor: pointer; padding: 12px 16px; color: #000000; background: #ffffff; border: 1px solid #d7e2ec; border-radius: 10px;">B. By predicting the next word in text</summary>
+
+<div style="margin-top: 8px; padding: 14px; background: #e8f6ee; border-left: 5px solid #116149; border-radius: 8px; color: #17324d;"><strong>Correct!</strong> Large Language Models learn by predicting the next word or token in a sequence of text.</div>
+
+</details>
+
+<details style="margin-bottom: 12px;">
+
+<summary style="list-style: none; cursor: pointer; padding: 12px 16px; color: #000000; background: #ffffff; border: 1px solid #d7e2ec; border-radius: 10px;">C. By watching videos like humans do</summary>
+
+<div style="margin-top: 8px; padding: 14px; background: #fff0f0; border-left: 5px solid #a62b2b; border-radius: 8px; color: #17324d;"><strong>Not quite.</strong> LLMs are primarily trained on text rather than learning like humans do.</div>
+
+</details>
+
+<details>
+
+<summary style="list-style: none; cursor: pointer; padding: 12px 16px; color: #000000; background: #ffffff; border: 1px solid #d7e2ec; border-radius: 10px;">D. By browsing the internet in real time</summary>
+
+<div style="margin-top: 8px; padding: 14px; background: #fff0f0; border-left: 5px solid #a62b2b; border-radius: 8px; color: #17324d;"><strong>Not quite.</strong> Most LLMs do not browse the internet in real time by default.</div>
+
+</details>
+
+</div>
+</template>
+
+<template id="example-prompts">
+<div style="font-family: Arial, sans-serif; color: #17324d; line-height: 1.6; border: 1px solid #d7e2ec; border-radius: 14px; padding: 22px; background: #f7fafc;">
+
+<h2 style="color: #00406e; margin-top: 0;">Quick Check</h2>
+
+<p><strong>What is one way to improve an AI prompt?</strong></p>
+
+<details style="margin-bottom: 12px;">
+
+<summary style="list-style: none; cursor: pointer; padding: 12px 16px; color: #000000; background: #ffffff; border: 1px solid #d7e2ec; border-radius: 10px;">A. Make it as vague as possible</summary>
+
+<div style="margin-top: 8px; padding: 14px; background: #fff0f0; border-left: 5px solid #a62b2b; border-radius: 8px; color: #17324d;"><strong>Not quite.</strong> Clear prompts usually produce better results.</div>
+
+</details>
+
+<details style="margin-bottom: 12px;">
+
+<summary style="list-style: none; cursor: pointer; padding: 12px 16px; color: #000000; background: #ffffff; border: 1px solid #d7e2ec; border-radius: 10px;">B. Avoid giving context</summary>
+
+<div style="margin-top: 8px; padding: 14px; background: #fff0f0; border-left: 5px solid #a62b2b; border-radius: 8px; color: #17324d;"><strong>Not quite.</strong> Context helps guide the AI response.</div>
+
+</details>
+
+<details style="margin-bottom: 12px;">
+
+<summary style="list-style: none; cursor: pointer; padding: 12px 16px; color: #000000; background: #ffffff; border: 1px solid #d7e2ec; border-radius: 10px;">C. Provide clear instructions and context</summary>
+
+<div style="margin-top: 8px; padding: 14px; background: #e8f6ee; border-left: 5px solid #116149; border-radius: 8px; color: #17324d;"><strong>Correct!</strong> Clear instructions and context help AI produce better responses.</div>
+
+</details>
+
+<details>
+
+<summary style="list-style: none; cursor: pointer; padding: 12px 16px; color: #000000; background: #ffffff; border: 1px solid #d7e2ec; border-radius: 10px;">D. Use only one-word prompts</summary>
+
+<div style="margin-top: 8px; padding: 14px; background: #fff0f0; border-left: 5px solid #a62b2b; border-radius: 8px; color: #17324d;"><strong>Not quite.</strong> One-word prompts often lack enough detail.</div>
+
+</details>
+
+</div>
+</template>
+
+<template id="example-verification">
+<div style="font-family: Arial, sans-serif; color: #17324d; line-height: 1.6; border: 1px solid #d7e2ec; border-radius: 14px; padding: 22px; background: #f7fafc;">
+
+<h2 style="color: #00406e; margin-top: 0;">Quick Check</h2>
+
+<p><strong>What should you do when AI provides important information?</strong></p>
+
+<details style="margin-bottom: 12px;">
+
+<summary style="list-style: none; cursor: pointer; padding: 12px 16px; color: #000000; background: #ffffff; border: 1px solid #d7e2ec; border-radius: 10px;">A. Assume it is always correct</summary>
+
+<div style="margin-top: 8px; padding: 14px; background: #fff0f0; border-left: 5px solid #a62b2b; border-radius: 8px; color: #17324d;"><strong>Not quite.</strong> AI can make mistakes.</div>
+
+</details>
+
+<details style="margin-bottom: 12px;">
+
+<summary style="list-style: none; cursor: pointer; padding: 12px 16px; color: #000000; background: #ffffff; border: 1px solid #d7e2ec; border-radius: 10px;">B. Copy it without reviewing</summary>
+
+<div style="margin-top: 8px; padding: 14px; background: #fff0f0; border-left: 5px solid #a62b2b; border-radius: 8px; color: #17324d;"><strong>Not quite.</strong> AI responses should be reviewed before use.</div>
+
+</details>
+
+<details style="margin-bottom: 12px;">
+
+<summary style="list-style: none; cursor: pointer; padding: 12px 16px; color: #000000; background: #ffffff; border: 1px solid #d7e2ec; border-radius: 10px;">C. Ignore the source of the information</summary>
+
+<div style="margin-top: 8px; padding: 14px; background: #fff0f0; border-left: 5px solid #a62b2b; border-radius: 8px; color: #17324d;"><strong>Not quite.</strong> Source quality matters.</div>
+
+</details>
+
+<details>
+
+<summary style="list-style: none; cursor: pointer; padding: 12px 16px; color: #000000; background: #ffffff; border: 1px solid #d7e2ec; border-radius: 10px;">D. Verify it using reliable sources</summary>
+
+<div style="margin-top: 8px; padding: 14px; background: #e8f6ee; border-left: 5px solid #116149; border-radius: 8px; color: #17324d;"><strong>Correct!</strong> Important information should be checked using reliable sources.</div>
+
+</details>
+
+</div>
+</template>
+
+<template id="example-request">
+<div style="font-family: Arial, sans-serif; color: #17324d; line-height: 1.6;">
+<div style="padding: 24px; border-radius: 13px 13px 0 0; border-bottom: 4px solid #f2a900; background: #00406e; color: #ffffff;">
+    <p style="margin: 0 0 12px; font-size: 13px;">SORT THREE REQUESTS</p>
+    <h3 style="margin: 0 0 12px; color: #ffffff; font-family: Georgia, serif; font-size: 28px; line-height: 1.25;">Where should your research begin?</h3>
+    <p style="margin: 0;">Choose an option, read the feedback, then use <strong>Next Request</strong> to move on.</p>
+</div>
+<div style="padding: 20px 24px; background: #f7fafc; border-bottom: 1px solid #b7cbdc;">
+    <p style="margin: 0 0 8px;"><strong style="color: #00406e;">Library database:</strong> Use this to locate scholarly articles or trace an author’s published findings.</p>
+    <p style="margin: 0 0 14px;"><strong style="color: #00406e;">AI assistant:</strong> Use this to brainstorm wording or generate ideas you can evaluate.</p>
+    <p style="margin: 0; font-size: 14px;">Keyboard: Tab to a choice, then press Enter or Space for feedback. Use Enter to activate the Previous and Next navigation buttons.</p>
+</div>
+<nav style="display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 24px; border-bottom: 1px solid #b7cbdc; background: #ffffff;" aria-label="Jump to a request"><a style="display: inline-block; padding: 10px 14px; border-radius: 6px; background: #f7fafc; color: #00406e; text-decoration: underline; border: 1px solid #72899c;" href="#research-request-1" aria-label="Go to Request 1 of 3">1</a> <a style="display: inline-block; padding: 10px 14px; border-radius: 6px; background: #f7fafc; color: #00406e; text-decoration: underline; border: 1px solid #72899c;" href="#research-request-2" aria-label="Go to Request 2 of 3">2</a> <a style="display: inline-block; padding: 10px 14px; border-radius: 6px; background: #f7fafc; color: #00406e; text-decoration: underline; border: 1px solid #72899c;" href="#research-request-3" aria-label="Go to Request 3 of 3">3</a> </nav>
+<div id="research-request-window" style="display: flex; flex-wrap: nowrap; align-items: stretch; width: 100%; max-width: 100%; overflow: hidden;" role="region" aria-label="Three-request activity cards">
+    <section id="research-request-1" style="display: flex; flex-direction: column; flex: 0 0 100%; width: 100%; min-width: 100%; max-width: 100%; background: #ffffff; color: #17324d;" aria-labelledby="research-request-heading-1">
+        <div style="padding: 24px;">
+            <h4 id="research-request-heading-1" style="margin: 0 0 16px; color: #00406e; font-size: 16px;">Request 1 of 3</h4>
+            <p style="margin: 0 0 18px; font-family: Georgia, serif; font-size: 24px; line-height: 1.45;">Your paper needs a peer-reviewed study on sleep and memory. Where would you start?</p>
+            <p style="margin: 0; font-size: 15px;"><strong>Which option fits best?</strong> Open your choice to read the feedback.</p>
+        </div>
+        <details style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; background: #f7fafc; color: #17324d;">
+            <summary style="padding: 16px 24px; cursor: pointer; color: #00406e;" aria-label="Request 1: Library database. Show feedback.">Library database</summary>
+            <div style="padding: 16px 24px; background: #edf7f1; color: #17324d;">
+                <p style="margin: 0 0 8px;"><strong>Good choice.</strong></p>
+                <p style="margin: 0;">A library database lets you filter for peer-reviewed work and read the study itself.</p>
+            </div>
+        </details>
+        <details style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; background: #f7fafc; color: #17324d;">
+            <summary style="padding: 16px 24px; cursor: pointer; color: #00406e;" aria-label="Request 1: AI assistant. Show feedback.">AI assistant</summary>
+            <div style="padding: 16px 24px; background: #fff6e5; color: #17324d;">
+                <p style="margin: 0 0 8px;"><strong>Consider the other option.</strong></p>
+                <p style="margin: 0;">An AI assistant can suggest search terms, but you still need to locate and read a published study.</p>
+            </div>
+        </details>
+        <div style="margin-top: auto; padding: 22px 24px 26px; border-top: 1px solid #d7e2ec; background: #f7fafc;">
+            <p style="margin: 0 0 10px; color: #435d72; font-size: 12px;">REQUEST 1 OF 3</p>
+            <nav style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px;" aria-label="Request 1 navigation"><a style="display: flex; align-items: center; justify-content: center; gap: 12px; flex: 0 1 280px; margin-left: auto; min-width: 0px; min-height: 58px; padding: 14px 20px; border-radius: 12px; background: #00406e; color: #ffffff; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; outline-offset: 3px; border: 1px solid #00406e;" href="#research-request-2" aria-label="Next Request: Request 2 of 3"><span>Next Request</span> <span style="display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); color: #ffffff; font-size: 20px; line-height: 1;" aria-hidden="true">&rarr;</span></a></nav>
+        </div>
+    </section>
+    <section id="research-request-2" style="display: flex; flex-direction: column; flex: 0 0 100%; width: 100%; min-width: 100%; max-width: 100%; background: #ffffff; color: #17324d;" aria-labelledby="research-request-heading-2">
+        <div style="padding: 24px;">
+            <h4 id="research-request-heading-2" style="margin: 0 0 16px; color: #00406e; font-size: 16px;">Request 2 of 3</h4>
+            <p style="margin: 0 0 18px; font-family: Georgia, serif; font-size: 24px; line-height: 1.45;">You have a broad topic, urban gardens. You want several possible research questions to discuss with your instructor.</p>
+            <p style="margin: 0; font-size: 15px;"><strong>Which option fits best?</strong> Open your choice to read the feedback.</p>
+        </div>
+        <details style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; background: #f7fafc; color: #17324d;">
+            <summary style="padding: 16px 24px; cursor: pointer; color: #00406e;" aria-label="Request 2: Library database. Show feedback.">Library database</summary>
+            <div style="padding: 16px 24px; background: #fff6e5; color: #17324d;">
+                <p style="margin: 0 0 8px;"><strong>Consider the other option.</strong></p>
+                <p style="margin: 0;">A database can show what researchers have published. For this first step, you want to brainstorm several ways to frame your question.</p>
+            </div>
+        </details>
+        <details style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; background: #f7fafc; color: #17324d;">
+            <summary style="padding: 16px 24px; cursor: pointer; color: #00406e;" aria-label="Request 2: AI assistant. Show feedback.">AI assistant</summary>
+            <div style="padding: 16px 24px; background: #edf7f1; color: #17324d;">
+                <p style="margin: 0 0 8px;"><strong>Good choice.</strong></p>
+                <p style="margin: 0;">Ask for possible research questions, then choose one you can investigate with evidence.</p>
+            </div>
+        </details>
+        <div style="margin-top: auto; padding: 22px 24px 26px; border-top: 1px solid #d7e2ec; background: #f7fafc;">
+            <p style="margin: 0 0 10px; color: #435d72; font-size: 12px;">REQUEST 2 OF 3</p>
+            <nav style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px;" aria-label="Request 2 navigation"><a style="display: flex; align-items: center; justify-content: center; gap: 12px; flex: 1 1 220px; min-width: 0px; min-height: 58px; padding: 14px 20px; border-radius: 12px; background: #ffffff; color: #00406e; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; outline-offset: 3px; border: 1px solid #6b879d;" href="#research-request-1" aria-label="Previous Request: Request 1 of 3"><span style="display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: #e8f0f7; color: #00406e; font-size: 20px; line-height: 1;" aria-hidden="true">&larr;</span> <span>Previous Request</span></a> <a style="display: flex; align-items: center; justify-content: center; gap: 12px; flex: 1 1 220px; min-width: 0px; min-height: 58px; padding: 14px 20px; border-radius: 12px; background: #00406e; color: #ffffff; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; outline-offset: 3px; border: 1px solid #00406e;" href="#research-request-3" aria-label="Next Request: Request 3 of 3"><span>Next Request</span> <span style="display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); color: #ffffff; font-size: 20px; line-height: 1;" aria-hidden="true">&rarr;</span></a></nav>
+        </div>
+    </section>
+    <section id="research-request-3" style="display: flex; flex-direction: column; flex: 0 0 100%; width: 100%; min-width: 100%; max-width: 100%; background: #ffffff; color: #17324d;" aria-labelledby="research-request-heading-3">
+        <div style="padding: 24px;">
+            <h4 id="research-request-heading-3" style="margin: 0 0 16px; color: #00406e; font-size: 16px;">Request 3 of 3</h4>
+            <p style="margin: 0 0 18px; font-family: Georgia, serif; font-size: 24px; line-height: 1.45;">A classmate shares an article title. You want to check whether its authors actually reported the finding your classmate described.</p>
+            <p style="margin: 0; font-size: 15px;"><strong>Which option fits best?</strong> Open your choice to read the feedback.</p>
+        </div>
+        <details style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; background: #f7fafc; color: #17324d;">
+            <summary style="padding: 16px 24px; cursor: pointer; color: #00406e;" aria-label="Request 3: Library database. Show feedback.">Library database</summary>
+            <div style="padding: 16px 24px; background: #edf7f1; color: #17324d;">
+                <p style="margin: 0 0 8px;"><strong>Good choice.</strong></p>
+                <p style="margin: 0;">Search for the title, open the article, and compare the claim with the authors’ results.</p>
+            </div>
+        </details>
+        <details style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; background: #f7fafc; color: #17324d;">
+            <summary style="padding: 16px 24px; cursor: pointer; color: #00406e;" aria-label="Request 3: AI assistant. Show feedback.">AI assistant</summary>
+            <div style="padding: 16px 24px; background: #fff6e5; color: #17324d;">
+                <p style="margin: 0 0 8px;"><strong>Consider the other option.</strong></p>
+                <p style="margin: 0;">A generated summary can miss context. Read the original results before citing the finding.</p>
+            </div>
+        </details>
+        <div style="margin-top: auto; padding: 22px 24px 26px; border-top: 1px solid #d7e2ec; background: #f7fafc;">
+            <p style="margin: 0 0 10px; color: #435d72; font-size: 12px;">REQUEST 3 OF 3</p>
+            <nav style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px;" aria-label="Request 3 navigation"><a style="display: flex; align-items: center; justify-content: center; gap: 12px; flex: 1 1 220px; min-width: 0px; min-height: 58px; padding: 14px 20px; border-radius: 12px; background: #ffffff; color: #00406e; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; outline-offset: 3px; border: 1px solid #6b879d;" href="#research-request-2" aria-label="Previous Request: Request 2 of 3"><span style="display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: #e8f0f7; color: #00406e; font-size: 20px; line-height: 1;" aria-hidden="true">&larr;</span> <span>Previous Request</span></a> <a style="display: flex; align-items: center; justify-content: center; gap: 12px; flex: 1 1 220px; min-width: 0px; min-height: 58px; padding: 14px 20px; border-radius: 12px; background: #00406e; color: #ffffff; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.3; text-align: center; text-decoration: none; outline-offset: 3px; border: 1px solid #00406e;" href="#research-request-1" aria-label="Back to Start: Request 1 of 3"><span>Back to Start</span> <span style="display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); color: #ffffff; font-size: 20px; line-height: 1;" aria-hidden="true">↺</span></a></nav>
+        </div>
+    </section>
+    </div>
+<details id="research-request-review" style="margin: 0; padding: 0; border-top: 1px solid #b7cbdc; color: #17324d; background: #f7fafc;">
+    <summary style="padding: 16px 24px; cursor: pointer; color: #00406e;">Review the suggested sorting</summary>
+    <div style="padding: 24px;">
+        <h4 id="research-request-review-heading" style="margin: 0 0 18px; color: #00406e; font-size: 24px;">Your three requests, sorted.</h4>
+        <p style="margin: 0 0 18px;">Compare these suggested starting points with your choices. This is a self-check; answers are not saved or graded.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+            <div style="flex: 1 1 220px; min-width: 0;">
+                <h5 style="margin: 0 0 10px; color: #00406e; font-size: 18px;">Library database</h5>
+                <ul style="margin: 0; padding-left: 22px;">
+                    <li style="margin-bottom: 8px;">Request 1: Find a peer-reviewed study</li>
+                    <li style="margin-bottom: 8px;">Request 3: Check a reported finding</li>
+                </ul>
+            </div>
+            <div style="flex: 1 1 220px; min-width: 0;">
+                <h5 style="margin: 0 0 10px; color: #00406e; font-size: 18px;">AI assistant</h5>
+                <ul style="margin: 0; padding-left: 22px;">
+                    <li style="margin-bottom: 8px;">Request 2: Brainstorm research questions</li>
+                </ul>
+            </div>
+        </div>
+        <p style="margin: 20px 0 0; border-left: 4px solid #f2a900; padding-left: 16px;"><strong>Takeaway:</strong> Choose a starting point that fits your task. Use original sources to verify the claims you include in your work.</p>
+    </div>
+</details>
+<div style="padding: 18px 24px; border-top: 1px solid #b7cbdc; border-radius: 0 0 13px 13px; background: #f7fafc; color: #435d72; font-size: 14px;">
+    <p style="margin: 0 0 8px;">This activity is for ungraded practice.</p>
+</div>
+</div>
+</template>
+
+<template id="example-classic">
+<div style="font-family: Arial, sans-serif; color: #17324d; background-color: #f7fafc; padding: 22px; border: 1px solid #d7e2ec; border-radius: 14px; line-height: 1.6;">
+  <h2 style="color: #00406e; margin-top: 0;">Flashcards: AI Fundamentals</h2>
+  <p style="color: #17324d;">Think of your answer, then select a card to reveal the definition.</p>
+  <details style="background-color: #ffffff; color: #17324d; border: 1px solid #d7e2ec; border-left: 5px solid #00406e; border-radius: 10px; padding: 16px; margin-bottom: 12px;">
+    <summary style="cursor: pointer; color: #00406e; font-weight: bold;">Card 1: What is a large language model (LLM)?</summary>
+    <div style="border-top: 1px solid #d7e2ec; margin-top: 12px; padding-top: 12px; color: #17324d;">
+      <p>An AI model trained to recognize language patterns and generate text.</p>
+    </div>
+  </details>
+  <details style="background-color: #ffffff; color: #17324d; border: 1px solid #d7e2ec; border-left: 5px solid #00406e; border-radius: 10px; padding: 16px; margin-bottom: 12px;">
+    <summary style="cursor: pointer; color: #00406e; font-weight: bold;">Card 2: What is an AI hallucination?</summary>
+    <div style="border-top: 1px solid #d7e2ec; margin-top: 12px; padding-top: 12px; color: #17324d;">
+      <p>An AI-generated response that presents inaccurate or fabricated information as if it were factual.</p>
+    </div>
+  </details>
+</div>
+</template>
+
+<template id="example-field-notes">
+<div style="background-color: #fbf7ed; color: #192f36; border: 1px solid #a0aaa2; border-radius: 14px; font-family: Arial, sans-serif; line-height: 1.55;">
+  <div style="background-color: #193d40; color: #ffffff; border-radius: 13px 13px 0 0; border-bottom: 5px solid #dfac55; padding: 22px;">
+    <p style="margin: 0; font-size: 0.85em; font-weight: bold; letter-spacing: 0.12em; color: #ffe0a4;">FIELD NOTES &nbsp;/&nbsp; AI STUDY SERIES</p>
+    <h2 style="margin: 8px 0; font-family: Georgia, serif; font-size: 2em; line-height: 1.15; color: #ffffff;">AI Fundamentals</h2>
+    <p style="margin: 0;">Recall your answer, then select a question to check it.</p>
+  </div>
+  <div style="padding: 18px;">
+    <details style="background-color: #fffdf8; border: 1px solid #83958e; border-radius: 8px; margin: 0 0 0;">
+      <summary style="cursor: pointer; padding: 16px; color: #193d40;">
+        <span style="color: #754114; font-weight: bold; letter-spacing: 0.08em;">Card 1</span><br />
+        <strong style="font-family: Georgia, serif; font-size: 1.3em;">What is a large language model (LLM)?</strong>
+      </summary>
+      <div style="margin: 0 16px 16px; border-top: 1px solid #83958e; padding-top: 12px;">
+        <p style="margin: 0; color: #193d40;"><strong>Answer</strong></p>
+        <p style="margin: 4px 0 0;">An AI model trained to recognize language patterns and generate text.</p>
+      </div>
+    </details>
+    <details style="background-color: #fffdf8; border: 1px solid #83958e; border-radius: 8px; margin: 14px 0 0;">
+      <summary style="cursor: pointer; padding: 16px; color: #193d40;">
+        <span style="color: #754114; font-weight: bold; letter-spacing: 0.08em;">Card 2</span><br />
+        <strong style="font-family: Georgia, serif; font-size: 1.3em;">What is an AI hallucination?</strong>
+      </summary>
+      <div style="margin: 0 16px 16px; border-top: 1px solid #83958e; padding-top: 12px;">
+        <p style="margin: 0; color: #193d40;"><strong>Answer</strong></p>
+        <p style="margin: 4px 0 0;">An AI-generated response that presents inaccurate or fabricated information as if it were factual.</p>
+      </div>
+    </details>
+  </div>
+</div>
+</template>
+
+<template id="example-challenge">
+<div style="font-family: Arial, sans-serif; color: #17324d; background-color: #f7fafc; padding: 22px; border: 1px solid #d7e2ec; border-radius: 14px; line-height: 1.6;">
+  <h2 style="color: #00406e; margin-top: 0;">True / False Challenge: AI Literacy</h2>
+  <p style="color: #17324d;">Decide whether each statement is true or false. Select your choice to reveal feedback. This is an ungraded practice activity.</p>
+  <div style="background-color: #ffffff; color: #17324d; border: 1px solid #d7e2ec; border-radius: 10px; padding: 16px; margin-bottom: 16px;">
+    <h3 style="color: #00406e; margin-top: 0;">Statement 1</h3>
+    <p><strong>AI-generated information should be verified before it is used in important decisions.</strong></p>
+    <details style="margin-bottom: 10px;">
+      <summary style="cursor: pointer; color: #17324d; background-color: #e6eef5; border: 1px solid #d7e2ec; border-radius: 8px; padding: 12px;">True</summary>
+      <div style="color: #17324d; background-color: #e8f6ee; border-left: 5px solid #116149; padding: 12px; margin-top: 8px; border-radius: 8px;"><strong>Correct!</strong> AI responses can contain errors, so checking important claims against trustworthy sources is essential.</div>
+    </details>
+    <details>
+      <summary style="cursor: pointer; color: #17324d; background-color: #e6eef5; border: 1px solid #d7e2ec; border-radius: 8px; padding: 12px;">False</summary>
+      <div style="color: #17324d; background-color: #fff0f0; border-left: 5px solid #a62b2b; padding: 12px; margin-top: 8px; border-radius: 8px;"><strong>Not quite.</strong> AI can generate plausible but incorrect information. Always verify important claims.</div>
+    </details>
+  </div>
+  <div style="background-color: #ffffff; color: #17324d; border: 1px solid #d7e2ec; border-radius: 10px; padding: 16px;">
+    <h3 style="color: #00406e; margin-top: 0;">Statement 2</h3>
+    <p><strong>A large language model guarantees that every source it cites is real.</strong></p>
+    <details style="margin-bottom: 10px;">
+      <summary style="cursor: pointer; color: #17324d; background-color: #e6eef5; border: 1px solid #d7e2ec; border-radius: 8px; padding: 12px;">True</summary>
+      <div style="color: #17324d; background-color: #fff0f0; border-left: 5px solid #a62b2b; padding: 12px; margin-top: 8px; border-radius: 8px;"><strong>Not quite.</strong> AI tools can fabricate or misidentify citations. Check the original sources.</div>
+    </details>
+    <details>
+      <summary style="cursor: pointer; color: #17324d; background-color: #e6eef5; border: 1px solid #d7e2ec; border-radius: 8px; padding: 12px;">False</summary>
+      <div style="color: #17324d; background-color: #e8f6ee; border-left: 5px solid #116149; padding: 12px; margin-top: 8px; border-radius: 8px;"><strong>Correct!</strong> Generated citations may be inaccurate or invented; confirm each source independently.</div>
+    </details>
+  </div>
+</div>
+</template>
+
+<script>
+const activities = {
+  "quick-check": {
+    lesson: "Checking your understanding of AI",
+    directions: "Choose an answer to see the feedback. You can try another choice.",
+    tip: "Place a question directly after a reading. Use each incorrect answer to address a specific misconception.",
+    label: "Question",
+    examples: [["bias", "AI bias"], ["learning", "How models learn"], ["prompts", "Writing prompts"], ["verification", "Verifying information"]]
+  },
+  request: {
+    lesson: "Choosing a research tool",
+    directions: "Three classmates need help with their research. Decide where each one should begin.",
+    tip: "Use short, realistic requests when students need to distinguish between two tools, methods, or services.",
+    examples: [["request", "Research requests"]]
+  },
+  flashcards: {
+    lesson: "Reviewing AI vocabulary",
+    directions: "Before opening each card, say the definition in your own words.",
+    tip: "Give students a chance to recall a term before they reveal its meaning. Both layouts use the same two questions.",
+    label: "Layout",
+    examples: [["classic", "Classic"], ["field-notes", "Field Notes"]]
+  },
+  "true-false": {
+    lesson: "Evaluating AI-generated claims",
+    directions: "Read each statement and make a prediction. Open your choice to compare your reasoning with the explanation.",
+    tip: "Pair each statement with a brief explanation so students can see why a claim holds up or where it breaks down.",
+    examples: [["challenge", "AI literacy"]]
+  }
+};
+const byId = id => document.getElementById(id);
+const buttons = document.querySelectorAll("[data-activity]");
+const variants = byId("variant");
+const markup = byId("markup");
+let selected;
+
+function renderExample() {
+  const template = byId("example-" + variants.value);
+  byId("preview").replaceChildren(template.content.cloneNode(true));
+  markup.value = template.innerHTML.trim();
+  byId("status").textContent = "";
+}
+
+function showActivity(key) {
+  selected = key;
+  const activity = activities[key];
+  for (const button of buttons) {
+    button.setAttribute("aria-pressed", String(button.dataset.activity === key));
+  }
+  byId("lesson").textContent = activity.lesson;
+  byId("directions").textContent = activity.directions;
+  byId("tip").textContent = activity.tip;
+  byId("variants").hidden = activity.examples.length === 1;
+  byId("variant-label").textContent = activity.label || "Example";
+  variants.replaceChildren(...activity.examples.map(([id, title]) => new Option(title, id)));
+  byId("reuse").open = false;
+  renderExample();
+}
+
+function rememberSelection() {
+  const url = new URL(location.href);
+  url.hash = "";
+  url.searchParams.set("activity", selected);
+  url.searchParams.set("example", variants.value);
+  history.replaceState(null, "", url);
+}
+
+for (const button of buttons) {
+  button.addEventListener("click", () => {
+    if (selected !== button.dataset.activity) {
+      showActivity(button.dataset.activity);
+      rememberSelection();
+    }
+  });
+}
+variants.addEventListener("change", () => {
+  renderExample();
+  rememberSelection();
+});
+byId("copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(markup.value);
+    byId("status").textContent = "Activity HTML copied.";
+  } catch {
+    markup.focus();
+    markup.select();
+    byId("status").textContent = "HTML selected. Use your device’s Copy command.";
+  }
+});
+function loadSelection() {
+  const params = new URLSearchParams(location.search);
+  const key = location.hash.startsWith("#research-request-") ? "request" : params.get("activity");
+  showActivity(Object.hasOwn(activities, key) ? key : "quick-check");
+  if (activities[selected].examples.some(([id]) => id === params.get("example"))) {
+    variants.value = params.get("example");
+    renderExample();
+  }
+  if (selected === "request" && location.hash) {
+    byId(location.hash.slice(1))?.scrollIntoView({block: "nearest", inline: "start"});
+  }
+}
+loadSelection();
+window.addEventListener("popstate", () => {
+  const target = byId(location.hash.slice(1));
+  if (selected === "request" && target?.closest("#preview")) return;
+  loadSelection();
+});
+</script>
+</body>
+</html>
