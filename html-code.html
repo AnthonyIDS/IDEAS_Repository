@@ -303,7 +303,7 @@
       <button class="nav-button" type="button" onclick="showPage('student-example', this)">👩‍🎓 Callout Box</button>
       <button class="nav-button" type="button" onclick="showPage('emoji', this)">Emoji</button>
       <button class="nav-button" type="button" onclick="showPage('tables', this)">Tables</button>
-      <button class="nav-button" type="button" onclick="showPage('ai-callout', this)">💡 AI Information Call Out Box</button>
+      <button class="nav-button" type="button" onclick="showPage('ai-callout', this)">💡 AI Call Out Box</button>
       <button class="nav-button" type="button" onclick="showPage('ai-policy-indicators', this)">AI Policy Indicators</button>
       <button class="nav-button" type="button" onclick="showPage('accordion-dropdowns', this)">▾ Accordion Dropdowns</button>
       <button class="nav-button" type="button" onclick="showPage('clickable-steps', this)">🧭 Clickable Steps</button>
@@ -2136,149 +2136,82 @@
 
 
     <section id="ai-callout" class="snippet-page">
-      <h2 class="snippet-title">💡 AI Information Call Out Box</h2>
-      <p class="preview-label" style="margin-top: 28px;">Preview - AI Policy (Red)</p>
-      <div class="preview-box">
-<div style="background-color: #fff5f5; border: 1px solid #edc6c6; border-top: 5px solid #b42332; border-radius: 12px; padding: 24px; margin: 20px 0; font-family: Arial, sans-serif; color: #27343b; line-height: 1.7;">
-    <p style="margin: 0 0 14px;"><span style="display: inline-block; background-color: #fbe0e3; color: #851b28; border: 1px solid #edc6c6; border-radius: 6px; padding: 4px 12px; font-size: 12px; font-weight: bold; letter-spacing: 1px;">RED — NO AI</span></p>
-    <h3 style="margin: 0 0 12px; color: #851b28; font-size: 24px;"><strong>AI Policy</strong></h3>
-    <p style="margin: 0 0 16px;">AI use is not permitted for <strong>[Assignment Name]</strong>. Complete this assignment without AI assistance.</p>
-    <p style="margin: 0 0 16px;"><strong style="color: #851b28;">Why this policy applies:</strong><br />[Explain why students need to complete this assignment without AI. Connect the decision to the independent thinking, foundational skills, or learning outcomes being assessed.]</p>
-    <p style="margin: 0 0 16px;"><strong style="color: #851b28;">Independent work expectations:</strong><br />[Describe the work students must complete on their own and clarify which AI features or tools fall under this restriction, including AI features built into other software.]</p>
-    <p style="margin: 0 0 16px;"><strong style="color: #851b28;">Available support:</strong><br />[List non-AI resources students may use, such as course materials, instructor feedback, tutoring, or the writing center.]</p>
-    <div style="background-color: #ffffff; border: 1px solid #edc6c6; border-radius: 8px; padding: 14px 16px; color: #17324d;">
-        <p style="margin: 0;"><strong>Before you begin:</strong> If you are unsure whether a tool includes AI or falls under this policy, ask your instructor before using it.</p>
+      <h2 class="snippet-title">💡 AI Call Out Box</h2>
+      <div class="ai-callout-example" style="margin-bottom: 28px;">
+        <h3 class="preview-label">Style 1</h3>
+        <div class="preview-box">
+<div style="background-color: #f5f2ff; border-width: 1px 1px 1px 6px; border-style: solid; border-color: #ded5f5 #ded5f5 #ded5f5 #7550c8; padding: 20px 24px; border-radius: 12px; margin: 20px 0px; color: #2d2638;">
+    <h4 style="color: #59379c; margin: 0 0 12px; font-size: 18px;"><strong><span aria-hidden="true">✦</span> AI Prompt</strong></h4>
+    <p style="margin: 0 0 12px; line-height: 1.6;">Copy and paste the prompt below. Make sure to verify any claims the AI makes. Check the validity of any sources AI provides.</p>
+    <div style="background-color: #ffffff; padding: 16px; border-radius: 8px; color: #17324d; border: 1px solid #ded5f5;">
+        <p style="margin: 0; line-height: 1.6;"><strong>Prompt: </strong>Paste prompt here</p>
     </div>
 </div>
-      </div>
-      <p class="code-label">Code - AI Policy (Red)</p>
-      <div class="copy-controls">
-        <button class="copy-html-button" type="button" data-copy-target="snippet-code-10" aria-controls="snippet-code-10">Copy HTML</button>
-        <span class="copy-status" role="status" aria-live="polite"></span>
-      </div>
-      <pre><code id="snippet-code-10">&lt;div style="background-color: #fff5f5; border: 1px solid #edc6c6; border-top: 5px solid #b42332; border-radius: 12px; padding: 24px; margin: 20px 0; font-family: Arial, sans-serif; color: #27343b; line-height: 1.7;"&gt;
-    &lt;p style="margin: 0 0 14px;"&gt;&lt;span style="display: inline-block; background-color: #fbe0e3; color: #851b28; border: 1px solid #edc6c6; border-radius: 6px; padding: 4px 12px; font-size: 12px; font-weight: bold; letter-spacing: 1px;"&gt;RED — NO AI&lt;/span&gt;&lt;/p&gt;
-    &lt;h3 style="margin: 0 0 12px; color: #851b28; font-size: 24px;"&gt;&lt;strong&gt;AI Policy&lt;/strong&gt;&lt;/h3&gt;
-    &lt;p style="margin: 0 0 16px;"&gt;AI use is not permitted for &lt;strong&gt;[Assignment Name]&lt;/strong&gt;. Complete this assignment without AI assistance.&lt;/p&gt;
-    &lt;p style="margin: 0 0 16px;"&gt;&lt;strong style="color: #851b28;"&gt;Why this policy applies:&lt;/strong&gt;&lt;br /&gt;[Explain why students need to complete this assignment without AI. Connect the decision to the independent thinking, foundational skills, or learning outcomes being assessed.]&lt;/p&gt;
-    &lt;p style="margin: 0 0 16px;"&gt;&lt;strong style="color: #851b28;"&gt;Independent work expectations:&lt;/strong&gt;&lt;br /&gt;[Describe the work students must complete on their own and clarify which AI features or tools fall under this restriction, including AI features built into other software.]&lt;/p&gt;
-    &lt;p style="margin: 0 0 16px;"&gt;&lt;strong style="color: #851b28;"&gt;Available support:&lt;/strong&gt;&lt;br /&gt;[List non-AI resources students may use, such as course materials, instructor feedback, tutoring, or the writing center.]&lt;/p&gt;
-    &lt;div style="background-color: #ffffff; border: 1px solid #edc6c6; border-radius: 8px; padding: 14px 16px; color: #17324d;"&gt;
-        &lt;p style="margin: 0;"&gt;&lt;strong&gt;Before you begin:&lt;/strong&gt; If you are unsure whether a tool includes AI or falls under this policy, ask your instructor before using it.&lt;/p&gt;
-    &lt;/div&gt;
-&lt;/div&gt;</code></pre>
-
-      <p class="preview-label" style="margin-top: 28px;">Preview - AI Policy (Yellow)</p>
-      <div class="preview-box">
-<div style="background-color: #fffbed; border: 1px solid #ead9a0; border-top: 5px solid #d2a118; border-radius: 12px; padding: 24px; margin: 20px 0; font-family: Arial, sans-serif; color: #27343b; line-height: 1.7;">
-    <p style="margin: 0 0 14px;"><span style="display: inline-block; background-color: #ffedb1; color: #705000; border: 1px solid #ead9a0; border-radius: 6px; padding: 4px 12px; font-size: 12px; font-weight: bold; letter-spacing: 1px;">YELLOW — SOME AI</span></p>
-    <h3 style="margin: 0 0 12px; color: #705000; font-size: 24px;"><strong>AI Policy</strong></h3>
-    <p style="margin: 0 0 16px;">Limited AI use is acceptable for <strong>[Assignment Name]</strong>, only within the boundaries described below.</p>
-    <p style="margin: 0 0 16px;"><strong style="color: #705000;">Why this policy applies:</strong><br />[Explain why limited AI support is appropriate for this assignment and which skills students still need to demonstrate independently.]</p>
-    <p style="margin: 0 0 16px;"><strong style="color: #705000;">AI boundaries:</strong><br />[Specify the stages or tasks where AI may be used, such as brainstorming or feedback, and identify the work students must complete independently. Be explicit about whether AI-generated content may appear in the submission.]</p>
-    <p style="margin: 0 0 16px;"><strong style="color: #705000;">Disclosure requirements:</strong><br />[Explain how students should identify the AI tools used, describe the specific assistance received, and provide prompts or outputs if required. State what students should report if they did not use AI.]</p>
-    <div style="background-color: #ffffff; border: 1px solid #ead9a0; border-radius: 8px; padding: 14px 16px; color: #17324d;">
-        <p style="margin: 0;"><strong>Before you begin:</strong> If a use of AI is not clearly covered by these boundaries, ask your instructor before using it.</p>
-    </div>
-</div>
-      </div>
-      <p class="code-label">Code - AI Policy (Yellow)</p>
-      <div class="copy-controls">
-        <button class="copy-html-button" type="button" data-copy-target="snippet-code-11" aria-controls="snippet-code-11">Copy HTML</button>
-        <span class="copy-status" role="status" aria-live="polite"></span>
-      </div>
-      <pre><code id="snippet-code-11">&lt;div style="background-color: #fffbed; border: 1px solid #ead9a0; border-top: 5px solid #d2a118; border-radius: 12px; padding: 24px; margin: 20px 0; font-family: Arial, sans-serif; color: #27343b; line-height: 1.7;"&gt;
-    &lt;p style="margin: 0 0 14px;"&gt;&lt;span style="display: inline-block; background-color: #ffedb1; color: #705000; border: 1px solid #ead9a0; border-radius: 6px; padding: 4px 12px; font-size: 12px; font-weight: bold; letter-spacing: 1px;"&gt;YELLOW — SOME AI&lt;/span&gt;&lt;/p&gt;
-    &lt;h3 style="margin: 0 0 12px; color: #705000; font-size: 24px;"&gt;&lt;strong&gt;AI Policy&lt;/strong&gt;&lt;/h3&gt;
-    &lt;p style="margin: 0 0 16px;"&gt;Limited AI use is acceptable for &lt;strong&gt;[Assignment Name]&lt;/strong&gt;, only within the boundaries described below.&lt;/p&gt;
-    &lt;p style="margin: 0 0 16px;"&gt;&lt;strong style="color: #705000;"&gt;Why this policy applies:&lt;/strong&gt;&lt;br /&gt;[Explain why limited AI support is appropriate for this assignment and which skills students still need to demonstrate independently.]&lt;/p&gt;
-    &lt;p style="margin: 0 0 16px;"&gt;&lt;strong style="color: #705000;"&gt;AI boundaries:&lt;/strong&gt;&lt;br /&gt;[Specify the stages or tasks where AI may be used, such as brainstorming or feedback, and identify the work students must complete independently. Be explicit about whether AI-generated content may appear in the submission.]&lt;/p&gt;
-    &lt;p style="margin: 0 0 16px;"&gt;&lt;strong style="color: #705000;"&gt;Disclosure requirements:&lt;/strong&gt;&lt;br /&gt;[Explain how students should identify the AI tools used, describe the specific assistance received, and provide prompts or outputs if required. State what students should report if they did not use AI.]&lt;/p&gt;
-    &lt;div style="background-color: #ffffff; border: 1px solid #ead9a0; border-radius: 8px; padding: 14px 16px; color: #17324d;"&gt;
-        &lt;p style="margin: 0;"&gt;&lt;strong&gt;Before you begin:&lt;/strong&gt; If a use of AI is not clearly covered by these boundaries, ask your instructor before using it.&lt;/p&gt;
-    &lt;/div&gt;
-&lt;/div&gt;</code></pre>
-
-      <p class="preview-label" style="margin-top: 28px;">Preview - AI Policy (Green)</p>
-      <div class="preview-box">
-<div style="background-color: #f0f9f4; border: 1px solid #bedfcd; border-top: 5px solid #238354; border-radius: 12px; padding: 24px; margin: 20px 0; font-family: Arial, sans-serif; color: #27343b; line-height: 1.7;">
-    <p style="margin: 0 0 14px;"><span style="display: inline-block; background-color: #d9f0e3; color: #155c3b; border: 1px solid #bedfcd; border-radius: 6px; padding: 4px 12px; font-size: 12px; font-weight: bold; letter-spacing: 1px;">GREEN — AI USE ACCEPTABLE</span></p>
-    <h3 style="margin: 0 0 12px; color: #155c3b; font-size: 24px;"><strong>AI Policy</strong></h3>
-    <p style="margin: 0 0 16px;">AI use is acceptable for <strong>[Assignment Name]</strong>. You remain responsible for the accuracy, quality, and integrity of your submitted work.</p>
-    <p style="margin: 0 0 16px;"><strong style="color: #155c3b;">Why this policy applies:</strong><br />[Explain how using AI supports this assignment's learning goals, such as evaluating outputs, refining ideas, or applying disciplinary judgment.]</p>
-    <p style="margin: 0 0 16px;"><strong style="color: #155c3b;">Responsible AI use:</strong><br />Review and verify AI outputs, check any sources or citations, and ensure you can explain your submitted work. [Add any assignment-specific expectations for evaluating, adapting, or documenting AI-assisted work.]</p>
-    <p style="margin: 0 0 16px;"><strong style="color: #155c3b;">Disclosure requirements:</strong><br />[Explain how students should acknowledge the AI tools used and their contribution, including any required prompts, outputs, or reflection. State what students should report if they did not use AI.]</p>
-    <div style="background-color: #ffffff; border: 1px solid #bedfcd; border-radius: 8px; padding: 14px 16px; color: #17324d;">
-        <p style="margin: 0;"><strong>Before you begin:</strong> AI use is acceptable, but it is not required unless the assignment instructions say otherwise. Ask your instructor if you need clarification about expectations.</p>
-    </div>
-</div>
-      </div>
-      <p class="code-label">Code - AI Policy (Green)</p>
-      <div class="copy-controls">
-        <button class="copy-html-button" type="button" data-copy-target="snippet-code-12" aria-controls="snippet-code-12">Copy HTML</button>
-        <span class="copy-status" role="status" aria-live="polite"></span>
-      </div>
-      <pre><code id="snippet-code-12">&lt;div style="background-color: #f0f9f4; border: 1px solid #bedfcd; border-top: 5px solid #238354; border-radius: 12px; padding: 24px; margin: 20px 0; font-family: Arial, sans-serif; color: #27343b; line-height: 1.7;"&gt;
-    &lt;p style="margin: 0 0 14px;"&gt;&lt;span style="display: inline-block; background-color: #d9f0e3; color: #155c3b; border: 1px solid #bedfcd; border-radius: 6px; padding: 4px 12px; font-size: 12px; font-weight: bold; letter-spacing: 1px;"&gt;GREEN — AI USE ACCEPTABLE&lt;/span&gt;&lt;/p&gt;
-    &lt;h3 style="margin: 0 0 12px; color: #155c3b; font-size: 24px;"&gt;&lt;strong&gt;AI Policy&lt;/strong&gt;&lt;/h3&gt;
-    &lt;p style="margin: 0 0 16px;"&gt;AI use is acceptable for &lt;strong&gt;[Assignment Name]&lt;/strong&gt;. You remain responsible for the accuracy, quality, and integrity of your submitted work.&lt;/p&gt;
-    &lt;p style="margin: 0 0 16px;"&gt;&lt;strong style="color: #155c3b;"&gt;Why this policy applies:&lt;/strong&gt;&lt;br /&gt;[Explain how using AI supports this assignment's learning goals, such as evaluating outputs, refining ideas, or applying disciplinary judgment.]&lt;/p&gt;
-    &lt;p style="margin: 0 0 16px;"&gt;&lt;strong style="color: #155c3b;"&gt;Responsible AI use:&lt;/strong&gt;&lt;br /&gt;Review and verify AI outputs, check any sources or citations, and ensure you can explain your submitted work. [Add any assignment-specific expectations for evaluating, adapting, or documenting AI-assisted work.]&lt;/p&gt;
-    &lt;p style="margin: 0 0 16px;"&gt;&lt;strong style="color: #155c3b;"&gt;Disclosure requirements:&lt;/strong&gt;&lt;br /&gt;[Explain how students should acknowledge the AI tools used and their contribution, including any required prompts, outputs, or reflection. State what students should report if they did not use AI.]&lt;/p&gt;
-    &lt;div style="background-color: #ffffff; border: 1px solid #bedfcd; border-radius: 8px; padding: 14px 16px; color: #17324d;"&gt;
-        &lt;p style="margin: 0;"&gt;&lt;strong&gt;Before you begin:&lt;/strong&gt; AI use is acceptable, but it is not required unless the assignment instructions say otherwise. Ask your instructor if you need clarification about expectations.&lt;/p&gt;
-    &lt;/div&gt;
-&lt;/div&gt;</code></pre>
-
-      <p class="preview-label">Preview</p>
-      <div class="preview-box">
-        <div style="padding: 24px; text-align: left; background: linear-gradient(135deg, #1f2933 0%, #2f3e4d 100%); border-left: 8px solid #f2a900; border-radius: 14px; margin: 20px 0; font-family: Arial, sans-serif; color: #e5edf5; line-height: 1.7;">
-          <h3 style="margin-top: 0; color: #f2a900; font-size: 24px;">💡 AI Insights</h3>
-          <p style="font-size: 16px; margin-bottom: 18px; color: #d6dee6;">AI can act as a creative partner for designing courses that are accessible, inclusive, and engaging. When aligned with the three <strong>UDL principles</strong>, AI supports flexibility from the start.</p>
-          <ul style="padding-left: 22px; margin: 12px 0;">
-            <li style="margin-bottom: 16px;"><strong style="color: #f2a900;">Representation:</strong> Offer content in multiple accessible formats.<br /><em style="color: #c7d0d9;">Example:</em> Generate summaries, transcripts, or captions using tools like <a class="inline_disabled" style="color: #7fc4ff;" href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Copilot</a> or <a class="inline_disabled" style="color: #7fc4ff;" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>.</li>
-          </ul>
         </div>
-      </div>
-      <p class="code-label">Code</p>
-      <div class="copy-controls">
-        <button class="copy-html-button" type="button" data-copy-target="snippet-code-13" aria-controls="snippet-code-13">Copy HTML</button>
-        <span class="copy-status" role="status" aria-live="polite"></span>
-      </div>
-      <pre><code id="snippet-code-13">&lt;div style="padding: 24px; text-align: left; background: linear-gradient(135deg, #1f2933 0%, #2f3e4d 100%); border-left: 8px solid #f2a900; border-radius: 14px; margin: 20px 0; font-family: Arial, sans-serif; color: #e5edf5; line-height: 1.7;"&gt;
-    &lt;h3 style="margin-top: 0; color: #f2a900; font-size: 24px;"&gt;💡 AI Insights&lt;/h3&gt;
-    &lt;p style="font-size: 16px; margin-bottom: 18px; color: #d6dee6;"&gt;AI can act as a creative partner for designing courses that are accessible, inclusive, and engaging. When aligned with the three &lt;strong&gt;UDL principles&lt;/strong&gt;, AI supports flexibility from the start.&lt;/p&gt;
-    &lt;ul style="padding-left: 22px; margin: 12px 0;"&gt;
-        &lt;li style="margin-bottom: 16px;"&gt;&lt;strong style="color: #f2a900;"&gt;Representation:&lt;/strong&gt; Offer content in multiple accessible formats.&lt;br /&gt;&lt;em style="color: #c7d0d9;"&gt;Example:&lt;/em&gt; Generate summaries, transcripts, or captions using tools like &lt;a class="inline_disabled" style="color: #7fc4ff;" href="https://copilot.microsoft.com/" target="_blank" rel="noopener"&gt;Copilot&lt;/a&gt; or &lt;a class="inline_disabled" style="color: #7fc4ff;" href="https://chatgpt.com/" target="_blank" rel="noopener"&gt;ChatGPT&lt;/a&gt;.&lt;/li&gt;
-    &lt;/ul&gt;
-&lt;/div&gt;</code></pre>
-      <p></p>
-            <p class="preview-label" style="margin-top: 24px;">Preview - IgniteAI Prompt</p>
-      <div class="preview-box">
-        <div style="background-color: #f5f2ff; border-width: 1px 1px 1px 6px; border-style: solid; border-color: #ded5f5 #ded5f5 #ded5f5 #7550c8; padding: 20px 24px; border-radius: 12px; margin: 20px 0px; color: #2d2638;">
-          <h4 style="color: #59379c; margin: 0 0 12px; font-size: 18px;"><span aria-hidden="true">✦</span> IgniteAI Prompt</h4>
-          <p style="margin: 0 0 12px; line-height: 1.6;">Copy and paste the prompt below into IgniteAI to draft your &ldquo;About This Course&rdquo; section. This provides you with a draft of the content that you can adapt to your liking. When complete, highlight and delete this section.</p>
-          <div style="background-color: #ffffff; padding: 16px; border-radius: 8px; border: 1px solid #ded5f5; color: #17324d;">
-            <p style="margin: 0; line-height: 1.6;"><strong>Prompt: </strong>Paste prompt here</p>
-          </div>
+        <p class="code-label">Code</p>
+        <div class="copy-controls">
+          <button class="copy-html-button" type="button" data-copy-target="ai-callout-style-1-code" aria-controls="ai-callout-style-1-code">Copy HTML</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
         </div>
-      </div>
-
-      <p class="code-label">Code</p>
-      <div class="copy-controls">
-        <button class="copy-html-button" type="button" data-copy-target="snippet-code-14" aria-controls="snippet-code-14">Copy HTML</button>
-        <span class="copy-status" role="status" aria-live="polite"></span>
-      </div>
-      <pre><code id="snippet-code-14">&lt;div style="background-color: #f5f2ff; border-width: 1px 1px 1px 6px; border-style: solid; border-color: #ded5f5 #ded5f5 #ded5f5 #7550c8; padding: 20px 24px; border-radius: 12px; margin: 20px 0px; color: #2d2638;"&gt;
-    &lt;h4 style="color: #59379c; margin: 0 0 12px; font-size: 18px;"&gt;&lt;span aria-hidden="true"&gt;✦&lt;/span&gt; IgniteAI Prompt&lt;/h4&gt;
-    &lt;p style="margin: 0 0 12px; line-height: 1.6;"&gt;Copy and paste the prompt below into IgniteAI to draft your &amp;ldquo;About This Course&amp;rdquo; section. This provides you with a draft of the content that you can adapt to your liking. When complete, highlight and delete this section.&lt;/p&gt;
-    &lt;div style="background-color: #ffffff; padding: 16px; border-radius: 8px; border: 1px solid #ded5f5; color: #17324d;"&gt;
+        <pre><code id="ai-callout-style-1-code">&lt;div style="background-color: #f5f2ff; border-width: 1px 1px 1px 6px; border-style: solid; border-color: #ded5f5 #ded5f5 #ded5f5 #7550c8; padding: 20px 24px; border-radius: 12px; margin: 20px 0px; color: #2d2638;"&gt;
+    &lt;h4 style="color: #59379c; margin: 0 0 12px; font-size: 18px;"&gt;&lt;strong&gt;&lt;span aria-hidden="true"&gt;✦&lt;/span&gt; AI Prompt&lt;/strong&gt;&lt;/h4&gt;
+    &lt;p style="margin: 0 0 12px; line-height: 1.6;"&gt;Copy and paste the prompt below. Make sure to verify any claims the AI makes. Check the validity of any sources AI provides.&lt;/p&gt;
+    &lt;div style="background-color: #ffffff; padding: 16px; border-radius: 8px; color: #17324d; border: 1px solid #ded5f5;"&gt;
         &lt;p style="margin: 0; line-height: 1.6;"&gt;&lt;strong&gt;Prompt: &lt;/strong&gt;Paste prompt here&lt;/p&gt;
     &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-    </section>
+      </div>
 
-    
+      <div class="ai-callout-example" style="margin-bottom: 28px;">
+        <h3 class="preview-label">Style 2</h3>
+        <div class="preview-box">
+<div style="margin: 20px 0; overflow: hidden; background-color: #ffffff; color: #17324d; border: 1px solid #b9cedc; border-radius: 12px;">
+    <div style="padding: 16px 20px; background-color: #00406e; color: #ffffff;">
+        <p style="margin: 0 0 5px; color: #ffcf66; font-size: 13px; font-weight: bold; letter-spacing: 0.06em;">WORKING WITH AI</p>
+        <h4 style="margin: 0; color: #ffffff; font-size: 20px; line-height: 1.3;">Test your understanding of a concept</h4>
+    </div>
+    <div style="padding: 18px 20px;">
+        <p style="margin: 0; line-height: 1.6;"><strong style="color: #00406e;">Use AI to explore.</strong> Choose one concept from this module and ask AI to explain it using an everyday example.</p>
+        <div style="margin: 14px 0 0; padding: 12px 16px; background-color: #f3f7fa; color: #17324d; border-left: 4px solid #e4a11b; border-radius: 0 6px 6px 0;">
+            <p style="margin: 0; line-height: 1.6;"><strong style="color: #00406e;">Your part.</strong> Compare the example with the definition in your course reading. In your own words, explain where the example fits and where it falls short.</p>
+        </div>
+    </div>
+</div>
+        </div>
+        <p class="code-label">Code</p>
+        <div class="copy-controls">
+          <button class="copy-html-button" type="button" data-copy-target="ai-callout-style-2-code" aria-controls="ai-callout-style-2-code">Copy HTML</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <pre><code id="ai-callout-style-2-code">&lt;div style="margin: 20px 0; overflow: hidden; background-color: #ffffff; color: #17324d; border: 1px solid #b9cedc; border-radius: 12px;"&gt;
+    &lt;div style="padding: 16px 20px; background-color: #00406e; color: #ffffff;"&gt;
+        &lt;p style="margin: 0 0 5px; color: #ffcf66; font-size: 13px; font-weight: bold; letter-spacing: 0.06em;"&gt;WORKING WITH AI&lt;/p&gt;
+        &lt;h4 style="margin: 0; color: #ffffff; font-size: 20px; line-height: 1.3;"&gt;Test your understanding of a concept&lt;/h4&gt;
+    &lt;/div&gt;
+    &lt;div style="padding: 18px 20px;"&gt;
+        &lt;p style="margin: 0; line-height: 1.6;"&gt;&lt;strong style="color: #00406e;"&gt;Use AI to explore.&lt;/strong&gt; Choose one concept from this module and ask AI to explain it using an everyday example.&lt;/p&gt;
+        &lt;div style="margin: 14px 0 0; padding: 12px 16px; background-color: #f3f7fa; color: #17324d; border-left: 4px solid #e4a11b; border-radius: 0 6px 6px 0;"&gt;
+            &lt;p style="margin: 0; line-height: 1.6;"&gt;&lt;strong style="color: #00406e;"&gt;Your part.&lt;/strong&gt; Compare the example with the definition in your course reading. In your own words, explain where the example fits and where it falls short.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+
+      <div class="ai-callout-example" style="margin-bottom: 28px;">
+        <h3 class="preview-label">Style 3</h3>
+        <div class="preview-box">
+<p><strong style="display: inline-block; padding: 2px 10px; margin-right: 4px; border-left: 3px solid #a78bfa; border-radius: 4px 10px 10px 4px; background-color: #30204f; color: #f5f0ff; font-size: 0.95em; line-height: 1.5;"> <span style="color: #d8b4fe;" aria-hidden="true">✦</span> Working with AI </strong> Ask AI to explain one concept from this module, then check its explanation against your course reading.</p>
+<p>&nbsp;</p>
+        </div>
+        <p class="code-label">Code</p>
+        <div class="copy-controls">
+          <button class="copy-html-button" type="button" data-copy-target="ai-callout-style-3-code" aria-controls="ai-callout-style-3-code">Copy HTML</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <pre><code id="ai-callout-style-3-code">&lt;p&gt;&lt;strong style="display: inline-block; padding: 2px 10px; margin-right: 4px; border-left: 3px solid #a78bfa; border-radius: 4px 10px 10px 4px; background-color: #30204f; color: #f5f0ff; font-size: 0.95em; line-height: 1.5;"&gt; &lt;span style="color: #d8b4fe;" aria-hidden="true"&gt;✦&lt;/span&gt; Working with AI &lt;/strong&gt; Ask AI to explain one concept from this module, then check its explanation against your course reading.&lt;/p&gt;
+&lt;p&gt;&amp;nbsp;&lt;/p&gt;</code></pre>
+      </div>
+    </section>
 
     <section id="ai-policy-indicators" class="snippet-page">
       <h2 class="snippet-title">AI Policy Indicators</h2>
