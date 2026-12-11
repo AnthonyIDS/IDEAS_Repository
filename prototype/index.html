@@ -1244,9 +1244,13 @@ This assignment is worth 50 points. Review the rubric attached below before you 
           });
           return;
         }
-        section.querySelectorAll('h2.snippet-title, p.preview-label, p.code-label, .preview-box, pre').forEach(el => {
+        // A section can split its designs into styles, each under its own heading (AI Policy Indicators has
+        // Style 1, 2 and 3, each in red, yellow and green), so those names read "Style 1 · Red — No AI".
+        let style = '';
+        section.querySelectorAll('h2.snippet-title, .preview-label, :scope > div:not(.preview-box) > h3, p.code-label, .preview-box, pre').forEach(el => {
           if (el.matches('h2.snippet-title')) { title = clean(el.textContent); label = ''; return; }
-          if (el.matches('p.preview-label')) { label = tidy(el.textContent); codeLabel = ''; preview = ''; return; }
+          if (el.matches('.preview-label')) { label = tidy(el.textContent); codeLabel = ''; preview = ''; if (style) label = `${style} · ${label}`; return; }
+          if (el.matches('h3')) { if (!el.closest('.preview-box, pre')) style = clean(el.textContent); return; }
           if (el.matches('p.code-label')) { codeLabel = tidy(el.textContent); return; }
           if (el.matches('.preview-box')) { if (!el.closest('pre')) preview = el.innerHTML; return; }
           const html = el.textContent.trim();
@@ -1285,6 +1289,8 @@ This assignment is worth 50 points. Review the rubric attached below before you 
     [/table/i, 'Separate columns with a tab or <code> | </code>. The first row becomes the header.'],
     [/button/i, 'Highlight a line with a link. Its words become the button label.'],
     [/horizontal line/i, 'The line is added just above the text you highlight.'],
+    [/ai call ?out/i, 'Style 1: your text becomes the prompt. Style 2: a heading becomes the title, and a line starting <code>Your part</code> goes in the tip box. Style 3: your first line goes beside the badge.'],
+    [/ai policy/i, 'Style 1: start with a heading to retitle the box. Styles 2 and 3: your first line goes beside the badge. To keep the [bracketed] guidance, use <strong>Insert placeholder at cursor</strong> instead.'],
     [/call ?out|chunking|example/i, 'Highlight the text for the box. Start with a heading to give the box that title. In the Purple box, your text becomes the prompt.'],
     [/emoji/i, 'The emoji goes at the start of the line you highlight, or replaces an emoji already there. Its label is read aloud, so keep your words beside it.'],
     [/header|heading/i, 'Highlight a line to restyle it as this heading.']
@@ -1583,6 +1589,40 @@ This assignment is worth 50 points. Review the rubric attached below before you 
         return h;
       });
       return { nodes };
+    }
+
+    // Inline indicators: one line led by a styled badge, like the AI Policy Indicators (Styles 2 and 3) and the
+    // AI Call Out Box (Style 3). The badge stays; the first highlighted line of text becomes the words beside it.
+    // Other highlighted lines stay as they are, after it. The design's empty spacer line is left out.
+    const spacer = r => r.tagName === 'P' && !clean(r.textContent.replace(/[ ​]/g, ' '));
+    if (root.tagName === 'P' && !root.querySelector('a, img, br') && root.querySelector('span[style], strong[style]') && roots.slice(1).every(spacer)) {
+      const lineOf = bk => (/^(UL|OL)$/.test(bk.tagName) ? bk.querySelector('li') : bk);
+      const target = blocks.find(b => !isHeading(b) && clean(b.textContent)) || blocks.find(b => clean(b.textContent));
+      if (target) {
+        const p = root.cloneNode(true);
+        const words = lineOf(target).innerHTML.trim();
+        const slot = Array.from(p.querySelectorAll('span[style]')).find(s => /flex:\s*1/.test(s.getAttribute('style')));
+        if (slot) slot.innerHTML = words;
+        else {
+          // The words follow the badge (and a bold label, if the design has one), after any dash between them.
+          const holder = (p.querySelector('span[style], strong[style]') || p).parentNode;
+          const els = Array.from(holder.children);
+          const last = els[els.length - 1];
+          const after = [];
+          for (let n = last.nextSibling; n; n = n.nextSibling) after.push(n);
+          const sep = (after.length && after[0].nodeType === 3 ? after[0].nodeValue.match(/^\s*(?:[—–-]\s*)?/)[0] : ' ') || ' ';
+          after.forEach(n => n.remove());
+          holder.appendChild(document.createTextNode(sep));
+          const tmp = document.createElement('span'); tmp.innerHTML = words;
+          while (tmp.firstChild) holder.appendChild(tmp.firstChild);
+        }
+        // A highlighted list keeps its other items.
+        if (/^(UL|OL)$/.test(target.tagName) && target.children.length > 1) {
+          const restList = target.cloneNode(true); restList.removeChild(restList.querySelector('li'));
+          return { nodes: blocks.flatMap(b => (b === target ? [p, restList] : [b])) };
+        }
+        return { nodes: blocks.map(b => (b === target ? p : b)) };
+      }
     }
 
     // Button: every link in the selection becomes a button that goes to that link's address.
@@ -2053,6 +2093,54 @@ This assignment is worth 50 points. Review the rubric attached below before you 
       const parent = all[0].parentNode;
       made.forEach(d => { parent.insertBefore(d, all[0]); parent.insertBefore(document.createTextNode('\n'), all[0]); });
       all.forEach(d => d.remove());
+      return { nodes: [root] };
+    }
+
+    // Header-bar boxes (AI Call Out Box Style 2): a colored header with a small label and a title over a body
+    // with a highlighted tip box. The highlighted heading (or first line) becomes the title, the lines below go
+    // in the body, and a line starting "Your part" (or else the last of two or more lines) goes in the tip box.
+    const parts = Array.from(root.children);
+    if (root.tagName === 'DIV' && parts.length === 2 && parts.every(c => c.tagName === 'DIV') && !root.querySelector('details, table') &&
+        parts[0].querySelector('h1, h2, h3, h4, h5, h6') && parts[1].querySelector(':scope > p')) {
+      const [bar, body] = parts;
+      const title = bar.querySelector('h1, h2, h3, h4, h5, h6');
+      let rest = blocks;
+      if (blocks.length > 1 || isHeading(blocks[0])) { title.textContent = clean(blocks[0].textContent.replace(/\p{Extended_Pictographic}|\uFE0F/gu, '')); rest = blocks.slice(1); }
+      const lead = body.querySelector(':scope > p');
+      const tip = Array.from(body.children).find(c => c.tagName === 'DIV');
+      let tipLine = null;
+      if (tip) {
+        const k = rest.findIndex(b => /^your part\b/i.test(clean(b.textContent)));
+        if (k >= 0) tipLine = rest[k]; else if (rest.length > 1) tipLine = rest[rest.length - 1];
+        if (tipLine) rest = rest.filter(b => b !== tipLine);
+      }
+      // A short "Label." or "Label:" at the start of a line is bolded the way the design bolds its sample labels.
+      const labelTpl = lead.querySelector('strong, b');
+      const styled = (bk, tpl) => {
+        const out = withInlineLabel(tpl, [bk], true)[0];
+        if (out.tagName !== 'P' || !labelTpl || out.querySelector('strong, b')) return out;
+        const first = out.firstChild;
+        const m = first && first.nodeType === 3 && first.nodeValue.match(/^(\s*[^.:!?]{2,40}[.:])\s+/);
+        if (m) {
+          const lab = labelTpl.cloneNode(false); lab.textContent = m[1].trim();
+          first.nodeValue = first.nodeValue.slice(m[0].length);
+          out.insertBefore(document.createTextNode(' '), first);
+          out.insertBefore(lab, out.firstChild);
+        }
+        return out;
+      };
+      const bodyNodes = rest.map(b => styled(b, lead));
+      if (tipLine) {
+        const tipP = tip.querySelector('p');
+        fill(tip, [styled(tipLine, tipP)]);
+        Array.from(tip.childNodes).forEach(n => { if (n.nodeType === 3) n.nodeValue = '\n            '; });
+        tip.lastChild.nodeValue = '\n        ';
+        bodyNodes.push(tip);
+      }
+      if (!bodyNodes.length) bodyNodes.push(lead);
+      fill(body, bodyNodes);
+      Array.from(body.childNodes).forEach(n => { if (n.nodeType === 3) n.nodeValue = '\n        '; });
+      body.lastChild.nodeValue = '\n    ';
       return { nodes: [root] };
     }
 
