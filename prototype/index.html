@@ -310,6 +310,7 @@ body.resizing { cursor: ew-resize; user-select: none; }
       <option value="learning-resources-2">Learning Resources Template 2</option>
       <option value="assignment">Assignment</option>
       <option value="assignment-2">Assignment 2</option>
+      <option value="discussion">Discussion</option>
     </select>
     <button id="applyStyle" type="button" title="Rebuild the page in the chosen template style">Apply style</button>
     <a class="btn quiet" id="viewTemplate" href="../templates.html#module-overview" target="_blank" rel="noopener">View template<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
@@ -515,7 +516,8 @@ body.resizing { cursor: ew-resize; user-select: none; }
     'learning-resources': { family: 'resources', anchor: 'learning-resources', top: 'h2', sub: 'h3' },
     'learning-resources-2': { family: 'resources', anchor: 'learning-resources-2', top: 'h3', sub: 'h4' },
     'assignment': { family: 'assignment', anchor: 'assignment' },
-    'assignment-2': { family: 'assignment', anchor: 'assignment-2' }
+    'assignment-2': { family: 'assignment', anchor: 'assignment-2' },
+    'discussion': { family: 'discussion', anchor: 'discussion' }
   };
 
   // Section names recognised as headings on their own line (case-insensitive, trailing colon allowed).
@@ -603,7 +605,28 @@ Upload your memo as a PDF or Word file to this assignment by Sunday at 11:59 p.m
 Remember: Name your file Lastname_Module3_Memo.
 
 Grading Criteria
-This assignment is worth 50 points. Review the rubric attached below before you submit.`
+This assignment is worth 50 points. Review the rubric attached below before you submit.`,
+    discussion: `Module 3 Discussion: Living on a Plate Boundary
+Discussion Prompt: Millions of people live near active plate boundaries, from Tokyo to San Francisco. Choose one city that sits on or near a plate boundary. Would you advise a family to move there? Explain your recommendation using what you learned about plate boundaries in this module.
+Use the USGS earthquake map from Resource 2 to support your answer with at least one piece of evidence.
+
+Purpose
+This discussion helps you apply plate tectonics to a real decision and practice supporting a position with evidence. Reading classmates' choices will show you how risk looks different from place to place. (LO 1, LO 3)
+
+Initial Post Guidelines
+Post your initial response by Thursday at 11:59 p.m. so classmates have time to reply.
+- Respond completely to the prompt provided above.
+- Name the boundary type and cite at least one earthquake from the USGS map.
+- Your initial response should be a minimum of 150 words in length.
+
+Reply Guidelines
+- Reply to at least two classmates who chose a different city.
+- Compare their city's risk with yours, or ask a question about their evidence.
+- Your response to each classmate should be a minimum of 50 words in length.
+- Please remember to be courteous and respectful.
+
+Grading Criteria
+This discussion is worth 20 points: 12 for your initial post and 4 for each reply. Review the discussion rubric before you post. Replies are due Sunday at 11:59 p.m.`
   };
 
   /* ---------- Helpers ---------- */
@@ -925,19 +948,46 @@ This assignment is worth 50 points. Review the rubric attached below before you 
     return {tokens, hasPromptBanner: banner >= 0};
   }
 
+  // Discussion labels: a prompt label just marks the prompt text (it sits under the banner), and the
+  // other labels become section headings. The first line is the banner title unless it is a label.
+  const DISCUSSION_LABEL = /^((?:\*\*|__)*)(discussion prompt|discussion question|prompt|purpose|initial post guidelines|initial post|reply guidelines|response guidelines|replies|grading criteria(?:\s*\([^()\n]*\))?|grading|rubric)\s*(?:\1\s*:\s*|:\1\s*|\1\s*$)(.*)$/i;
+  function discussionInput(raw) {
+    const label = t => {
+      if (!t || !['p', 'heading'].includes(t.type)) return null;
+      const m = t.text.match(DISCUSSION_LABEL);
+      return m && { name: m[2], body: m[3].trim() };
+    };
+    const first = raw.findIndex(t => t.type !== 'blank');
+    const tokens = [];
+    if (first < 0 || label(raw[first]) || !['p', 'heading'].includes(raw[first].type)) tokens.push({type: 'heading', level: 1, text: 'Discussion'});
+    raw.forEach((t, i) => {
+      if (i === first && !label(t) && ['p', 'heading'].includes(t.type)) { tokens.push({type: 'heading', level: 1, text: t.text}); return; }
+      const part = label(t);
+      if (!part) { tokens.push(t); return; }
+      if (!/prompt|question/i.test(part.name)) tokens.push({type: 'heading', level: 2, text: part.name});
+      if (part.body) tokens.push({type: 'assignmentBody', text: part.body});
+    });
+    return {tokens};
+  }
+  // Standard guidelines from the Discussion template, added when the text leaves a section out.
+  const DISCUSSION_DEFAULTS = {
+    'Initial Post Guidelines': ['Respond completely to the prompt provided above.', 'Provide specific details and full explanation.', 'Your initial response should be a minimum of 100 words in length.'],
+    'Reply Guidelines': ["Reply to at least two classmates' posts.", 'Your replies should add to the discussion, for example: reflecting on their response, asking questions, adding additional ideas or details.', 'Your response to each classmate should be a minimum of 50 words in length.', 'Please remember to be courteous and respectful.']
+  };
+
   function convert(text, styleKey) {
     const cfg = STYLES[styleKey];
     const raw = tokenize(text);
-    const input = styleKey === 'assignment' ? assignmentInput(raw) : {tokens: raw};
+    const input = styleKey === 'assignment' ? assignmentInput(raw) : cfg.family === 'discussion' ? discussionInput(raw) : {tokens: raw};
     const tokens = classify(input.tokens, cfg).map(t => t.type === 'assignmentBody' ? {...t, type: 'p'} : t);
     const titleTok = tokens.find(t => t.type === 'title');
     const rest = tokens.filter(t => t.type !== 'title');
     const { intro, sections } = sectionize(rest);
     const title = titleTok ? titleTok.text.replace(/^\*\*(.*)\*\*$/, '$1') : '[Page Title]';
     const out = [];
-    const bannerStyle = cfg.family === 'overview' ? BANNER + ' margin-top: 0;' : BANNER;
+    const bannerStyle = cfg.family === 'overview' ? BANNER + ' margin-top: 0;' : cfg.family === 'discussion' ? BANNER.replace('6px', '4px') : BANNER;
     out.push(`<h2 style="${bannerStyle}"><strong>${inline(title)}</strong></h2>`);
-    if (intro.length) out.push(renderBody(intro, '', { lead: cfg.family === 'assignment' }));
+    if (intro.length) out.push(renderBody(intro, '', { lead: cfg.family === 'assignment' || cfg.family === 'discussion' }));
 
     if (cfg.family === 'overview') {
       // The template's signature is the shaded overview card. Use the section named Overview or
@@ -1030,6 +1080,24 @@ This assignment is worth 50 points. Review the rubric attached below before you 
           out.push(card + '\n</div>');
           return;
         }
+        subsections(s.blocks).forEach(p => {
+          if (p.heading) out.push(`<h4><strong>${headingText(p.heading)}</strong></h4>`);
+          const body = renderBody(p.blocks, '', {});
+          if (body) out.push(body);
+        });
+      });
+      out.push(HR_END);
+    }
+    if (cfg.family === 'discussion') {
+      const list = sections.slice();
+      const has = re => list.some(s => re.test(s.heading));
+      const grading = () => { const g = list.findIndex(s => /grading|rubric/i.test(s.heading)); return g < 0 ? list.length : g; };
+      const add = name => list.splice(grading(), 0, { heading: name, blocks: DISCUSSION_DEFAULTS[name].map(text => ({ type: 'li', ordered: false, indent: 0, text })), standard: true });
+      if (!has(/initial post/i)) add('Initial Post Guidelines');
+      if (!has(/repl|response guidelines/i)) add('Reply Guidelines');
+      list.forEach(s => {
+        out.push(HR);
+        out.push(`<h3><strong><span style="color: #003865;">${headingText(s.heading)}</span></strong></h3>`);
         subsections(s.blocks).forEach(p => {
           if (p.heading) out.push(`<h4><strong>${headingText(p.heading)}</strong></h4>`);
           const body = renderBody(p.blocks, '', {});
