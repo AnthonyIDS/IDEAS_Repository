@@ -1,1176 +1,758 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="IDEAS Prompt Library for IgniteAI — practical faculty prompts organized by teaching task." />
-  <title>IDEAS Prompt Library</title>
-
-  <style>
-    :root {
-      --spc-blue: #00406e;
-      --spc-blue-dark: #002f52;
-      --spc-blue-light: #eaf3f8;
-      --spc-gold: #f2a900;
-      --spc-gold-light: #fff5d9;
-      --ink: #17212b;
-      --muted: #607080;
-      --line: #dfe6ec;
-      --surface: #ffffff;
-      --page: #f4f7f9;
-      --shadow: 0 8px 24px rgba(0, 47, 82, 0.08);
-      --radius: 18px;
-      --radius-sm: 12px;
-      --max-width: 1240px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--page);
-      color: var(--ink);
-      line-height: 1.55;
-    }
-
-    button,
-    input {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    .topbar {
-      background: var(--spc-blue-dark);
-      color: #fff;
-      border-bottom: 4px solid var(--spc-gold);
-    }
-
-    .topbar-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand-mini {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 750;
-      letter-spacing: 0.01em;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      border-radius: 10px;
-      background: var(--spc-gold);
-      color: var(--spc-blue-dark);
-      font-weight: 900;
-    }
-
-    .topbar-label {
-      color: rgba(255,255,255,.72);
-      font-size: .84rem;
-      text-transform: uppercase;
-      letter-spacing: .1em;
-      font-weight: 750;
-    }
-
-    .hero {
-      background:
-        radial-gradient(circle at 85% 20%, rgba(242,169,0,.18), transparent 28%),
-        linear-gradient(145deg, #ffffff 0%, #eef5f9 100%);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .hero-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 56px 24px 42px;
-    }
-
-    .eyebrow {
-      margin: 0 0 10px;
-      color: var(--spc-blue);
-      font-size: .8rem;
-      font-weight: 850;
-      text-transform: uppercase;
-      letter-spacing: .12em;
-    }
-
-    h1 {
-      max-width: 820px;
-      margin: 0;
-      font-size: clamp(2.3rem, 6vw, 4.6rem);
-      line-height: .98;
-      letter-spacing: -.05em;
-      color: var(--spc-blue-dark);
-    }
-
-    .hero-copy {
-      max-width: 760px;
-      margin: 22px 0 26px;
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      color: #506271;
-    }
-
-    .act-panel {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      max-width: 850px;
-      overflow: hidden;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .act-item {
-      padding: 18px 20px;
-    }
-
-    .act-item + .act-item {
-      border-left: 1px solid var(--line);
-    }
-
-    .act-letter {
-      display: inline-grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      margin-right: 8px;
-      border-radius: 10px;
-      background: var(--spc-blue);
-      color: #fff;
-      font-weight: 900;
-    }
-
-    .act-title {
-      font-weight: 850;
-      color: var(--spc-blue-dark);
-    }
-
-    .act-item p {
-      margin: 8px 0 0;
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    main {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 34px 24px 70px;
-    }
-
-    .toolbar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .search-wrap {
-      position: relative;
-      flex: 1;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 18px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #6d7e8d;
-      font-size: 1.15rem;
-      pointer-events: none;
-    }
-
-    #searchInput {
-      width: 100%;
-      padding: 16px 18px 16px 48px;
-      border: 1px solid #cad6df;
-      border-radius: 14px;
-      background: #fff;
-      color: var(--ink);
-      outline: none;
-      box-shadow: 0 3px 10px rgba(0,0,0,.025);
-    }
-
-    #searchInput:focus {
-      border-color: var(--spc-blue);
-      box-shadow: 0 0 0 4px rgba(0,64,110,.09);
-    }
-
-    .clear-button {
-      min-height: 52px;
-      padding: 0 18px;
-      border: 1px solid #cad6df;
-      border-radius: 14px;
-      background: #fff;
-      color: var(--spc-blue);
-      font-weight: 750;
-    }
-
-    .clear-button:hover {
-      background: var(--spc-blue-light);
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 24px;
-      margin: 10px 0 18px;
-    }
-
-    .section-kicker {
-      display: block;
-      margin-bottom: 3px;
-      color: var(--spc-blue);
-      font-size: .75rem;
-      font-weight: 850;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    .section-heading h2 {
-      margin: 0;
-      color: var(--spc-blue-dark);
-      font-size: 1.75rem;
-      letter-spacing: -.02em;
-    }
-
-    .result-count {
-      color: var(--muted);
-      font-size: .92rem;
-    }
-
-    .category-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 36px;
-    }
-
-    .category-card {
-      min-height: 145px;
-      padding: 18px;
-      text-align: left;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: 0 4px 14px rgba(0,47,82,.035);
-      transition: .18s ease;
-    }
-
-    .category-card:hover,
-    .category-card.active {
-      transform: translateY(-2px);
-      border-color: rgba(0,64,110,.45);
-      box-shadow: var(--shadow);
-    }
-
-    .category-card.active {
-      background: var(--spc-blue);
-      color: #fff;
-    }
-
-    .category-card.active .category-count,
-    .category-card.active .category-description {
-      color: rgba(255,255,255,.78);
-    }
-
-    .category-icon {
-      display: grid;
-      place-items: center;
-      width: 42px;
-      height: 42px;
-      margin-bottom: 18px;
-      border-radius: 12px;
-      background: var(--spc-gold-light);
-      font-size: 1.25rem;
-    }
-
-    .category-card.active .category-icon {
-      background: rgba(255,255,255,.14);
-    }
-
-    .category-name {
-      display: block;
-      margin-bottom: 4px;
-      font-weight: 850;
-      font-size: 1.03rem;
-    }
-
-    .category-description {
-      color: var(--muted);
-      font-size: .82rem;
-    }
-
-    .category-count {
-      display: block;
-      margin-top: 10px;
-      color: var(--spc-blue);
-      font-size: .78rem;
-      font-weight: 800;
-    }
-
-    .prompt-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .prompt-card {
-      display: flex;
-      flex-direction: column;
-      min-height: 290px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #fff;
-      box-shadow: 0 4px 14px rgba(0,47,82,.035);
-      transition: .18s ease;
-    }
-
-    .prompt-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
-    }
-
-    .prompt-card-top {
-      padding: 20px 20px 12px;
-    }
-
-    .prompt-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 14px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      min-height: 25px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: .7rem;
-      font-weight: 850;
-      letter-spacing: .02em;
-    }
-
-    .category-pill {
-      background: var(--spc-blue-light);
-      color: var(--spc-blue);
-    }
-
-    .act-pill {
-      background: var(--spc-gold-light);
-      color: #735100;
-    }
-
-    .prompt-card h3 {
-      margin: 0 0 9px;
-      color: var(--spc-blue-dark);
-      font-size: 1.25rem;
-      line-height: 1.2;
-    }
-
-    .prompt-summary {
-      margin: 0;
-      color: var(--muted);
-      font-size: .92rem;
-    }
-
-    .prompt-card-bottom {
-      margin-top: auto;
-      padding: 15px 20px 20px;
-      border-top: 1px solid #edf1f4;
-      display: flex;
-      gap: 9px;
-    }
-
-    .button {
-      flex: 1;
-      min-height: 42px;
-      border: 0;
-      border-radius: 11px;
-      font-weight: 800;
-    }
-
-    .button-primary {
-      background: var(--spc-blue);
-      color: #fff;
-    }
-
-    .button-primary:hover {
-      background: var(--spc-blue-dark);
-    }
-
-    .button-secondary {
-      background: #eef3f6;
-      color: var(--spc-blue);
-    }
-
-    .button-secondary:hover {
-      background: #e1eaf0;
-    }
-
-    .empty-state {
-      display: none;
-      padding: 48px 24px;
-      text-align: center;
-      border: 1px dashed #becbd5;
-      border-radius: var(--radius);
-      background: #fff;
-      color: var(--muted);
-    }
-
-    .empty-state h3 {
-      margin-top: 0;
-      color: var(--spc-blue-dark);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: rgba(5, 24, 38, .68);
-      backdrop-filter: blur(4px);
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: min(820px, 100%);
-      max-height: min(820px, 90vh);
-      overflow: auto;
-      border-radius: 22px;
-      background: #fff;
-      box-shadow: 0 24px 80px rgba(0,0,0,.24);
-    }
-
-    .modal-header {
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 22px 24px 16px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(255,255,255,.96);
-      backdrop-filter: blur(10px);
-    }
-
-    .modal-header h2 {
-      margin: 5px 0 0;
-      color: var(--spc-blue-dark);
-      line-height: 1.15;
-    }
-
-    .close-button {
-      flex: 0 0 auto;
-      width: 40px;
-      height: 40px;
-      border: 0;
-      border-radius: 50%;
-      background: #edf2f5;
-      color: var(--ink);
-      font-size: 1.2rem;
-    }
-
-    .modal-content {
-      padding: 22px 24px 26px;
-    }
-
-    .prompt-box {
-      white-space: pre-wrap;
-      padding: 20px;
-      border: 1px solid #d5e0e7;
-      border-left: 5px solid var(--spc-gold);
-      border-radius: 14px;
-      background: #f8fafb;
-      color: #24313d;
-      font-size: .96rem;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .modal-actions .button {
-      flex: initial;
-      padding: 0 18px;
-    }
-
-    .toast {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 200;
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: var(--spc-blue-dark);
-      color: #fff;
-      font-size: .9rem;
-      font-weight: 750;
-      box-shadow: var(--shadow);
-      transition: .2s ease;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    footer {
-      padding: 26px 24px;
-      border-top: 1px solid var(--line);
-      background: #fff;
-      color: var(--muted);
-      text-align: center;
-      font-size: .86rem;
-    }
-
-    @media (max-width: 980px) {
-      .category-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .prompt-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 680px) {
-      .topbar-inner,
-      .toolbar,
-      .section-heading,
-      .modal-actions {
-        align-items: stretch;
-      }
-
-      .topbar-inner,
-      .section-heading {
-        flex-direction: column;
-      }
-
-      .hero-inner {
-        padding-top: 38px;
-      }
-
-      .act-panel {
-        grid-template-columns: 1fr;
-      }
-
-      .act-item + .act-item {
-        border-left: 0;
-        border-top: 1px solid var(--line);
-      }
-
-      .toolbar {
-        flex-direction: column;
-      }
-
-      .category-grid,
-      .prompt-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .category-card {
-        min-height: auto;
-      }
-
-      .modal-actions {
-        flex-direction: column;
-      }
-
-      .modal-actions .button {
-        width: 100%;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#191528">
+<meta name="description" content="Find and personalize IDEAS teaching prompts for Canvas IgniteAI. Welcome learners, guide discussions, and give students in asynchronous courses timely support.">
+<title>IgniteAI Prompt Library · IDEAS Faculty Resources</title>
+<style>
+:root{color-scheme:light;--ink:#201c30;--muted:#595569;--purple:#5c3ab0;--line:#dfdce7;--paper:#f7f6fb;--focus:#6645c1;font-family:Inter,"Avenir Next",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body{margin:0;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.6}
+a{color:var(--purple)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.dark :focus-visible{outline-color:#cabbff}
+[hidden]{display:none!important}
+.wrap{width:min(1216px,calc(100% - 88px));margin-inline:auto}
+.i{width:20px;height:20px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:fixed;top:8px;left:8px;z-index:9;background:white;padding:10px}
+.dark{background:#191528;color:#fff}
+.top{border-bottom:1px solid #ffffff25}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-weight:800;font-size:1.21rem;letter-spacing:.09em}
+.brand span:last-child{border-left:1px solid #5c526f;margin-left:7px;padding-left:17px;color:#d4cede;font-size:.87rem}
+.mark{width:28px;height:28px;background:linear-gradient(140deg,#f5dcff,#a48df8 58%,#93d5ff);clip-path:polygon(50% 0,63% 33%,85% 16%,72% 43%,100% 50%,67% 62%,81% 84%,57% 73%,50% 100%,38% 67%,15% 84%,28% 57%,0 50%,33% 38%,17% 15%,43% 29%)}
+.help{border:1px solid #635b75;border-radius:24px;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;background:transparent;color:#f6f2fd;font-size:.84rem;font-weight:600;min-height:38px}
+.help:hover{background:#ffffff17}.help .i{width:16px;height:16px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 76% 65%,#39305a 0,transparent 51%),linear-gradient(110deg,#191528 17%,#28203f 72%,#201a34);border-bottom:3px solid #bba4f4}
+.hero:before{content:"";position:absolute;inset:0 0 0 48%;z-index:-1;background-image:radial-gradient(#d3c5ff3b .8px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(90deg,transparent,#000 34%,#000 85%,transparent)}
+.hero .wrap{position:relative;display:flex;align-items:center;min-height:306px;padding-block:33px}
+.hero-copy{width:62%;z-index:1}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.85rem,4.8vw,4.55rem);line-height:1.03;letter-spacing:-.055em;font-weight:670}
+h1 span{display:block;color:#d9bbff;background:linear-gradient(100deg,#ecd5ff,#c5adff 32%,#aaacff 72%);background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#dcd7e9;max-width:47ch;font-size:1.04rem;line-height:1.55;margin-top:15px}
+.hero-art{position:absolute;right:-1%;height:101%;width:46%;object-fit:contain;pointer-events:none}
+main{padding-block:32px 55px}
+.searchbox{display:flex;align-items:center;gap:13px;border:1px solid #aaa1bf;background:white;padding:0 16px;border-radius:13px;min-height:56px;box-shadow:0 3px 12px #27133f06}
+.searchbox>.i{color:#6a548d;width:22px;height:22px}
+.searchbox:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.searchbox input{border:0;outline:0!important;box-shadow:none;background:none;min-width:0;width:100%;height:54px;font-size:1rem}
+.searchbox input::placeholder{color:#655e72;opacity:1}
+.searchbox input::-webkit-search-cancel-button{display:none}
+.searchbox button,.reset{border:0;background:transparent;color:var(--purple);font-size:.88rem;font-weight:650;padding:8px;text-decoration:underline;text-underline-offset:3px}
+.workspace{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(24px,3.1vw,48px);margin-top:28px;align-items:start}
+.side{position:sticky;top:20px}
+.side h2,.mobile-picker label{display:block;color:#635d71;font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;font-weight:750;margin:7px 0 14px}
+.filterlist{display:grid;gap:4px}
+.filter{width:100%;display:flex;align-items:center;gap:10px;background:transparent;border:1px solid transparent;border-radius:9px;text-align:left;padding:10px 11px;font-size:.87rem;min-height:43px;color:#413a50}
+.filter .i{width:17px;height:17px;color:var(--accent,#675c7b)}
+.filter:hover{background:#efecf5}
+.filter[aria-pressed=true]{background:#e9e2f7;color:#4e308b;border-color:#cec0e7;font-weight:700}
+.qty{margin-left:auto;color:#675d79;font-size:.78rem;font-variant-numeric:tabular-nums}
+.mobile-picker{display:none}
+.headline{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-bottom:14px}
+.headline h2{font-size:1.62rem;line-height:1.22;letter-spacing:-.045em}
+#count{color:var(--muted);font-size:.85rem;white-space:nowrap}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:15px;padding:21px 22px 13px;box-shadow:0 3px 9px #26173804}
+.card:focus-within,.card:hover{border-color:#bcb1ce}
+.meta{display:flex;align-items:center;gap:9px;color:var(--accent);font-size:.76rem;font-weight:680}
+.tile{display:inline-grid;place-items:center;background:var(--wash);color:var(--accent);width:29px;height:29px;border-radius:8px}
+.tile .i{width:17px;height:17px}
+.card h3{margin:13px 0 6px;font-size:1.18rem;line-height:1.23;letter-spacing:-.028em;text-wrap:pretty}
+.card p{color:var(--muted);font-size:.91rem;line-height:1.52;margin-bottom:18px}
+.actions{border-top:1px solid #eeebf2;margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:5px;padding-top:6px}
+.btn-link,.quickcopy{display:inline-flex;align-items:center;gap:6px;background:none;border:none;border-radius:6px;font-size:.83rem;min-height:38px;font-weight:650}
+.btn-link{color:var(--purple);padding:5px 6px 5px 0}.quickcopy{padding:5px 7px;color:#574e65}
+.actions button:hover{color:#432079;text-decoration:underline;text-underline-offset:3px}
+.actions .i{width:15px;height:15px}
+.empty{border:1px dashed #b8accb;border-radius:14px;padding:36px;text-align:center;background:white}
+.empty p{margin:8px 0}
+footer{border-top:1px solid var(--line);padding-block:19px;color:#655f71;font-size:.83rem}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer a{font-weight:600}
+dialog{width:min(650px,calc(100% - 28px));max-height:90vh;max-height:90dvh;color:var(--ink);border:1px solid #d6cde3;border-radius:20px;padding:0;box-shadow:0 22px 90px #1510244d;overscroll-behavior:contain}
+dialog::backdrop{background:#161021aa}
+.dialog-body{padding:28px}
+.dialog-top{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.close{font-size:1.6rem;line-height:1;background:#f3f0f7;border:0;border-radius:50%;width:36px;height:36px;flex:none}
+dialog h2{line-height:1.2;font-size:1.65rem;letter-spacing:-.035em}
+#promptTitle{margin:16px 0 8px}
+.hint,.guide p,.guide ol{color:var(--muted);font-size:.95rem}
+.dialog-body label{display:block;font-weight:650;font-size:.9rem;margin:18px 0 6px}
+textarea{display:block;width:100%;min-height:120px;height:clamp(155px,35vh,350px);border-radius:10px;border:1px solid #aaa0b9;padding:14px;line-height:1.55;resize:vertical}
+.dialog-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:16px}
+.primary{border:0;border-radius:9px;background:#5836a0;color:white;padding:10px 18px;font-weight:650;display:inline-flex;align-items:center;gap:8px}
+.primary:hover{background:#452780}
+.guide ol{padding-left:1.5em}.guide li{margin-bottom:12px;padding-left:4px}.guide li::marker{color:var(--purple);font-weight:750}
+.guide h3{font-size:1.1rem;margin:20px 0 5px}
+.guide a{display:inline-block;margin-top:16px}
+.toast{position:fixed;z-index:3;bottom:18px;left:50%;transform:translateX(-50%);background:#302643;color:white;border-radius:10px;padding:10px 18px;text-align:center;font-size:.9rem;box-shadow:0 4px 24px #20103322}
+.toast:empty{display:none}
+#copyStatus{font-size:.9rem;color:#51416b}
+@media(min-width:1560px){.hero-art{right:0}}
+@media(max-width:1000px){.wrap{width:calc(100% - 48px)}.workspace{grid-template-columns:198px minmax(0,1fr);gap:20px}.filter{padding:9px 6px;gap:7px}.card{padding:16px 16px 9px}}
+@media(max-width:800px){.side{display:none}.mobile-picker{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}.mobile-picker label{margin:0}.mobile-picker select{flex:1;max-width:380px;padding:9px 12px;background:white;border:1px solid #a79cb5;border-radius:8px;min-width:0}.workspace{display:block;margin-top:17px}.hero-art{width:43%;right:-2%}.hero .wrap{min-height:255px}}
+@media(max-width:575px){.wrap{width:calc(100% - 32px)}.top .wrap{min-height:56px}.brand{gap:6px}.brand span:last-child{display:none}.hero .wrap{min-height:225px;padding-block:22px;align-items:flex-start}.hero-copy{width:100%}.hero-art{right:-9%;top:4px;width:42%;height:132px;opacity:.92}.hero h1{font-size:clamp(2.25rem,8.1vw,2.85rem);max-width:76%}.hero p{font-size:.97rem;max-width:40ch;margin-top:28px}.hero:before{left:30%}main{padding-top:18px}.searchbox{gap:7px;padding:0 10px}.searchbox input{font-size:1rem}.headline h2{font-size:1.4rem}#cards{grid-template-columns:1fr;gap:12px}.card{padding:18px 18px 9px}.card h3{margin-top:9px}.dialog-body{padding:18px}.mobile-picker{gap:8px}.help{font-size:.78rem}.headline{align-items:center}}
+@media(forced-colors:active){h1 span{-webkit-text-fill-color:CanvasText}.filter[aria-pressed=true]{border:2px solid Highlight}.mark{background:CanvasText}}
+</style>
 </head>
-
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-mini">
-        <div class="brand-mark">I</div>
-        <span>IDEAS Prompt Library</span>
-      </div>
-      <div class="topbar-label">Faculty AI Resource</div>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-inner">
-      <p class="eyebrow">IgniteAI • Faculty Prompt Library</p>
-      <h1>Better prompts for better teaching.</h1>
-      <p class="hero-copy">
-        Find practical, ready-to-use prompts for common teaching tasks. Each prompt uses the
-        <strong>ACT framework</strong> to give IgniteAI a clear action, useful course context,
-        and a teaching tone that sounds like you.
-      </p>
-
-      <div class="act-panel" aria-label="ACT prompt framework">
-        <div class="act-item">
-          <div><span class="act-letter">A</span><span class="act-title">Action</span></div>
-          <p>Clearly state what you want IgniteAI to create, revise, analyze, or recommend.</p>
-        </div>
-        <div class="act-item">
-          <div><span class="act-letter">C</span><span class="act-title">Context</span></div>
-          <p>Provide relevant course, student, assignment, or instructional details.</p>
-        </div>
-        <div class="act-item">
-          <div><span class="act-letter">T</span><span class="act-title">Tone</span></div>
-          <p>Describe the teaching voice, style, length, format, and level of support you want.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <main>
-    <div class="toolbar">
-      <div class="search-wrap">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input
-          id="searchInput"
-          type="search"
-          placeholder="Search by prompt, task, category, or keyword..."
-          aria-label="Search prompts"
-        />
-      </div>
-      <button id="clearFilters" class="clear-button" type="button">Clear</button>
-    </div>
-
-    <section aria-labelledby="categories-title">
-      <div class="section-heading">
-        <div>
-          <span class="section-kicker">Browse</span>
-          <h2 id="categories-title">Categories</h2>
-        </div>
-        <span class="result-count">Select a category to filter the library.</span>
-      </div>
-
-      <div id="categoryGrid" class="category-grid"></div>
-    </section>
-
-    <section aria-labelledby="prompts-title">
-      <div class="section-heading">
-        <div>
-          <span class="section-kicker">Library</span>
-          <h2 id="prompts-title">Faculty Prompts</h2>
-        </div>
-        <span id="resultCount" class="result-count"></span>
-      </div>
-
-      <div id="promptGrid" class="prompt-grid"></div>
-
-      <div id="emptyState" class="empty-state">
-        <h3>No prompts found</h3>
-        <p>Try a different search term or clear the selected category.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    IDEAS Prompt Library • Built for faculty using IgniteAI
-  </footer>
-
-  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <div class="modal-header">
-        <div>
-          <span id="modalCategory" class="pill category-pill"></span>
-          <h2 id="modalTitle"></h2>
-        </div>
-        <button id="closeModal" class="close-button" aria-label="Close prompt">×</button>
-      </div>
-      <div class="modal-content">
-        <div id="modalPrompt" class="prompt-box"></div>
-        <div class="modal-actions">
-          <button id="modalCopy" class="button button-primary" type="button">Copy Prompt</button>
-          <button id="modalCloseBottom" class="button button-secondary" type="button">Close</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast" role="status" aria-live="polite">Prompt copied!</div>
-
-  <script>
-    /*
-      ==========================================================
-      EDIT YOUR PROMPT LIBRARY HERE
-      ==========================================================
-      Add new prompt objects to the prompts array.
-
-      Required fields:
-      id, title, category, subcategory, summary, tags, prompt
-    */
-
-    const prompts = [
-      {
-        id: "welcome-announcement",
-        title: "Welcome Announcement",
-        category: "Communication",
-        subcategory: "Announcements",
-        summary: "Welcome students, introduce the course, and establish expectations before the semester begins.",
-        tags: ["welcome", "announcement", "start of semester", "student engagement"],
-        prompt: `Create a draft for a welcome announcement for this course that will be posted before the semester begins.
-
-ACTION
-Create a concise welcome announcement of approximately 250–350 words. Welcome students, build excitement for the course, establish clear expectations for success, encourage students to review the syllabus and course schedule, and invite them to contact me whenever they need help.
-
-CONTEXT
-Use the course information already available to you to reference the course topics, assignments, learning activities, and important resources. Highlight what students can expect to learn, briefly mention the hands-on or applied nature of the course when appropriate, and remind students to review the syllabus for important information such as course expectations, assignment deadlines, communication guidelines, and grading policies.
-
-Format the announcement with short paragraphs and bullet points where they improve readability.
-
-TONE
-Write in a friendly, supportive, and encouraging teaching voice that helps students feel welcomed and confident about the semester ahead. End with a positive, motivating message that encourages students to engage with the course from the very beginning.`
-      },
-      {
-        id: "weekly-announcement",
-        title: "Weekly Course Announcement",
-        category: "Communication",
-        subcategory: "Announcements",
-        summary: "Create a focused weekly message that previews learning, priorities, and upcoming work.",
-        tags: ["weekly", "announcement", "module", "deadlines"],
-        prompt: `Create a weekly course announcement for the upcoming module or week.
-
-ACTION
-Summarize what students should focus on this week, identify the most important learning activities and assignments, and call attention to upcoming deadlines or actions students should take.
-
-CONTEXT
-Use the current course module, schedule, assignments, learning objectives, and resources already available to you. Prioritize information students need in order to stay on track. When helpful, include a short "This Week" bullet list and a brief "Looking Ahead" reminder.
-
-TONE
-Use a warm, organized, encouraging teaching voice. Be concise and supportive rather than overwhelming. Make the announcement easy to scan and end with a brief message encouraging students to stay engaged and ask questions when needed.`
-      },
-      {
-        id: "assignment-reminder",
-        title: "Assignment Reminder",
-        category: "Communication",
-        subcategory: "Assignment Reminders",
-        summary: "Remind students about an upcoming assignment without simply repeating the instructions.",
-        tags: ["assignment", "reminder", "deadline", "support"],
-        prompt: `Draft a reminder for the upcoming assignment.
-
-ACTION
-Create a concise reminder that tells students what assignment is due, when it is due, the most important requirements they should double-check before submitting, and where they can find help.
-
-CONTEXT
-Use the assignment instructions, rubric, course schedule, and related course resources already available to you. Do not rewrite the full assignment directions. Instead, highlight the 3–5 details students are most likely to overlook or misunderstand.
-
-TONE
-Use a helpful, calm, and encouraging tone. Avoid sounding punitive or repetitive. Emphasize preparation, successful completion, and available support.`
-      },
-      {
-        id: "midterm-checkin",
-        title: "Midterm Check-In",
-        category: "Communication",
-        subcategory: "Midterm Check-ins",
-        summary: "Help students reflect on progress and re-engage for the second half of the course.",
-        tags: ["midterm", "progress", "reflection", "motivation"],
-        prompt: `Create a midterm check-in message for students.
-
-ACTION
-Acknowledge that students have reached the midpoint of the course, encourage them to reflect on their progress, and identify practical actions they can take to finish the course successfully.
-
-CONTEXT
-Use the course schedule, completed learning activities, upcoming assignments, and available student-support resources. Include 3–5 short reflection or action prompts students can use to assess whether they are on track.
-
-TONE
-Use an encouraging, realistic, and supportive teaching voice. Celebrate progress without assuming every student is doing well. Make the message welcoming to students who may need to re-engage or ask for help.`
-      },
-      {
-        id: "student-outreach",
-        title: "Individual Student Outreach",
-        category: "Student Outreach",
-        subcategory: "Check-ins",
-        summary: "Draft a personalized message to a student who may be falling behind or disengaging.",
-        tags: ["outreach", "student", "missing work", "engagement", "support"],
-        prompt: `Draft an individual outreach message to a student who may be falling behind or becoming disengaged.
-
-ACTION
-Write a brief message that identifies the concern, invites the student to reconnect with the course, and gives them a clear next step.
-
-CONTEXT
-Use the student information and course activity available to you, but only reference details that are appropriate and helpful to share with the student. Focus on observable course activity such as missing work, reduced participation, or an approaching deadline. When relevant, point the student toward course or college support resources.
-
-TONE
-Use a respectful, caring, nonjudgmental teaching voice. Avoid shame, assumptions, or threatening language. Communicate that I want the student to succeed and that reaching out for help is encouraged.`
-      },
-      {
-        id: "difficult-conversation",
-        title: "Difficult Student Conversation",
-        category: "Student Outreach",
-        subcategory: "Difficult Conversations",
-        summary: "Prepare a calm, professional response for a sensitive or challenging student interaction.",
-        tags: ["conflict", "student", "professional", "boundaries"],
-        prompt: `Help me prepare a response for a difficult student conversation.
-
-ACTION
-Draft a professional response that addresses the student's concern, clearly explains the relevant course expectation or decision, and identifies an appropriate path forward.
-
-CONTEXT
-Use the course policies, assignment information, communication history, and other relevant course context available to you. Distinguish between facts, course policy, and areas where flexibility may be possible. Do not invent policies or make commitments that are not supported by the course information.
-
-TONE
-Use a calm, respectful, empathetic, and firm teaching voice. Avoid defensive wording. Acknowledge the student's concern without automatically agreeing with their interpretation. Keep the response focused on resolution and next steps.`
-      },
-      {
-        id: "module-overview",
-        title: "Module Overview",
-        category: "Course Design",
-        subcategory: "Module Overviews",
-        summary: "Create a student-friendly overview that connects objectives, activities, and assessments.",
-        tags: ["module", "overview", "course design", "objectives", "alignment"],
-        prompt: `Create a student-facing overview for this module.
-
-ACTION
-Write a concise module overview that explains what students will learn, why the learning matters, what they will do, and what they should complete by the end of the module.
-
-CONTEXT
-Use the module learning objectives, readings, pages, discussions, assignments, quizzes, and other resources already available to you. Show clear connections between the learning objectives and the major activities or assessments. Organize the overview so students can quickly understand the purpose and flow of the module.
-
-TONE
-Use a clear, welcoming, student-centered teaching voice. Avoid unnecessary academic jargon. Write directly to students and emphasize relevance, purpose, and successful navigation of the module.`
-      },
-      {
-        id: "weekly-learning-guide",
-        title: "Weekly Learning Guide",
-        category: "Course Design",
-        subcategory: "Weekly Learning Guides",
-        summary: "Turn a week or module into a practical sequence of learning steps for students.",
-        tags: ["weekly guide", "module", "sequence", "student directions"],
-        prompt: `Create a weekly learning guide for this section of the course.
-
-ACTION
-Organize the week's learning into a logical sequence of steps that tells students what to review, explore, practice, discuss, and submit.
-
-CONTEXT
-Use the course content, learning objectives, assignments, discussions, quizzes, resources, and due dates already available to you. Sequence the activities in a way that supports learning rather than simply listing items. Include brief explanations of why major activities are included when that will help students understand their purpose.
-
-TONE
-Use concise, action-oriented, supportive language. Write directly to students and make the guide easy to scan.`
-      },
-      {
-        id: "alignment-check",
-        title: "Course Alignment Check",
-        category: "Course Design",
-        subcategory: "Alignment Checks",
-        summary: "Review whether objectives, learning activities, and assessments are meaningfully aligned.",
-        tags: ["alignment", "objectives", "assessment", "instructional design"],
-        prompt: `Review this course module for instructional alignment.
-
-ACTION
-Analyze whether the learning objectives, instructional materials, learning activities, and assessments align with one another. Identify strong alignments, gaps, redundancies, and opportunities for improvement.
-
-CONTEXT
-Use the module objectives, content, activities, assessments, rubrics, and instructions already available to you. For each objective, identify where students learn or practice the skill and where they demonstrate achievement. Flag any objective that is not adequately taught, practiced, or assessed.
-
-TONE
-Use a collaborative instructional-design voice. Be specific, practical, and constructive. Prioritize recommendations that would meaningfully improve student learning rather than suggesting changes only for the sake of consistency.`
-      },
-      {
-        id: "alternative-instructions",
-        title: "Alternative Assignment Instructions",
-        category: "Assessment & Feedback",
-        subcategory: "Alternative Instructions",
-        summary: "Rewrite assignment directions so they are clearer and easier for students to follow.",
-        tags: ["assignment", "instructions", "clarity", "accessibility"],
-        prompt: `Rewrite the instructions for this assignment to make them clearer and more student-friendly.
-
-ACTION
-Create a revised version of the assignment directions that clearly explains the purpose, required task, steps, submission expectations, and criteria for success.
-
-CONTEXT
-Use the current assignment instructions, rubric, learning objectives, and course context. Preserve the instructor's requirements and academic rigor. Break complex directions into logical steps, define ambiguous expectations, and call attention to requirements students are likely to miss.
-
-TONE
-Use clear, direct, supportive language. Write for students who may be encountering the task for the first time. Avoid unnecessary jargon, vague directions, and overly long paragraphs.`
-      },
-      {
-        id: "rubric-development",
-        title: "Rubric Development",
-        category: "Assessment & Feedback",
-        subcategory: "Rubrics",
-        summary: "Create an aligned, student-readable rubric for an assignment or performance task.",
-        tags: ["rubric", "assessment", "criteria", "feedback"],
-        prompt: `Create a rubric for this assignment.
-
-ACTION
-Develop an analytic rubric with clear assessment criteria, performance levels, and descriptions of what successful work looks like at each level.
-
-CONTEXT
-Use the assignment instructions, learning objectives, expected student product, and grading information already available to you. Make sure each criterion measures something students were actually asked to do and that the rubric reflects the relative importance of each requirement. Avoid criteria that are vague, overlapping, or unrelated to the learning objectives.
-
-TONE
-Use precise, student-readable language. Make the rubric useful both for grading and for helping students understand expectations before they begin the assignment.`
-      },
-      {
-        id: "feedback-draft",
-        title: "Constructive Assignment Feedback",
-        category: "Assessment & Feedback",
-        subcategory: "Feedback",
-        summary: "Draft feedback that recognizes strengths and gives students manageable next steps.",
-        tags: ["feedback", "grading", "student work", "revision"],
-        prompt: `Draft constructive feedback for this student's work.
-
-ACTION
-Identify the strongest aspects of the submission, explain the most important areas for improvement, and provide specific next steps the student can use on future work or a revision.
-
-CONTEXT
-Use the assignment instructions, rubric, learning objectives, and student submission available to you. Tie comments to the stated expectations rather than personal preference. Prioritize the most consequential feedback instead of commenting on every small issue.
-
-TONE
-Use a supportive, specific, growth-oriented teaching voice. Be candid without being discouraging. Help the student understand both what is working and what they should do next.`
-      }
-    ];
-
-    const categories = [
-      {
-        name: "Communication",
-        icon: "✉",
-        description: "Announcements, reminders, check-ins, and course messaging."
-      },
-      {
-        name: "Student Outreach",
-        icon: "◉",
-        description: "Individual communication, support, and difficult conversations."
-      },
-      {
-        name: "Course Design",
-        icon: "▦",
-        description: "Modules, learning guides, lesson planning, and alignment."
-      },
-      {
-        name: "Assessment & Feedback",
-        icon: "✓",
-        description: "Instructions, rubrics, assessment design, and feedback."
-      }
-    ];
-
-    const promptGrid = document.getElementById("promptGrid");
-    const categoryGrid = document.getElementById("categoryGrid");
-    const searchInput = document.getElementById("searchInput");
-    const resultCount = document.getElementById("resultCount");
-    const emptyState = document.getElementById("emptyState");
-    const clearFilters = document.getElementById("clearFilters");
-
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    const modalCategory = document.getElementById("modalCategory");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalPrompt = document.getElementById("modalPrompt");
-    const modalCopy = document.getElementById("modalCopy");
-    const closeModal = document.getElementById("closeModal");
-    const modalCloseBottom = document.getElementById("modalCloseBottom");
-    const toast = document.getElementById("toast");
-
-    let activeCategory = "All";
-    let activeModalPrompt = null;
-
-    function categoryCount(name) {
-      return prompts.filter(prompt => prompt.category === name).length;
-    }
-
-    function renderCategories() {
-      const allCard = `
-        <button class="category-card ${activeCategory === "All" ? "active" : ""}" data-category="All" type="button">
-          <span class="category-icon">⌂</span>
-          <span class="category-name">All Prompts</span>
-          <span class="category-description">Browse the complete IDEAS prompt library.</span>
-          <span class="category-count">${prompts.length} prompts</span>
-        </button>
-      `;
-
-      const cards = categories.map(category => `
-        <button class="category-card ${activeCategory === category.name ? "active" : ""}" data-category="${category.name}" type="button">
-          <span class="category-icon">${category.icon}</span>
-          <span class="category-name">${category.name}</span>
-          <span class="category-description">${category.description}</span>
-          <span class="category-count">${categoryCount(category.name)} prompts</span>
-        </button>
-      `).join("");
-
-      categoryGrid.innerHTML = allCard + cards;
-
-      categoryGrid.querySelectorAll(".category-card").forEach(card => {
-        card.addEventListener("click", () => {
-          activeCategory = card.dataset.category;
-          renderCategories();
-          renderPrompts();
-          document.getElementById("prompts-title").scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      });
-    }
-
-    function getFilteredPrompts() {
-      const term = searchInput.value.trim().toLowerCase();
-
-      return prompts.filter(prompt => {
-        const matchesCategory = activeCategory === "All" || prompt.category === activeCategory;
-
-        const searchableText = [
-          prompt.title,
-          prompt.category,
-          prompt.subcategory,
-          prompt.summary,
-          ...prompt.tags,
-          prompt.prompt
-        ].join(" ").toLowerCase();
-
-        const matchesSearch = !term || searchableText.includes(term);
-
-        return matchesCategory && matchesSearch;
-      });
-    }
-
-    function renderPrompts() {
-      const filtered = getFilteredPrompts();
-
-      resultCount.textContent = `${filtered.length} ${filtered.length === 1 ? "prompt" : "prompts"}`;
-      emptyState.style.display = filtered.length ? "none" : "block";
-
-      promptGrid.innerHTML = filtered.map(prompt => `
-        <article class="prompt-card">
-          <div class="prompt-card-top">
-            <div class="prompt-meta">
-              <span class="pill category-pill">${prompt.category}</span>
-              <span class="pill act-pill">ACT</span>
-            </div>
-            <h3>${prompt.title}</h3>
-            <p class="prompt-summary">${prompt.summary}</p>
-          </div>
-
-          <div class="prompt-card-bottom">
-            <button class="button button-secondary view-prompt" data-id="${prompt.id}" type="button">View</button>
-            <button class="button button-primary copy-prompt" data-id="${prompt.id}" type="button">Copy Prompt</button>
-          </div>
-        </article>
-      `).join("");
-
-      promptGrid.querySelectorAll(".view-prompt").forEach(button => {
-        button.addEventListener("click", () => openPrompt(button.dataset.id));
-      });
-
-      promptGrid.querySelectorAll(".copy-prompt").forEach(button => {
-        button.addEventListener("click", () => copyPrompt(button.dataset.id));
-      });
-    }
-
-    function openPrompt(id) {
-      activeModalPrompt = prompts.find(prompt => prompt.id === id);
-      if (!activeModalPrompt) return;
-
-      modalCategory.textContent = `${activeModalPrompt.category} • ${activeModalPrompt.subcategory}`;
-      modalTitle.textContent = activeModalPrompt.title;
-      modalPrompt.textContent = activeModalPrompt.prompt;
-      modalBackdrop.classList.add("open");
-      document.body.style.overflow = "hidden";
-      closeModal.focus();
-    }
-
-    function closePromptModal() {
-      modalBackdrop.classList.remove("open");
-      document.body.style.overflow = "";
-      activeModalPrompt = null;
-    }
-
-    async function copyText(text) {
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch (error) {
-        const textarea = document.createElement("textarea");
-        textarea.value = text;
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand("copy");
-        textarea.remove();
-      }
-
-      showToast();
-    }
-
-    function copyPrompt(id) {
-      const prompt = prompts.find(item => item.id === id);
-      if (prompt) copyText(prompt.prompt);
-    }
-
-    function showToast() {
-      toast.classList.add("show");
-      clearTimeout(showToast.timer);
-      showToast.timer = setTimeout(() => toast.classList.remove("show"), 1800);
-    }
-
-    searchInput.addEventListener("input", renderPrompts);
-
-    clearFilters.addEventListener("click", () => {
-      searchInput.value = "";
-      activeCategory = "All";
-      renderCategories();
-      renderPrompts();
-      searchInput.focus();
+<a class="skip" href="#search">Skip to prompt search</a>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M2 17h20M4 21h16M7 16a5 5 0 0 1 10 0M12 3v4M3 8l3 3m12 0 3-3"/></symbol>
+<symbol id="i-broadcast" viewBox="0 0 24 24"><path d="M3 10v5h5l11 4V5L8 10H3Zm5 5 2 6H7l-2-6M22 9v6"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M19 12a2 2 0 0 1-2 2H9l-5 4v-4H3V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7ZM10 18h6l5 4v-5h1V9"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="m8 11 3 3 5-6"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3h.01"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></symbol>
+</defs></svg>
+<header class="top dark"><div class="wrap">
+<div class="brand"><span class="mark" aria-hidden="true"></span><b>IDEAS</b><span>Faculty resources</span></div>
+<button type="button" class="help" id="how"><i data-icon="help"></i>How to use</button>
+</div></header>
+<section class="hero dark" aria-labelledby="page-title"><div class="wrap">
+<div class="hero-copy"><h1 id="page-title"><span>IgniteAI</span> Prompt Library</h1>
+<p>Welcome a new class, guide a discussion, or reach out to one student. Find a prompt to adapt for your asynchronous Canvas course.</p></div>
+<img class="hero-art" src="data:image/webp;base64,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" width="742" height="448" alt="">
+</div></section>
+<main class="wrap" id="library">
+<div class="searchbox" role="search"><i data-icon="search"></i><input type="search" id="search" aria-label="Search teaching prompts" placeholder="Search prompts, e.g. missing work"><button type="button" id="clear" hidden>Clear</button></div>
+<div class="workspace">
+<aside class="side" aria-labelledby="filter-title"><h2 id="filter-title">Teaching goal</h2><div class="filterlist" id="filters"></div></aside>
+<section aria-labelledby="list-title">
+<div class="mobile-picker"><label for="goals">Teaching goal</label><select id="goals"></select></div>
+<div class="headline"><h2 id="list-title">All prompts</h2><span id="count" role="status"></span></div>
+<div id="cards"></div>
+<div class="empty" id="empty" hidden><h3>No matching prompts</h3><p>Try a broader search or browse all teaching goals.</p><button class="reset" id="reset">Show all prompts</button></div>
+<noscript>Enable JavaScript to search, view, and copy the teaching prompts.</noscript>
+</section></div>
+</main>
+<footer><div class="wrap"><span>IDEAS · Faculty resources for Canvas</span><a href="#search">Back to prompt search ↑</a></div></footer>
+<dialog id="promptDialog" aria-labelledby="promptTitle"><div class="dialog-body">
+<div class="dialog-top"><div id="promptMeta" class="meta"></div><button class="close" aria-label="Close prompt">×</button></div>
+<h2 id="promptTitle"></h2><p class="hint">Add your course details here or after you paste the prompt into IgniteAI.</p>
+<label for="editor">Prompt text</label><textarea id="editor" spellcheck="true"></textarea>
+<div class="dialog-actions"><button class="primary" id="copyEdited"><i data-icon="copy"></i>Copy prompt</button><button class="reset" id="restore" hidden>Restore original</button><span id="copyStatus" role="status"></span></div>
+</div></dialog>
+<dialog id="guide" aria-labelledby="guide-title"><div class="dialog-body guide">
+<div class="dialog-top"><h2 id="guide-title">Use a prompt in Canvas</h2><button class="close" aria-label="Close guide">×</button></div>
+<ol><li><strong>Choose a teaching goal.</strong> Search for a task or browse a category. Select <strong>View prompt</strong> to edit the wording or <strong>Copy</strong> to take the template as written.</li>
+<li><strong>Open IgniteAI Agent in Canvas.</strong> If your institution has enabled the Agent for instructors, select the IgniteAI icon on your Canvas Dashboard. Paste the prompt into the chat, identify your course, and fill in any bracketed details.</li>
+<li><strong>Make the draft yours.</strong> Check names of activities, dates, links, and policies. Add something you actually noticed in your class before sharing the draft with students.</li></ol>
+<h3>Write your own with ACT</h3><p><strong>Action</strong> tells IgniteAI what to draft. <strong>Context</strong> supplies the course material or observation it needs. <strong>Tone</strong> describes how you want to sound to your students.</p>
+<a href="https://community.instructure.com/en/en/kb/igniteai-agent-guide">Read Instructure’s IgniteAI Agent guide ↗</a>
+</div></dialog>
+<div class="toast" role="status" id="toast"></div>
+<script id="catalog" type="application/json">
+[
+  {
+    "id": "welcome-announcement",
+    "title": "Welcome students to your course",
+    "summary": "Introduce yourself, point students toward their first task, and give them a reason to say hello.",
+    "tags": [
+      "welcome",
+      "announcement",
+      "start of semester",
+      "student engagement"
+    ],
+    "prompt": "Create a draft for a welcome announcement for this course that will be posted before the semester begins.\n\nACTION\nCreate a concise welcome announcement of approximately 250–350 words. Welcome students, build excitement for the course, establish clear expectations for success, encourage students to review the syllabus and course schedule, and invite them to contact me whenever they need help.\n\nCONTEXT\nUse the course information already available to you to reference the course topics, assignments, learning activities, and important resources. Highlight what students can expect to learn, briefly mention the hands-on or applied nature of the course when appropriate, and remind students to review the syllabus for important information such as course expectations, assignment deadlines, communication guidelines, and grading policies.\n\nFormat the announcement with short paragraphs and bullet points where they improve readability.\n\nTONE\nWrite in a friendly, supportive, and encouraging teaching voice that helps students feel welcomed and confident about the semester ahead. End with a positive, motivating message that encourages students to engage with the course from the very beginning.\n\nInclude [one personal reason I teach this course], the exact title of the first Canvas task, and a question students can answer in one line. Ask me for the personal detail if I have not supplied it.",
+    "category": "Welcome & orientation",
+    "destination": "Announcement"
+  },
+  {
+    "id": "return-after-a-missed-week",
+    "category": "Individual outreach",
+    "destination": "Inbox message",
+    "title": "Help a student restart after a missed week",
+    "summary": "Offer one manageable way back into the module and an easy question to reply to.",
+    "tags": [
+      "reconnect",
+      "missing work",
+      "behind",
+      "late",
+      "absent",
+      "re-engage"
+    ],
+    "prompt": "ACTION\nWrite a private Canvas Inbox draft of 75–100 words. Start with one neutral observation, name a small step the student can take when they next log in, and explain how that step prepares them for the next task. End with a question they can answer in one line to let me know what help would be useful.\n\nCONTEXT\nUse [last observed course activity] and [next available task]. Check that the task is still open. If availability or a late-work rule is unclear, ask me before suggesting a submission. Keep the reason for the gap open.\n\nTONE\nWrite in my first person. Sound like someone who noticed their absence and is glad to hear from them."
+  },
+  {
+    "id": "facilitate-a-discussion-in-progress",
+    "title": "Join a discussion in progress",
+    "summary": "Bring two classmates’ ideas into conversation and ask a question that keeps the thread going.",
+    "tags": [
+      "discussion",
+      "facilitation",
+      "instructor presence",
+      "dialogue",
+      "Canvas"
+    ],
+    "prompt": "Help me join a class discussion while students still have time to respond.\n\nACTION\nDraft one instructor reply of 60–90 words. Identify a specific idea from each contribution and explain where the ideas connect or diverge. End with one question that invites any classmate to test the ideas against a detail from the reading, a counterexample, or a new case. Under the reply, give me one follow-up I could use if students agree without explaining why.\n\nCONTEXT\nI will provide the discussion question and two paraphrased contributions with names removed. Ask for any missing input before drafting. Keep the students’ meanings intact and leave the question open for them to work through.\n\nTONE\nWrite as a curious instructor who has been listening closely. Let the specific ideas show students what caught my attention.",
+    "category": "Discussions & community",
+    "destination": "Discussion reply"
+  },
+  {
+    "id": "feedback-draft",
+    "title": "Give feedback a student can act on",
+    "summary": "Draft feedback that recognizes strengths and gives students manageable next steps.",
+    "tags": [
+      "feedback",
+      "grading",
+      "student work",
+      "revision"
+    ],
+    "prompt": "Draft constructive feedback for this student's work.\n\nACTION\nIdentify the strongest aspects of the submission, explain the most important areas for improvement, and provide specific next steps the student can use on future work or a revision.\n\nCONTEXT\nUse the assignment instructions, rubric, learning objectives, and student submission available to you. Tie comments to the stated expectations rather than personal preference. Prioritize the most consequential feedback instead of commenting on every small issue.\n\nTONE\nUse a supportive, specific, growth-oriented teaching voice. Be candid without being discouraging. Help the student understand both what is working and what they should do next.",
+    "category": "Assessment & feedback",
+    "destination": "Assignment feedback"
+  },
+  {
+    "id": "weekly-announcement",
+    "title": "Preview the week ahead",
+    "summary": "Create a focused weekly message that previews learning, priorities, and upcoming work.",
+    "tags": [
+      "weekly",
+      "announcement",
+      "module",
+      "deadlines"
+    ],
+    "prompt": "Create a weekly course announcement for the upcoming module or week.\n\nACTION\nSummarize what students should focus on this week, identify the most important learning activities and assignments, and call attention to upcoming deadlines or actions students should take.\n\nCONTEXT\nUse the current course module, schedule, assignments, learning objectives, and resources already available to you. Prioritize information students need in order to stay on track. When helpful, include a short \"This Week\" bullet list and a brief \"Looking Ahead\" reminder.\n\nTONE\nUse a warm, organized, encouraging teaching voice. Be concise and supportive rather than overwhelming. Make the announcement easy to scan and end with a brief message encouraging students to stay engaged and ask questions when needed.",
+    "category": "Weekly communication",
+    "destination": "Announcement"
+  },
+  {
+    "id": "module-overview",
+    "title": "Introduce a new module",
+    "summary": "Create a student-friendly overview that connects objectives, activities, and assessments.",
+    "tags": [
+      "module",
+      "overview",
+      "course design",
+      "objectives",
+      "alignment"
+    ],
+    "prompt": "Create a student-facing overview for this module.\n\nACTION\nWrite a concise module overview that explains what students will learn, why the learning matters, what they will do, and what they should complete by the end of the module.\n\nCONTEXT\nUse the module learning objectives, readings, pages, discussions, assignments, quizzes, and other resources already available to you. Show clear connections between the learning objectives and the major activities or assessments. Organize the overview so students can quickly understand the purpose and flow of the module.\n\nTONE\nUse a clear, welcoming, student-centered teaching voice. Avoid unnecessary academic jargon. Write directly to students and emphasize relevance, purpose, and successful navigation of the module.",
+    "category": "Module design",
+    "destination": "Canvas page"
+  },
+  {
+    "id": "intro-discussion",
+    "category": "Welcome & orientation",
+    "destination": "Discussion",
+    "title": "Start introductions with a shared question",
+    "summary": "Give students a low-pressure way to meet a classmate through the subject they’re here to study.",
+    "tags": [
+      "icebreaker",
+      "introduction",
+      "belonging",
+      "first week"
+    ],
+    "prompt": "ACTION\nDraft an introductory discussion with one question about an everyday encounter with the course topic. Include a two-sentence model labeled as an example, an option to use an imagined situation, and a reply invitation that asks students to find a connection or ask a genuine follow-up.\n\nCONTEXT\nUse [course title or opening topic]. Design this for people logging in at different times. The first student to post should have something meaningful to do before peers arrive. Leave personal background disclosures optional.\n\nTONE\nFriendly and curious. Keep the student directions under 120 words."
+  },
+  {
+    "id": "getting-started",
+    "category": "Welcome & orientation",
+    "destination": "Canvas page",
+    "title": "Show students where to begin",
+    "summary": "Write a short Begin Here introduction and a first-visit checklist using the names students see in Canvas.",
+    "tags": [
+      "orientation",
+      "getting started",
+      "faculty page",
+      "simple syllabus",
+      "first day"
+    ],
+    "prompt": "ACTION\nWrite a two- or three-sentence welcome, then a checklist of the first three actions in order. Give the exact Canvas item name and a short reason for opening it. Finish with how students can ask me a question asynchronously.\n\nCONTEXT\nUse [course or Begin Here module]. Check the syllabus, Faculty Page and first required activity against the course materials. Put items you could not verify in a separate note to me so I can supply the correct names or contact details.\n\nTONE\nAddress a student logging in for the first time. Use short, reassuring sentences."
+  },
+  {
+    "id": "how-to-reach-me",
+    "category": "Welcome & orientation",
+    "destination": "Canvas page",
+    "title": "Explain how students can reach you",
+    "summary": "Set expectations for private questions, shared questions, and when students can expect a reply.",
+    "tags": [
+      "contact",
+      "response time",
+      "instructor presence",
+      "communication plan"
+    ],
+    "prompt": "ACTION\nDraft a short “How to reach me” section for my Faculty Page. Give one example of a question to send privately and one to ask where classmates can benefit. Show what a short first message might look like.\n\nCONTEXT\nUse [my contact channels and response window]. If I offer a live meeting, include the asynchronous option I provide. Use the timing and channels I actually offer, and ask me for missing details.\n\nTONE\nWrite in my voice. Make a first question feel welcome, even when the student is unsure what to ask."
+  },
+  {
+    "id": "assignment-reminder",
+    "title": "Send a useful assignment reminder",
+    "summary": "Remind students about an upcoming assignment without simply repeating the instructions.",
+    "tags": [
+      "assignment",
+      "reminder",
+      "deadline",
+      "support"
+    ],
+    "prompt": "Draft a reminder for the upcoming assignment.\n\nACTION\nCreate a concise reminder that tells students what assignment is due, when it is due, the most important requirements they should double-check before submitting, and where they can find help.\n\nCONTEXT\nUse the assignment instructions, rubric, course schedule, and related course resources already available to you. Do not rewrite the full assignment directions. Instead, highlight the 3–5 details students are most likely to overlook or misunderstand.\n\nTONE\nUse a helpful, calm, and encouraging tone. Avoid sounding punitive or repetitive. Emphasize preparation, successful completion, and available support.",
+    "category": "Weekly communication",
+    "destination": "Announcement"
+  },
+  {
+    "id": "follow-up-on-student-feedback",
+    "title": "Tell students what changed after their feedback",
+    "summary": "Turn a class check-in into a public reply that explains what you heard and what students can expect.",
+    "tags": [
+      "student voice",
+      "class feedback",
+      "survey",
+      "listening",
+      "teaching adjustment"
+    ],
+    "prompt": "Help me respond to feedback students gave about how this course is going.\n\nACTION\nDraft a Canvas announcement of about 100 words. Thank students, name one theme in their feedback, and explain one change I have decided to try. Tell students where they will notice the change. End with one specific question I can ask afterward to find out whether it helped.\n\nCONTEXT\nUse my notes: [theme from a class check-in], [change I can make], and [where students will see it]. If a detail is missing, ask me for it. Summarize the theme in my words, protect individual students’ privacy, and avoid implying everyone agreed.\n\nTONE\nSound like an instructor speaking candidly with the class. Be specific about what I heard and promise only the change I supplied.",
+    "category": "Weekly communication",
+    "destination": "Announcement"
+  },
+  {
+    "id": "week-wrap",
+    "category": "Weekly communication",
+    "destination": "Announcement",
+    "title": "Connect this week’s work to the next",
+    "summary": "Use something you noticed in class to explain why the next module is worth opening.",
+    "tags": [
+      "wrap-up",
+      "recap",
+      "bridge",
+      "weekly presence"
+    ],
+    "prompt": "ACTION\nDraft a 100-word Friday wrap-up. Open with a specific pattern I noticed, explain what it reveals about this week’s concept, and show how students will use it in the next module. End with one question to think about before they open the next activity.\n\nCONTEXT\nUse [an anonymous observation from this week] and [next module or task]. If either is missing, ask me. Ground the message in an actual observation and name the next activity as it appears in Canvas.\n\nTONE\nUse a conversational, first-person teaching voice. Make this sound like a note written after reading the class’s work."
+  },
+  {
+    "id": "discussion-per-module",
+    "category": "Discussions & community",
+    "destination": "Discussion",
+    "title": "Build a discussion around a module",
+    "summary": "Start a conversation about a real choice students face in this module’s work.",
+    "tags": [
+      "initial post",
+      "peer replies",
+      "discussion board",
+      "grading criteria",
+      "module number"
+    ],
+    "prompt": "ACTION\nDraft a discussion using the headings Title, Prompt, Purpose, Initial Post Guidelines, Reply Guidelines, and Grading Criteria. Pose a choice students can reasonably disagree about. Ask for a detail from a module resource, a reason for their choice, and a reply that tests a classmate’s reasoning with a different case.\n\nCONTEXT\nUse [module number or name] to find the learning outcome and a relevant assignment. Ask for the module text if it is unavailable. Use existing criteria and dates when provided. Leave any new grading criteria explicitly labeled as suggestions for my review.\n\nTONE\nWrite to students in plain language. Keep the workload realistic for an asynchronous conversation."
+  },
+  {
+    "id": "discussion-synthesis",
+    "category": "Discussions & community",
+    "destination": "Discussion reply",
+    "title": "Bring a discussion to a close",
+    "summary": "Show students how their examples changed the conversation and what question is still open.",
+    "tags": [
+      "debrief",
+      "synthesis",
+      "discussion summary",
+      "closing"
+    ],
+    "prompt": "ACTION\nWrite a closing instructor post in three short paragraphs. Connect two distinct lines of reasoning, point out a tension or unanswered question, and carry it into the next activity. Then give me a private note identifying which claim in the draft most needs my verification.\n\nCONTEXT\nUse the original question, [two or three anonymized ideas students actually raised], and [next activity]. Attribute ideas in aggregate. Use quotations only if I supply and approve the exact words.\n\nTONE\nSound like a colleague in the conversation. Be precise enough that students can recognize the ideas they discussed."
+  },
+  {
+    "id": "peer-review",
+    "category": "Discussions & community",
+    "destination": "Peer review",
+    "title": "Teach students how to give peer feedback",
+    "summary": "Give reviewers a short response pattern and show authors how to use the feedback.",
+    "tags": [
+      "peer review",
+      "collaboration",
+      "asynchronous",
+      "critique"
+    ],
+    "prompt": "ACTION\nDraft peer-review directions for asynchronous partners. Have reviewers identify one specific choice in the work, describe its effect using a criterion, and ask one question. Give a worked two-sentence reviewer example. Ask authors to name one revision they will try and why.\n\nCONTEXT\nUse [assignment] and its rubric. Use a clearly fictional excerpt for the example. Include posting locations and timelines only if they are in the directions. Put any missing logistics in a note to me.\n\nTONE\nUse supportive language that makes a specific critique easier to give and receive."
+  },
+  {
+    "id": "student-outreach",
+    "title": "Check in about missing work",
+    "summary": "Draft a personalized message to a student who may be falling behind or disengaging.",
+    "tags": [
+      "outreach",
+      "student",
+      "missing work",
+      "engagement",
+      "support"
+    ],
+    "prompt": "Draft an individual outreach message to a student who may be falling behind or becoming disengaged.\n\nACTION\nWrite a brief message that identifies the concern, invites the student to reconnect with the course, and gives them a clear next step.\n\nCONTEXT\nUse the student information and course activity available to you, but only reference details that are appropriate and helpful to share with the student. Focus on observable course activity such as missing work, reduced participation, or an approaching deadline. When relevant, point the student toward course or college support resources.\n\nTONE\nUse a respectful, caring, nonjudgmental teaching voice. Avoid shame, assumptions, or threatening language. Communicate that I want the student to succeed and that reaching out for help is encouraged.",
+    "category": "Individual outreach",
+    "destination": "Inbox message"
+  },
+  {
+    "id": "difficult-conversation",
+    "title": "Respond to a difficult student message",
+    "summary": "Prepare a calm, professional response for a sensitive or challenging student interaction.",
+    "tags": [
+      "conflict",
+      "student",
+      "professional",
+      "boundaries"
+    ],
+    "prompt": "Help me prepare a response for a difficult student conversation.\n\nACTION\nDraft a professional response that addresses the student's concern, clearly explains the relevant course expectation or decision, and identifies an appropriate path forward.\n\nCONTEXT\nUse the course policies, assignment information, communication history, and other relevant course context available to you. Distinguish between facts, course policy, and areas where flexibility may be possible. Do not invent policies or make commitments that are not supported by the course information.\n\nTONE\nUse a calm, respectful, empathetic, and firm teaching voice. Avoid defensive wording. Acknowledge the student's concern without automatically agreeing with their interpretation. Keep the response focused on resolution and next steps.",
+    "category": "Individual outreach",
+    "destination": "Inbox message"
+  },
+  {
+    "id": "recognize-a-students-progress",
+    "title": "Recognize a student’s progress",
+    "summary": "Write a private note that names a specific improvement and invites the student to share what helped.",
+    "tags": [
+      "positive outreach",
+      "belonging",
+      "progress",
+      "encouragement",
+      "Canvas Inbox"
+    ],
+    "prompt": "Draft a short Canvas Inbox note to a student whose progress I noticed.\n\nACTION\nIn three or four sentences, describe one change I observed, explain what that change helps the student do, and ask one optional question about what worked for them. Leave room for a reply. The note should stand on its own as recognition, without assigning more work.\n\nCONTEXT\nUse these two observations from the same learning task: [what the student did earlier] and [what the student does now]. For example, a writer might move from dropping a quotation into a paragraph to explaining how one word supports their claim. Use my observations in the note and ask for a missing detail if you need it.\n\nTONE\nUse first person and speak directly to the student. Be warm and matter-of-fact. Ground the praise in a choice the student made, and avoid guessing how hard they worked or how they feel.",
+    "category": "Individual outreach",
+    "destination": "Inbox message"
+  },
+  {
+    "id": "invite-students-to-office-hours",
+    "title": "Invite a student to office hours",
+    "summary": "Show students what a first visit could look like and give them an easy way to start the conversation.",
+    "tags": [
+      "office hours",
+      "student hours",
+      "help-seeking",
+      "connection",
+      "belonging"
+    ],
+    "prompt": "Draft a Canvas invitation for students who have never used office hours.\n\nACTION\nIn fewer than 120 words, explain what we could do together during a visit about [upcoming task]. Give one concrete example of something a student could bring, such as two possible essay claims or the first step of a calculation. Include a sentence they could use to start the conversation even if they cannot yet name their question.\n\nCONTEXT\nUse the assignment directions and my published office-hour details. Include the time, location or meeting link, and booking instructions only when available. Leave a bracketed placeholder for any essential detail I need to fill in before posting.\n\nTONE\nWrite in my first-person teaching voice. Make it clear that students are welcome with work in progress and that the visit can begin with whatever they have so far. Include an invitation to send the question through Canvas Inbox if meeting live is difficult.",
+    "category": "Individual outreach",
+    "destination": "Inbox message"
+  },
+  {
+    "id": "midterm-checkin",
+    "title": "Check in at the midpoint",
+    "summary": "Help students reflect on progress and re-engage for the second half of the course.",
+    "tags": [
+      "midterm",
+      "progress",
+      "reflection",
+      "motivation"
+    ],
+    "prompt": "Create a midterm check-in message for students.\n\nACTION\nAcknowledge that students have reached the midpoint of the course, encourage them to reflect on their progress, and identify practical actions they can take to finish the course successfully.\n\nCONTEXT\nUse the course schedule, completed learning activities, upcoming assignments, and available student-support resources. Include 3–5 short reflection or action prompts students can use to assess whether they are on track.\n\nTONE\nUse an encouraging, realistic, and supportive teaching voice. Celebrate progress without assuming every student is doing well. Make the message welcoming to students who may need to re-engage or ask for help.",
+    "category": "Weekly communication",
+    "destination": "Announcement"
+  },
+  {
+    "id": "rubric-development",
+    "title": "Build a student-readable rubric",
+    "summary": "Create an aligned, student-readable rubric for an assignment or performance task.",
+    "tags": [
+      "rubric",
+      "assessment",
+      "criteria",
+      "feedback"
+    ],
+    "prompt": "Create a rubric for this assignment.\n\nACTION\nDevelop an analytic rubric with clear assessment criteria, performance levels, and descriptions of what successful work looks like at each level.\n\nCONTEXT\nUse the assignment instructions, learning objectives, expected student product, and grading information already available to you. Make sure each criterion measures something students were actually asked to do and that the rubric reflects the relative importance of each requirement. Avoid criteria that are vague, overlapping, or unrelated to the learning objectives.\n\nTONE\nUse precise, student-readable language. Make the rubric useful both for grading and for helping students understand expectations before they begin the assignment.",
+    "category": "Assessment & feedback",
+    "destination": "Rubric"
+  },
+  {
+    "id": "check-understanding-before-moving-on",
+    "title": "Check understanding before moving on",
+    "summary": "Ask one question that reveals how students are thinking, then decide what to teach next.",
+    "tags": [
+      "hinge question",
+      "misconception",
+      "formative assessment",
+      "reteaching",
+      "quick check"
+    ],
+    "prompt": "Help me decide whether students are ready to move on from [concept or skill].\n\nACTION\nWrite one low-stakes question students can answer in two minutes. Give them a short scenario, three plausible choices, and this follow-up: “What led you to that choice?” In a separate instructor key, explain the best answer, the reasoning each other choice might reveal, and one example or question I could use to address each misunderstanding. End with a fresh question that checks the same idea after I reteach it.\n\nCONTEXT\nUse the way this concept is taught in my module. If you need a definition or example from the course, ask me for it. Make each choice distinguishable by reasoning about the concept. A student should be able to answer in class or in Canvas.\n\nTONE\nKeep the student questions direct and conversational. In the instructor key, treat a wrong answer as a clue about what to ask next.",
+    "category": "Assessment & feedback",
+    "destination": "Practice question"
+  },
+  {
+    "id": "exam-preparation",
+    "category": "Assessment & feedback",
+    "destination": "Canvas page",
+    "title": "Build an exam preparation page",
+    "summary": "Give students a retrieval practice routine and a way to decide what to review next.",
+    "tags": [
+      "midterm exam",
+      "final exam",
+      "study guide",
+      "self-assessment"
+    ],
+    "prompt": "ACTION\nDraft an exam prep page organized under What to review, Try it from memory, and Plan your next study session. Provide three original retrieval questions mapped to taught objectives. Separate the practice prompts from brief answer explanations. End with a way for students to ask about a topic they still find confusing.\n\nCONTEXT\nUse [exam name] and the published scope, objectives and study materials. Use fresh examples distinct from graded exam items. Put unverified exam logistics in a private note to me.\n\nTONE\nWrite as a reassuring instructor. Make the practice manageable across several short study sessions."
+  },
+  {
+    "id": "feedback-to-revision",
+    "category": "Assessment & feedback",
+    "destination": "Assignment feedback",
+    "title": "Turn feedback into a revision conversation",
+    "summary": "Help a student test one change and explain the choice they made.",
+    "tags": [
+      "feedforward",
+      "revision plan",
+      "writing",
+      "speedgrader"
+    ],
+    "prompt": "ACTION\nDraft a follow-up in under 90 words. Refer to one choice in the work, connect it to one criterion, and invite the learner to try a specific revision. Ask them to tell me what changed and why. Give me one question I could ask if their next attempt still misses the criterion.\n\nCONTEXT\nUse [my feedback and an anonymized excerpt] plus [rubric criterion]. If revision for credit is unavailable, frame the invitation as practice for the next task. Leave the grade and submission rules as supplied.\n\nTONE\nWrite with the specificity of a short coaching conversation. Leave the intellectual decision with the student."
+  },
+  {
+    "id": "weekly-learning-guide",
+    "title": "Sequence a week of learning",
+    "summary": "Turn a week or module into a practical sequence of learning steps for students.",
+    "tags": [
+      "weekly guide",
+      "module",
+      "sequence",
+      "student directions"
+    ],
+    "prompt": "Create a weekly learning guide for this section of the course.\n\nACTION\nOrganize the week's learning into a logical sequence of steps that tells students what to review, explore, practice, discuss, and submit.\n\nCONTEXT\nUse the course content, learning objectives, assignments, discussions, quizzes, resources, and due dates already available to you. Sequence the activities in a way that supports learning rather than simply listing items. Include brief explanations of why major activities are included when that will help students understand their purpose.\n\nTONE\nUse concise, action-oriented, supportive language. Write directly to students and make the guide easy to scan.",
+    "category": "Module design",
+    "destination": "Canvas page"
+  },
+  {
+    "id": "alignment-check",
+    "title": "Check alignment in a module",
+    "summary": "Review whether objectives, learning activities, and assessments are meaningfully aligned.",
+    "tags": [
+      "alignment",
+      "objectives",
+      "assessment",
+      "instructional design"
+    ],
+    "prompt": "Review this course module for instructional alignment.\n\nACTION\nAnalyze whether the learning objectives, instructional materials, learning activities, and assessments align with one another. Identify strong alignments, gaps, redundancies, and opportunities for improvement.\n\nCONTEXT\nUse the module objectives, content, activities, assessments, rubrics, and instructions already available to you. For each objective, identify where students learn or practice the skill and where they demonstrate achievement. Flag any objective that is not adequately taught, practiced, or assessed.\n\nTONE\nUse a collaborative instructional-design voice. Be specific, practical, and constructive. Prioritize recommendations that would meaningfully improve student learning rather than suggesting changes only for the sake of consistency.",
+    "category": "Module design",
+    "destination": "Instructor planning"
+  },
+  {
+    "id": "alternative-instructions",
+    "title": "Clarify assignment instructions",
+    "summary": "Rewrite assignment directions so they are clearer and easier for students to follow.",
+    "tags": [
+      "assignment",
+      "instructions",
+      "clarity",
+      "accessibility"
+    ],
+    "prompt": "Rewrite the instructions for this assignment to make them clearer and more student-friendly.\n\nACTION\nCreate a revised version of the assignment directions that clearly explains the purpose, required task, steps, submission expectations, and criteria for success.\n\nCONTEXT\nUse the current assignment instructions, rubric, learning objectives, and course context. Preserve the instructor's requirements and academic rigor. Break complex directions into logical steps, define ambiguous expectations, and call attention to requirements students are likely to miss.\n\nTONE\nUse clear, direct, supportive language. Write for students who may be encountering the task for the first time. Avoid unnecessary jargon, vague directions, and overly long paragraphs.",
+    "category": "Module design",
+    "destination": "Assignment directions"
+  },
+  {
+    "id": "worked-example",
+    "category": "Module design",
+    "destination": "Canvas page",
+    "title": "Build a worked example with hints",
+    "summary": "Let students try a decision on their own, request a hint, and compare their reasoning with yours.",
+    "tags": [
+      "interactive content",
+      "practice",
+      "scaffold",
+      "publisher",
+      "quick check"
+    ],
+    "prompt": "ACTION\nDraft an original, low-stakes worked example for a Canvas page. Give a short scenario and a decision students must make, followed by a starting question, a second hint that narrows the decision, and a fully explained solution. Finish with a new case that changes one condition and asks whether the answer changes.\n\nCONTEXT\nUse [module topic or learning outcome] and the method taught in the course. Label the hints and solution separately so I can place them in expandable sections. In a separate instructor note, identify the reasoning each hint is meant to elicit.\n\nTONE\nSpeak like an instructor coaching a learner through a first attempt. Keep each hint shorter than the solution."
+  },
+  {
+    "id": "one-minute-check-in",
+    "category": "Weekly communication",
+    "destination": "Course check-in",
+    "title": "Ask what got in the way this week",
+    "summary": "Find one thing students found hard to navigate and decide how to respond.",
+    "tags": [
+      "pulse survey",
+      "student voice",
+      "exit ticket",
+      "barriers"
+    ],
+    "prompt": "ACTION\nDraft a one-minute asynchronous check-in with two optional questions. Ask which step in the module was hardest to navigate and what one change would help next time. Give me a follow-up announcement template that names one theme and one action I decide to take.\n\nCONTEXT\nUse [module name] and its sequence of tasks. Offer a private reply option through Canvas Inbox. Avoid promising anonymity or a particular change. Leave space in the follow-up for actual responses.\n\nTONE\nUse everyday wording and make a short answer feel sufficient."
+  }
+]
+</script>
+<script>
+"use strict";
+const prompts = JSON.parse(document.getElementById("catalog").textContent);
+const categories = {
+  "All prompts": {icon:"grid", accent:"#5c3ab0", wash:"#efe8ff"},
+  "Welcome & orientation": {icon:"sunrise", accent:"#6a459e", wash:"#eee6fa"},
+  "Weekly communication": {icon:"broadcast", accent:"#365291", wash:"#e5ebfe"},
+  "Discussions & community": {icon:"chat", accent:"#116a66", wash:"#def4ef"},
+  "Individual outreach": {icon:"mail", accent:"#86512a", wash:"#f9eadc"},
+  "Assessment & feedback": {icon:"check", accent:"#92506e", wash:"#f9e6ef"},
+  "Module design": {icon:"layers", accent:"#365b80", wash:"#e3eef9"}
+};
+const get = id => document.getElementById(id);
+const all = "All prompts";
+const search = get("search"), cards = get("cards"), goals = get("goals");
+const dialog = get("promptDialog"), editor = get("editor");
+let active = all;
+let toastTimer;
+const drafts = new Map();
+let editing = null;
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+function icon(name) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class","i");
+  svg.setAttribute("aria-hidden","true");
+  svg.setAttribute("focusable","false");
+  const use = document.createElementNS(ns, "use");
+  use.setAttribute("href","#i-" + name);
+  svg.append(use);
+  return svg;
+}
+function theme(node, goal) {
+  node.style.setProperty("--accent", categories[goal].accent);
+  node.style.setProperty("--wash", categories[goal].wash);
+}
+function meta(item) {
+  const node = element("div","meta");
+  theme(node,item.category);
+  const tile = element("span","tile");
+  tile.append(icon(categories[item.category].icon));
+  node.append(tile, item.destination);
+  return node;
+}
+function buildFilters() {
+  for (const [name, category] of Object.entries(categories)) {
+    const count = prompts.filter(item => name === all || name === item.category).length;
+    const button = element("button","filter");
+    theme(button,name);
+    button.dataset.goal = name;
+    button.append(icon(category.icon),name,element("span","qty",String(count)));
+    button.addEventListener("click", () => {
+      setGoal(name);
+      if (get("list-title").getBoundingClientRect().top < 0) get("list-title").scrollIntoView({block:"start"});
     });
+    get("filters").append(button);
+    goals.add(new Option(name + " (" + count + ")", name));
+  }
+}
+function setGoal(name) {
+  active = name;
+  goals.value = name;
+  for (const button of get("filters").children) {
+    button.setAttribute("aria-pressed", String(button.dataset.goal === name));
+  }
+  render();
+}
+function action(label, className, item, iconName, handler) {
+  const button = element("button",className);
+  button.setAttribute("aria-label", label + " — " + item.title);
+  if (className === "quickcopy") button.append(icon(iconName),label);
+  else button.append(label,icon(iconName));
+  button.addEventListener("click", handler);
+  return button;
+}
+function card(item) {
+  const article = element("article","card");
+  const actions = element("div","actions");
+  actions.append(
+    action("View prompt","btn-link",item,"arrow",() => openPrompt(item)),
+    action("Copy","quickcopy",item,"copy",() => copyPrompt(item))
+  );
+  article.append(meta(item),element("h3",null,item.title),element("p",null,item.summary),actions);
+  return article;
+}
+function words(text) {
+  return text.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g," ").trim().split(/\s+/).filter(Boolean);
+}
+const searchIndex = new Map(prompts.map(item => [item.id,words([item.title,item.category,item.destination,item.summary,...item.tags].join(" ")).join(" ")]));
+function render() {
+  const query = words(search.value);
+  const visible = prompts.filter(item => (active === all || active === item.category) &&
+    query.every(word => searchIndex.get(item.id).includes(word)));
+  get("list-title").textContent = active;
+  get("count").textContent = visible.length + (visible.length === 1 ? " prompt" : " prompts");
+  get("empty").hidden = visible.length > 0;
+  get("clear").hidden = !search.value;
+  cards.replaceChildren(...visible.map(card));
+}
+function template(item) {
+  return item.prompt + "\n\nReturn a draft in this chat for my review. Ask me for essential course details you cannot verify. Leave sending, publishing, grading, and course changes to me.";
+}
+function openPrompt(item) {
+  editing = item;
+  get("promptTitle").textContent = item.title;
+  get("promptMeta").replaceChildren(meta(item));
+  editor.value = drafts.get(item.id) ?? template(item);
+  get("copyEdited").disabled = !editor.value.trim();
+  get("restore").hidden = editor.value === template(editing);
+  get("copyStatus").textContent = "";
+  dialog.showModal();
+  dialog.querySelector(".close").focus();
+}
+function notify(message) {
+  clearTimeout(toastTimer);
+  const target = get("toast");
+  target.textContent = message;
+  toastTimer = setTimeout(() => { target.textContent = ""; }, 2800);
+}
+async function copyPrompt(item) {
+  const value = drafts.get(item.id) ?? template(item);
+  if (!value.trim()) { openPrompt(item); return; }
+  try {
+    await navigator.clipboard.writeText(value);
+  } catch {
+    if (!dialog.open) openPrompt(item);
+    editor.focus();
+    editor.select();
+    let copied = false;
+    try { copied = document.execCommand("copy"); } catch { /* The selection remains available for manual copying. */ }
+    if (!copied) {
+      get("copyStatus").textContent = "Text selected. Use your device’s Copy command.";
+      return;
+    }
+  }
+  if (dialog.open && editing === item) get("copyStatus").textContent = "Copied. Paste into IgniteAI.";
+  else notify("Prompt copied. Paste into IgniteAI.");
+}
+editor.addEventListener("input", () => {
+  drafts.set(editing.id, editor.value);
+  get("copyStatus").textContent = "";
+  get("copyEdited").disabled = !editor.value.trim();
+  get("restore").hidden = editor.value === template(editing);
+});
+get("restore").addEventListener("click", () => {
+  drafts.delete(editing.id);
+  editor.value = template(editing);
+  get("copyEdited").disabled = false;
+  get("restore").hidden = true;
+  get("copyStatus").textContent = "Original prompt restored.";
+  editor.focus();
+});
+get("copyEdited").addEventListener("click", () => copyPrompt(editing));
+get("how").addEventListener("click", () => get("guide").showModal());
+for (const modal of document.querySelectorAll("dialog")) {
+  modal.querySelector(".close").addEventListener("click", () => modal.close());
+  modal.addEventListener("click", event => {
+    if (event.target !== modal) return;
+    const rect = modal.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
+  });
+}
+get("clear").addEventListener("click", () => {search.value = ""; render(); search.focus();});
+get("reset").addEventListener("click", () => {search.value = ""; setGoal(all); search.focus();});
+goals.addEventListener("change", () => setGoal(goals.value));
+search.addEventListener("input",render);
+document.querySelectorAll("[data-icon]").forEach(node => node.replaceWith(icon(node.dataset.icon)));
+buildFilters();
+setGoal(all);
 
-    closeModal.addEventListener("click", closePromptModal);
-    modalCloseBottom.addEventListener("click", closePromptModal);
-
-    modalCopy.addEventListener("click", () => {
-      if (activeModalPrompt) copyText(activeModalPrompt.prompt);
-    });
-
-    modalBackdrop.addEventListener("click", event => {
-      if (event.target === modalBackdrop) closePromptModal();
-    });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && modalBackdrop.classList.contains("open")) {
-        closePromptModal();
-      }
-    });
-
-    renderCategories();
-    renderPrompts();
-  </script>
-</body>
-</html>
+</script>
+</body></html>
