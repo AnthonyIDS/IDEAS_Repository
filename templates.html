@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Preview seven Canvas templates, try an interactive lesson, and turn an editable Word draft into a Canvas page."><title>Canvas Templates | SPC IDEAS</title><link rel="stylesheet" href="template-assets/gallery.css"><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Preview Canvas templates, try an interactive lesson, and turn an editable Word draft into a Canvas page."><title>Canvas Templates | SPC IDEAS</title><link rel="stylesheet" href="template-assets/gallery.css"><style>
 .module-options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -17,34 +17,421 @@
 .module-options span {display: block; font-weight: 400; font-size: .92rem; line-height: 1.35}
 .module-options a:hover {border-color: var(--teal)}
 .module-options a[aria-current] {background: var(--teal); border-color: var(--teal); color: white}
-#module-overview .heading {font-size: clamp(1.85rem, 3vw, 2.55rem); text-wrap: balance}
-#module-overview [role=status]:empty {margin: 0}
+:is(#module-overview,#learning-resources) .heading {font-size: clamp(1.85rem, 3vw, 2.55rem); text-wrap: balance}
+:is(#module-overview,#learning-resources) [role=status]:empty {margin: 0}
 @media (max-width: 560px) {
   .module-options a {padding: 10px}
   .module-options span {font-size: .85rem}
-  #module-overview .actions > * {width: 100%}
+  :is(#module-overview,#learning-resources) .actions > * {width: 100%}
+}
+.resource-options {grid-template-columns:repeat(3,minmax(0,1fr))}
+.video-placeholder {display:flex; flex-direction:column; align-items:center; justify-content:center; width:min(100%,279px); aspect-ratio:16/9; color:white; background:#003865; border-radius:6px}
+.video-placeholder span {font-size:1.6rem}
+@media (max-width:560px) {
+  .resource-options {grid-template-columns:1fr; gap:6px; margin-bottom:16px}
+  .resource-options a {display:flex; align-items:center; gap:12px; min-height:44px}
+  #resource-option-3 .preview {font-size:clamp(.85rem,3.7vw,1rem)}
 }
 </style></head><body><a class="skip" href="#catalog">Skip to templates</a>
 <header class="mast"><div class="wrap mast-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">i</span> SPC IDEAS</a><nav class="site-links" aria-label="Resource library"><a href="resources-overview.html">Resources overview</a><a href="html-code.html">HTML snippets</a></nav></div></header>
-<main class="wrap"><header class="hero"><div class="hero-copy"><h1>Canvas <em>templates</em></h1><p>Try a lesson as a student. Then draft your own in Word and turn it into an editable Canvas page.</p><a class="hero-action" href="#learning-resource-interactive">Try the interactive template <span aria-hidden="true">↓</span></a></div><figure class="specimen"><img src="https://cdn.eso.org/images/screen/26a_big-vlt.jpg" width="1024" height="961" alt="A small red exoplanet appears beside a bright blue-white brown dwarf."><figcaption>Evidence from the telescope case · <a href="https://www.eso.org/public/images/26a_big-vlt/">Image by ESO</a></figcaption></figure></header>
-<div id="catalog" class="layout" tabindex="-1"><nav aria-label="Choose a template" class="rail"><h2>Template collection</h2><a href="#learning-resource-interactive">Interactive Learning</a>
-<a href="#module-overview">Module 1 Overview and To Do List</a>
+<main class="wrap"><header class="hero"><div class="hero-copy"><h1>Canvas <em>templates</em></h1><p>Try a lesson as a student. Then draft your own in Word and turn it into an editable Canvas page.</p><a class="hero-action" href="#learning-resources-3">Try the interactive template <span aria-hidden="true">↓</span></a></div><figure class="specimen"><img src="https://cdn.eso.org/images/screen/26a_big-vlt.jpg" width="1024" height="961" alt="A small red exoplanet appears beside a bright blue-white brown dwarf."><figcaption>Evidence from the telescope case · <a href="https://www.eso.org/public/images/26a_big-vlt/">Image by ESO</a></figcaption></figure></header>
+<div id="catalog" class="layout" tabindex="-1"><nav aria-label="Choose a template" class="rail"><h2>Template collection</h2><a href="#module-overview">Module 1 Overview and To Do List</a>
 <a href="#learning-resources">Learning Resources</a>
-<a href="#learning-resources-2">Learning Resources Template 2</a>
 <a href="#assignment">Assignment</a>
 <a href="#assignment-2">Assignment 2</a>
-<a href="#discussion">Discussion</a></nav><div class="mobile-choose"><label for="template-picker">Choose a template</label><select id="template-picker"><option value="learning-resource-interactive">Interactive Learning</option><option value="module-overview">Module 1 Overview and To Do List</option><option value="learning-resources">Learning Resources</option><option value="learning-resources-2">Learning Resources Template 2</option><option value="assignment">Assignment</option><option value="assignment-2">Assignment 2</option><option value="discussion">Discussion</option></select></div><div class="content"><section id="learning-resource-interactive" aria-labelledby="interactive-title"><h2 class="heading" id="interactive-title">Interactive Learning</h2><p class="description">Build a lesson around a decision. Students inspect evidence, choose an answer, and open feedback that explains the reasoning.</p><div class="workflow"><div class="actions"><a class="action" download href="template-assets/word/learning-resource-interactive.docx">Download Word template <span aria-hidden="true">↓</span></a><a class="action secondary" href="prototype/">Open Text to Template <span aria-hidden="true">↗</span></a></div><p>Fill in the Word prompts, then paste the lesson body as plain text into <strong>Original content</strong>. Choose <strong>Learning Resource Interactive</strong> and select <strong>Apply style</strong>. The Prototype builds the evidence panels and answer feedback for you. <a download href="template-assets/word/interactive-worked-example.docx">Download a completed Word example</a>.</p></div>
-<div class="sample"><div class="bar"><h3>Try a case as a student</h3><span>From “How do you know AI is wrong?”</span></div><div class="sample-body"><h3>Who took the first picture?</h3><p>You’re editing a museum caption. In a 2023 demo, Google Bard credited the James Webb Space Telescope with an astronomical first. Which part of its claim can you print?</p><div class="demo-claim"><strong>Bard’s claim, paraphrased</strong><p>The James Webb Space Telescope took the first pictures of a planet outside our solar system.</p></div><details style="margin:8px 0;border:1px solid #85b4aa;border-radius:8px;background-color:#ecf6f2;color:#153b40">
-<summary style="cursor:pointer;padding:12px 15px;font-weight:bold">Compare the two image records</summary><div style="padding:0 15px 13px"><p><strong>2004 · European Southern Observatory</strong><br>The Very Large Telescope captured an image of the planet 2M1207b. Follow-up observations confirmed the planet’s identity in 2005. <a href="https://www.eso.org/public/images/26a_big-vlt/" style="color:#075868;text-decoration:underline">Inspect ESO’s image record</a>.</p><p><strong>2022 · NASA Webb mission team</strong><br>NASA announced Webb’s own first direct image of an exoplanet, HIP 65426 b. The headline uses the word “its.” <a href="https://science.nasa.gov/blogs/webb/2022/09/01/nasas-webb-takes-its-first-ever-direct-image-of-distant-world/" style="color:#075868;text-decoration:underline">Read NASA’s mission update</a>.</p></div></details>
-<h4 style="font-size:1.15em;margin:22px 0 6px">Which caption would you approve?</h4>
-<p style="margin:0 0 12px">Choose an answer to see the reasoning.</p>
-<details style="margin:8px 0;border:1px solid #bdcbd0;border-radius:8px;background-color:#ffffff;color:#153b40">
-<summary style="cursor:pointer;padding:12px 15px;font-weight:bold">Webb took the first direct image of any exoplanet.</summary><div style="padding:0 15px 13px"><p style="margin:4px 0">Check the timeline. ESO already had a direct image in 2004. A later mission announcement cannot establish that Webb was first overall.</p></div></details><details style="margin:8px 0;border:1px solid #bdcbd0;border-radius:8px;background-color:#ffffff;color:#153b40">
-<summary style="cursor:pointer;padding:12px 15px;font-weight:bold">Webb took its own first direct image of an exoplanet.</summary><div style="padding:0 15px 13px"><p style="margin:4px 0">Supported. The word “its” limits the claim to one telescope. Both the 2004 observation and the 2022 announcement can be true.</p></div></details><details style="margin:8px 0;border:1px solid #bdcbd0;border-radius:8px;background-color:#ffffff;color:#153b40">
-<summary style="cursor:pointer;padding:12px 15px;font-weight:bold">Webb discovered HIP 65426 b in 2022.</summary><div style="padding:0 15px 13px"><p style="margin:4px 0">The NASA announcement describes an image. It does not claim that Webb discovered the planet. A discovery date would need its own evidence.</p></div></details>
-<p style="font-size:0.9em"><a href="https://www.opb.org/article/2023/02/09/google-s-ai-new-chatbot-made-a-100-billion-mistake-in-a-demo-ad/" style="color:#075868;text-decoration:underline">Reporting on the original Bard demo (NPR)</a></p>
-<a href="evaluate-ai-output/">Explore the full three-case lesson →</a></div></div>
-<div class="panel"><div class="code-head"><h3>Canvas HTML for the full lesson</h3><a href="evaluate-ai-output/canvas-lesson.txt" download>Download HTML (.txt)</a></div></div></section><section id="module-overview" hidden aria-label="Module 1 overview templates">
+<a href="#discussion">Discussion</a></nav><div class="mobile-choose"><label for="template-picker">Choose a template</label><select id="template-picker"><option value="module-overview">Module 1 Overview and To Do List</option><option value="learning-resources">Learning Resources</option><option value="assignment">Assignment</option><option value="assignment-2">Assignment 2</option><option value="discussion">Discussion</option></select></div><div class="content"><section id="learning-resources" aria-label="Learning Resources templates">
+  <nav class="module-options resource-options" aria-label="Learning Resources layout">
+    <a href="#learning-resources">Option 1 <span>Lecture and readings</span></a>
+    <a href="#learning-resources-2">Option 2 <span>Guided practice</span></a>
+    <a href="#learning-resources-3">Option 3 <span>Interactive cases</span></a>
+  </nav>
+<article id="resource-option-1" aria-labelledby="resource-title-1" hidden>
+  <h2 class="heading" id="resource-title-1">Learning Resources Option 1</h2>
+  <p class="description">Introduce a lecture, separate required readings from optional resources, and give students links to the materials.</p>
+  <div class="workflow">
+    <div class="actions">
+      <a class="action" download href="template-assets/word/learning-resources-option-1.docx">Download Option 1 Word template <span aria-hidden="true">↓</span></a>
+      <a class="action secondary" href="prototype/#learning-resources">Open Text to Template <span aria-hidden="true">↗</span></a>
+      <button type="button" data-copy-resource="1">Copy Option 1 HTML</button>
+    </div>
+    <p>Fill in the Word template. Paste the body as plain text into <strong>Original content</strong>, choose <strong>Learning Resources</strong>, then select <strong>Apply style</strong>.</p>
+    <p>Replace the video placeholder with your captioned lecture and transcript. Remove the highlighted faculty notes before publishing.</p>
+    <p id="resource-status-1" role="status"></p>
+  </div>
+  <div class="panel">
+    <div class="bar"><h3>Template preview</h3><span>Option 1</span></div>
+    <div class="preview"><div>
+    <h2 style="color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 4px;"><strong>Introduction</strong></h2>
+    <p>[<span style="background-color: #fbeeb8; color: #c71f23;"><strong>NOTE FOR FACULTY:&nbsp;Using the<span style="color: #0e68b3;"> <a class="inline_disabled" style="background-color: #fbeeb8; color: #0e68b3;" href="https://design.instructure.com/courses/221/pages/rich-content-editor-rce" target="_blank" rel="noopener">Rich Content Editor</a>,</span> you can add lecture/learning material directly to Canvas content pages. Your materials can include text, audio, video, hyperlinks, as well as other embeddable materials.</strong></span>]</p>
+    <p>Be sure to remove the <span>faculty developer</span> note above and type the introduction to your lesson here...</p>
+    <hr style="border: 1px solid #00406e;" />
+    <h3><span style="color: #003865;"><strong>Video Lecture</strong></span></h3>
+    <p><span style="color: #c71f23; background-color: #fbeeb8;"><strong>[NOTE FOR FACULTY: Replace the image below with your video. Be sure your video provides closed-captioning, includes a descriptive title, and a transcript. Be sure to remove this faculty developer note.</strong></span>]</p>
+    <p><span class="video-placeholder"><span aria-hidden="true">▶</span>Video placeholder</span></p>
+    <hr style="border: 1px solid #00406e;" />
+    <h3><strong><span style="color: #003865;">Required Readings and Web Resources</span></strong></h3>
+    <p><span style="color: #000000;">[<span style="color: #c71f23; background-color: #fbeeb8;"><strong>NOTE FOR FACULTY:</strong></span></span><span style="background-color: #fbeeb8;"><strong><span style="color: #c71f23;"><span style="background-color: #fbeeb8;"><strong>&nbsp;Li</strong></span>st the readings and other resources your students need to read. If you are assigning reading from a textbook, remember to cite the textbook. Be sure Web hyperlinks are written as descriptive text, and not just copy/pasted URLs.</span></strong></span>]</p>
+    <p>Be sure to remove the <span>faculty developer</span> note above and type your list here...</p>
+    <hr style="border: 1px solid #00406e;" />
+    <h3><span style="color: #003865;"><strong>Supplemental Resources</strong></span></h3>
+    <p>[<span style="color: #c71f23; background-color: #fbeeb8;"><strong>NOTE FOR FACULTY: Add any additional resources that are optional for your students.</strong></span>]</p>
+    <p>Be sure to remove the <span>faculty developer</span> note above and type your list here...</p>
+    <hr style="border: 8px solid #00406e;" />
+    <p>&nbsp;</p>
+</div></div>
+    <details id="resource-source-1">
+      <summary>View and select Option 1 HTML</summary>
+      <textarea id="resource-code-1" aria-label="Learning Resources Option 1 Canvas HTML" readonly spellcheck="false">&lt;div&gt;
+    &lt;h2 style="color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 4px;"&gt;&lt;strong&gt;Introduction&lt;/strong&gt;&lt;/h2&gt;
+    &lt;p&gt;[&lt;span style="background-color: #fbeeb8; color: #c71f23;"&gt;&lt;strong&gt;NOTE FOR FACULTY:&amp;nbsp;Using the&lt;span style="color: #0e68b3;"&gt; &lt;a class="inline_disabled" style="background-color: #fbeeb8; color: #0e68b3;" href="https://design.instructure.com/courses/221/pages/rich-content-editor-rce" target="_blank" rel="noopener"&gt;Rich Content Editor&lt;/a&gt;,&lt;/span&gt; you can add lecture/learning material directly to Canvas content pages. Your materials can include text, audio, video, hyperlinks, as well as other embeddable materials.&lt;/strong&gt;&lt;/span&gt;]&lt;/p&gt;
+    &lt;p&gt;Be sure to remove the &lt;span&gt;faculty developer&lt;/span&gt; note above and type the introduction to your lesson here...&lt;/p&gt;
+    &lt;hr style="border: 1px solid #00406e;" /&gt;
+    &lt;h3&gt;&lt;span style="color: #003865;"&gt;&lt;strong&gt;Video Lecture&lt;/strong&gt;&lt;/span&gt;&lt;/h3&gt;
+    &lt;p&gt;&lt;span style="color: #c71f23; background-color: #fbeeb8;"&gt;&lt;strong&gt;[NOTE FOR FACULTY: Replace the image below with your video. Be sure your video provides closed-captioning, includes a descriptive title, and a transcript. Be sure to remove this faculty developer note.&lt;/strong&gt;&lt;/span&gt;]&lt;/p&gt;
+    &lt;p&gt;&lt;img id="3241811" src="https://canvas.spcollege.edu/courses/36368/files/12217420/preview" alt="video placeholder" width="279" height="157" data-api-endpoint="https://canvas.spcollege.edu/api/v1/courses/36368/files/12217420" data-api-returntype="File" /&gt;&lt;/p&gt;
+    &lt;hr style="border: 1px solid #00406e;" /&gt;
+    &lt;h3&gt;&lt;strong&gt;&lt;span style="color: #003865;"&gt;Required Readings and Web Resources&lt;/span&gt;&lt;/strong&gt;&lt;/h3&gt;
+    &lt;p&gt;&lt;span style="color: #000000;"&gt;[&lt;span style="color: #c71f23; background-color: #fbeeb8;"&gt;&lt;strong&gt;NOTE FOR FACULTY:&lt;/strong&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style="background-color: #fbeeb8;"&gt;&lt;strong&gt;&lt;span style="color: #c71f23;"&gt;&lt;span style="background-color: #fbeeb8;"&gt;&lt;strong&gt;&amp;nbsp;Li&lt;/strong&gt;&lt;/span&gt;st the readings and other resources your students need to read. If you are assigning reading from a textbook, remember to cite the textbook. Be sure Web hyperlinks are written as descriptive text, and not just copy/pasted URLs.&lt;/span&gt;&lt;/strong&gt;&lt;/span&gt;]&lt;/p&gt;
+    &lt;p&gt;Be sure to remove the &lt;span&gt;faculty developer&lt;/span&gt; note above and type your list here...&lt;/p&gt;
+    &lt;hr style="border: 1px solid #00406e;" /&gt;
+    &lt;h3&gt;&lt;span style="color: #003865;"&gt;&lt;strong&gt;Supplemental Resources&lt;/strong&gt;&lt;/span&gt;&lt;/h3&gt;
+    &lt;p&gt;[&lt;span style="color: #c71f23; background-color: #fbeeb8;"&gt;&lt;strong&gt;NOTE FOR FACULTY: Add any additional resources that are optional for your students.&lt;/strong&gt;&lt;/span&gt;]&lt;/p&gt;
+    &lt;p&gt;Be sure to remove the &lt;span&gt;faculty developer&lt;/span&gt; note above and type your list here...&lt;/p&gt;
+    &lt;hr style="border: 8px solid #00406e;" /&gt;
+    &lt;p&gt;&amp;nbsp;&lt;/p&gt;
+&lt;/div&gt;</textarea>
+    </details>
+  </div>
+</article>
+<article id="resource-option-2" aria-labelledby="resource-title-2" hidden>
+  <h2 class="heading" id="resource-title-2">Learning Resources Option 2</h2>
+  <p class="description">Pair a reading, a video, and a guide with practice questions. Finish with a self-check before the next activity.</p>
+  <div class="workflow">
+    <div class="actions">
+      <a class="action" download href="template-assets/word/learning-resources-option-2.docx">Download Option 2 Word template <span aria-hidden="true">↓</span></a>
+      <a class="action secondary" href="prototype/#learning-resources-2">Open Text to Template <span aria-hidden="true">↗</span></a>
+      <button type="button" data-copy-resource="2">Copy Option 2 HTML</button>
+    </div>
+    <p>Fill in the Word template. Paste the body as plain text into <strong>Original content</strong>, choose <strong>Learning Resources Template 2</strong>, then select <strong>Apply style</strong>.</p>
+    <p>The Word draft links to your reading. To include the article reader shown here, use the HTML and replace the example URLs. Keep direct links in case the embeds are blocked.</p>
+    <p id="resource-status-2" role="status"></p>
+  </div>
+  <div class="panel">
+    <div class="bar"><h3>Template preview</h3><span>Option 2</span></div>
+    <div class="preview"><h2 style="color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 6px;"><strong>[Module Topic]: Learning Resources</strong></h2>
+<p>[Introduce a realistic situation in which this module&rsquo;s knowledge or skills matter. In 1&ndash;2 sentences, show what someone needs to understand, decide, or do. Connect to the module&rsquo;s opening hook without repeating it.]</p>
+<p>[Explain how these resources prepare students to <strong>perform a specific task or make an informed decision.</strong> Identify the learning objective or objectives they support and the recommended order for using them.]</p>
+<hr style="border: 1px solid #00406e;" />
+<h3>Resource 1: Digital Education Council Defines 5 Dimensions of AI Literacy <span aria-hidden="true">📘</span></h3>
+<p>[Identify the reading and author or source. Specify the required chapter, pages, or sections and whether the resource is required or optional. State what students should focus on and how it prepares them for the next learning activity.]</p>
+<p><strong>Source:</strong> Rhea Kelly, <em>Campus Technology</em>, March 31, 2025. Selected from <a href="https://spcollege.libguides.com/c.php?g=1524039&amp;p=11412741" target="_blank" rel="noopener">SPC&rsquo;s AI Literacy library guide (opens in a new tab)</a>.</p>
+<p>This article introduces five dimensions of AI literacy and connects understanding AI with critical thinking, responsible use, and practical skills.</p>
+<iframe style="width: 100%; height: 750px; border-radius: 6px; border: 1px solid #d7e2ec;" title="Digital Education Council Defines 5 Dimensions of AI Literacy &mdash; Campus Technology" src="https://campustechnology.com/articles/2025/03/31/digital-education-council-defines-5-dimensions-of-ai-literacy.aspx" width="100%" height="750" loading="lazy"></iframe>
+<p><a href="https://campustechnology.com/articles/2025/03/31/digital-education-council-defines-5-dimensions-of-ai-literacy.aspx" target="_blank" rel="noopener">Read: Digital Education Council Defines 5 Dimensions of AI Literacy (opens in a new tab)</a></p>
+<p>If the article does not display in the reader above, use the direct link to read it on the publisher&rsquo;s website.</p>
+<div style="background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;">
+    <h4 style="color: #00406e; font-size: 1.2em; margin: 0 0 10px;">Connect to Practice</h4>
+    <ul>
+        <li>[Describe a brief, realistic situation in which the reading&rsquo;s central concept helps explain a problem or inform a decision. Ask students to identify the relevant concept and connect it to specific details in the situation.]</li>
+        <li>[Ask students to recommend an action or explain a likely outcome using evidence from the reading. Specify the decision and its constraints so students have something concrete to reason about.]</li>
+        <li>[State how students should capture their thinking, such as a brief note or annotated example, and where they will use it next. Clarify whether it is preparation only or a required submission; link to submission instructions when applicable.]</li>
+    </ul>
+</div>
+<hr style="border: 1px solid #00406e;" />
+<h3>Resource 2: What Is AI and How Does It Work? <span aria-hidden="true">🎥</span></h3>
+<p>[Identify the video or demonstration and its creator. Specify the full length or assigned segment, required or optional status, and the process, decision, or technique students should observe. Provide access to captions or a transcript.]</p>
+<p><strong>Example video:</strong> <em>What Is AI and How Does It Work?</em> by AdzProductions.</p>
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;">
+    <iframe style="position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; border: 0px none currentcolor;" title="What Is AI and How Does It Work? &mdash; AdzProductions" src="https://www.youtube.com/embed/kbBhh0qCl4w" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" data-captions-verified=""></iframe>
+</div>
+<p><a href="https://www.youtube.com/watch?v=kbBhh0qCl4w" target="_blank" data-captions-verified="" rel="noopener">Watch: What Is AI and How Does It Work? on YouTube (opens in a new tab)</a></p>
+<div style="background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;">
+    <h4 style="color: #00406e; font-size: 1.2em; margin: 0 0 10px;">Connect to Practice</h4>
+    <ul>
+        <li>[Identify a specific moment or step to pause at. Ask students to notice the evidence, cues, or constraints that influence the demonstrator&rsquo;s action.]</li>
+        <li>[Present a similar situation with one meaningful change. Ask students to predict how the approach should change and explain their reasoning using what they observed.]</li>
+        <li>[Ask students to describe a step they would try themselves and how they would judge whether it worked. State whether this is a personal reflection, preparation for practice, or a response to submit.]</li>
+    </ul>
+</div>
+<hr style="border: 1px solid #00406e;" />
+<h3>Resource 3: [Guide, Tool, or Worked Example Title] <span aria-hidden="true">📊</span></h3>
+<p>[Identify the guide, tool, or worked example and its purpose. State when students should use it, whether it is required or optional, and any file format or software needed. Explain how its organization helps students complete the target task.]</p>
+<p>[Insert a descriptive link to the current resource, such as &ldquo;Download: Guide Title (PDF).&rdquo; For a course file, select the file within this Canvas course so the link points to the correct copy.]</p>
+<div style="background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;">
+    <h4 style="color: #00406e; font-size: 1.2em; margin: 0 0 10px;">Connect to Practice</h4>
+    <ul>
+        <li>[Provide a manageable, realistic case or sample input. Ask students to select the relevant part of the guide or tool and use it to complete a task or reach a decision.]</li>
+        <li>[Ask students to justify their result with the case evidence and the guide&rsquo;s criteria. Include a way to check their work, such as a worked example, answer explanation, or feedback in the practice activity.]</li>
+        <li>[Introduce a limitation, ambiguous detail, or changed condition. Ask students what additional information or adjustment they would need before using the result in practice.]</li>
+    </ul>
+</div>
+<hr style="border: 1px solid #00406e;" />
+<h3>Check Your Understanding <span aria-hidden="true">✅</span></h3>
+<p>[Turn the aligned learning objectives into 2&ndash;3 observable self-checks. Ask students to produce an explanation, decision, or demonstration rather than simply rate their confidence. Refer to the application prompts above and the work they will do next.]</p>
+<ul>
+    <li>[Explain a central concept in your own words and illustrate it with a new real-world example. Replace this prompt with the specific concept students must explain.]</li>
+    <li>[Apply the method or tool to a short, unfamiliar case and justify the result with evidence. Identify the case and the criteria students should use.]</li>
+    <li>[Compare two possible approaches or identify an error, then explain a correction. Specify the approaches or error so students can check a concrete skill.]</li>
+</ul>
+<p>[Tell students how to check their responses and what to revisit if they need more practice. Link to the relevant explanation, feedback, or support, then identify the next activity. Do not imply that self-checks are graded unless they are.]</p>
+<hr style="border: 8px solid #00406e;" /></div>
+    <details id="resource-source-2">
+      <summary>View and select Option 2 HTML</summary>
+      <textarea id="resource-code-2" aria-label="Learning Resources Option 2 Canvas HTML" readonly spellcheck="false">&lt;h2 style="color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 6px;"&gt;&lt;strong&gt;[Module Topic]: Learning Resources&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;[Introduce a realistic situation in which this module&amp;rsquo;s knowledge or skills matter. In 1&amp;ndash;2 sentences, show what someone needs to understand, decide, or do. Connect to the module&amp;rsquo;s opening hook without repeating it.]&lt;/p&gt;
+&lt;p&gt;[Explain how these resources prepare students to &lt;strong&gt;perform a specific task or make an informed decision.&lt;/strong&gt; Identify the learning objective or objectives they support and the recommended order for using them.]&lt;/p&gt;
+&lt;hr style="border: 1px solid #00406e;" /&gt;
+&lt;h3&gt;Resource 1: Digital Education Council Defines 5 Dimensions of AI Literacy &lt;span aria-hidden="true"&gt;📘&lt;/span&gt;&lt;/h3&gt;
+&lt;p&gt;[Identify the reading and author or source. Specify the required chapter, pages, or sections and whether the resource is required or optional. State what students should focus on and how it prepares them for the next learning activity.]&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; Rhea Kelly, &lt;em&gt;Campus Technology&lt;/em&gt;, March 31, 2025. Selected from &lt;a href="https://spcollege.libguides.com/c.php?g=1524039&amp;amp;p=11412741" target="_blank" rel="noopener"&gt;SPC&amp;rsquo;s AI Literacy library guide (opens in a new tab)&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;This article introduces five dimensions of AI literacy and connects understanding AI with critical thinking, responsible use, and practical skills.&lt;/p&gt;
+&lt;iframe style="width: 100%; height: 750px; border-radius: 6px; border: 1px solid #d7e2ec;" title="Digital Education Council Defines 5 Dimensions of AI Literacy &amp;mdash; Campus Technology" src="https://campustechnology.com/articles/2025/03/31/digital-education-council-defines-5-dimensions-of-ai-literacy.aspx" width="100%" height="750" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href="https://campustechnology.com/articles/2025/03/31/digital-education-council-defines-5-dimensions-of-ai-literacy.aspx" target="_blank" rel="noopener"&gt;Read: Digital Education Council Defines 5 Dimensions of AI Literacy (opens in a new tab)&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;If the article does not display in the reader above, use the direct link to read it on the publisher&amp;rsquo;s website.&lt;/p&gt;
+&lt;div style="background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;"&gt;
+    &lt;h4 style="color: #00406e; font-size: 1.2em; margin: 0 0 10px;"&gt;Connect to Practice&lt;/h4&gt;
+    &lt;ul&gt;
+        &lt;li&gt;[Describe a brief, realistic situation in which the reading&amp;rsquo;s central concept helps explain a problem or inform a decision. Ask students to identify the relevant concept and connect it to specific details in the situation.]&lt;/li&gt;
+        &lt;li&gt;[Ask students to recommend an action or explain a likely outcome using evidence from the reading. Specify the decision and its constraints so students have something concrete to reason about.]&lt;/li&gt;
+        &lt;li&gt;[State how students should capture their thinking, such as a brief note or annotated example, and where they will use it next. Clarify whether it is preparation only or a required submission; link to submission instructions when applicable.]&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/div&gt;
+&lt;hr style="border: 1px solid #00406e;" /&gt;
+&lt;h3&gt;Resource 2: What Is AI and How Does It Work? &lt;span aria-hidden="true"&gt;🎥&lt;/span&gt;&lt;/h3&gt;
+&lt;p&gt;[Identify the video or demonstration and its creator. Specify the full length or assigned segment, required or optional status, and the process, decision, or technique students should observe. Provide access to captions or a transcript.]&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Example video:&lt;/strong&gt; &lt;em&gt;What Is AI and How Does It Work?&lt;/em&gt; by AdzProductions.&lt;/p&gt;
+&lt;div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;"&gt;
+    &lt;iframe style="position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; border: 0px none currentcolor;" title="What Is AI and How Does It Work? &amp;mdash; AdzProductions" src="https://www.youtube.com/embed/kbBhh0qCl4w" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" data-captions-verified=""&gt;&lt;/iframe&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;a href="https://www.youtube.com/watch?v=kbBhh0qCl4w" target="_blank" data-captions-verified="" rel="noopener"&gt;Watch: What Is AI and How Does It Work? on YouTube (opens in a new tab)&lt;/a&gt;&lt;/p&gt;
+&lt;div style="background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;"&gt;
+    &lt;h4 style="color: #00406e; font-size: 1.2em; margin: 0 0 10px;"&gt;Connect to Practice&lt;/h4&gt;
+    &lt;ul&gt;
+        &lt;li&gt;[Identify a specific moment or step to pause at. Ask students to notice the evidence, cues, or constraints that influence the demonstrator&amp;rsquo;s action.]&lt;/li&gt;
+        &lt;li&gt;[Present a similar situation with one meaningful change. Ask students to predict how the approach should change and explain their reasoning using what they observed.]&lt;/li&gt;
+        &lt;li&gt;[Ask students to describe a step they would try themselves and how they would judge whether it worked. State whether this is a personal reflection, preparation for practice, or a response to submit.]&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/div&gt;
+&lt;hr style="border: 1px solid #00406e;" /&gt;
+&lt;h3&gt;Resource 3: [Guide, Tool, or Worked Example Title] &lt;span aria-hidden="true"&gt;📊&lt;/span&gt;&lt;/h3&gt;
+&lt;p&gt;[Identify the guide, tool, or worked example and its purpose. State when students should use it, whether it is required or optional, and any file format or software needed. Explain how its organization helps students complete the target task.]&lt;/p&gt;
+&lt;p&gt;[Insert a descriptive link to the current resource, such as &amp;ldquo;Download: Guide Title (PDF).&amp;rdquo; For a course file, select the file within this Canvas course so the link points to the correct copy.]&lt;/p&gt;
+&lt;div style="background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;"&gt;
+    &lt;h4 style="color: #00406e; font-size: 1.2em; margin: 0 0 10px;"&gt;Connect to Practice&lt;/h4&gt;
+    &lt;ul&gt;
+        &lt;li&gt;[Provide a manageable, realistic case or sample input. Ask students to select the relevant part of the guide or tool and use it to complete a task or reach a decision.]&lt;/li&gt;
+        &lt;li&gt;[Ask students to justify their result with the case evidence and the guide&amp;rsquo;s criteria. Include a way to check their work, such as a worked example, answer explanation, or feedback in the practice activity.]&lt;/li&gt;
+        &lt;li&gt;[Introduce a limitation, ambiguous detail, or changed condition. Ask students what additional information or adjustment they would need before using the result in practice.]&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/div&gt;
+&lt;hr style="border: 1px solid #00406e;" /&gt;
+&lt;h3&gt;Check Your Understanding &lt;span aria-hidden="true"&gt;✅&lt;/span&gt;&lt;/h3&gt;
+&lt;p&gt;[Turn the aligned learning objectives into 2&amp;ndash;3 observable self-checks. Ask students to produce an explanation, decision, or demonstration rather than simply rate their confidence. Refer to the application prompts above and the work they will do next.]&lt;/p&gt;
+&lt;ul&gt;
+    &lt;li&gt;[Explain a central concept in your own words and illustrate it with a new real-world example. Replace this prompt with the specific concept students must explain.]&lt;/li&gt;
+    &lt;li&gt;[Apply the method or tool to a short, unfamiliar case and justify the result with evidence. Identify the case and the criteria students should use.]&lt;/li&gt;
+    &lt;li&gt;[Compare two possible approaches or identify an error, then explain a correction. Specify the approaches or error so students can check a concrete skill.]&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;[Tell students how to check their responses and what to revisit if they need more practice. Link to the relevant explanation, feedback, or support, then identify the next activity. Do not imply that self-checks are graded unless they are.]&lt;/p&gt;
+&lt;hr style="border: 8px solid #00406e;" /&gt;</textarea>
+    </details>
+  </div>
+</article>
+<article id="resource-option-3" aria-labelledby="resource-title-3">
+  <h2 class="heading" id="resource-title-3">Learning Resources Option 3</h2>
+  <p class="description">Ask students to fact-check a museum caption and a print shop estimate. Each choice opens feedback that explains the reasoning.</p>
+  <div class="workflow">
+    <div class="actions">
+      <a class="action" download href="template-assets/word/learning-resources-option-3.docx">Download Option 3 Word template <span aria-hidden="true">↓</span></a>
+      <a class="action secondary" href="prototype/#learning-resource-interactive">Open Text to Template <span aria-hidden="true">↗</span></a>
+      <button type="button" data-copy-resource="3">Copy Option 3 HTML</button>
+    </div>
+    <p>Fill in the Word template. Paste the body as plain text into <strong>Original content</strong>, choose <strong>Learning Resource Interactive</strong>, then select <strong>Apply style</strong>.</p>
+    <p><a download href="template-assets/word/interactive-worked-example.docx">Download the completed Word example</a> or <a href="evaluate-ai-output/">explore the full three-case lesson</a>.</p>
+    <p id="resource-status-3" role="status"></p>
+  </div>
+  <div class="panel">
+    <div class="bar"><h3>Template preview</h3><span>Option 3</span></div>
+    <div class="preview"><div style="padding: 24px; background-color: #102e35; color: #ffffff; border-radius: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px;">
+    <div style="flex: 2 1 300px;">
+        <h2 style="font-family: Georgia, serif; font-size: 2.9em; line-height: 1.05; margin: 12px 0px; color: #ffffff;">How do you know AI is wrong?</h2>
+        <p style="font-size: 1.1em; margin: 12px 0 0;">You have an AI-generated museum caption to approve and a price estimate to check. In each case, part of the answer sounds right. Which words or numbers would you keep?</p>
+    </div>
+</div>
+<p style="font-size: 1.08em; margin: 24px 0;"><strong>Your task.</strong> Inspect the evidence, choose a response, and use its feedback to check your reasoning.</p>
+<p style="padding: 10px 0; border-top: 1px solid #bacdc9; border-bottom: 1px solid #bacdc9;"><strong>Jump to a case</strong> &nbsp; <a style="color: #075868; text-decoration: underline;" href="#case-which-caption-belongs-beside-the">Which caption belongs beside the telescope image?</a> &nbsp;&middot;&nbsp; <a style="color: #075868; text-decoration: underline;" href="#case-will-250-shirts-still-cover">Will 250 shirts still cover the costs?</a></p>
+<section id="case-which-caption-belongs-beside-the" style="margin: 36px 0; padding-top: 16px; border-top: 3px solid #205960;">
+    <p style="font-size: 0.82em; margin: 0 0 8px; color: #366468;">Case 1</p>
+    <h2 style="font-family: Georgia,serif; font-size: 2em; line-height: 1.15; color: #102f35; margin: 4px 0 12px;">Which caption belongs beside the telescope image?</h2>
+    <p>In a 2023 demo, Google Bard credited the James Webb Space Telescope with taking the first pictures of a planet outside our solar system. Imagine you are editing that claim for a museum exhibit.</p>
+    <details style="margin: 8px 0px; border-radius: 8px; background-color: #ecf6f2; color: #153b40; border: 1px solid #85b4aa;">
+        <summary style="cursor: pointer; padding: 12px 15px;">Compare the image records</summary>
+        <div style="padding: 0 15px 13px;">
+            <p>In 2004, the European Southern Observatory&rsquo;s Very Large Telescope imaged the exoplanet 2M1207b. In 2022, NASA announced Webb&rsquo;s own first direct image of an exoplanet, HIP 65426 b. Read the two records and decide what the word &ldquo;first&rdquo; refers to in each.</p>
+            <p><a style="color: #075868; text-decoration: underline;" href="https://www.eso.org/public/images/26a_big-vlt/" target="_blank" rel="noopener">Inspect the ESO image record</a></p>
+            <p><a style="color: #075868; text-decoration: underline;" href="https://science.nasa.gov/blogs/webb/2022/09/01/nasas-webb-takes-its-first-ever-direct-image-of-distant-world/" target="_blank" rel="noopener">Read the NASA mission update</a></p>
+        </div>
+    </details>
+    <h3 style="font-size: 1.15em; margin: 22px 0 6px;">Which caption would you publish?</h3>
+    <p style="margin: 0 0 12px;">Choose one to check the wording.</p>
+    <details style="margin: 8px 0px; border-radius: 8px; background-color: #ffffff; color: #153b40; border: 1px solid #bdcbd0;">
+        <summary style="cursor: pointer; padding: 12px 15px;">Webb took the first direct image of any exoplanet.</summary>
+        <div style="padding: 0 15px 13px;">
+            <p style="margin: 4px 0;">Check the 2004 record. An image from another telescope predates Webb&rsquo;s result. The word &ldquo;any&rdquo; makes this claim too broad.</p>
+        </div>
+    </details>
+    <details style="margin: 8px 0px; border-radius: 8px; background-color: #ffffff; color: #153b40; border: 1px solid #bdcbd0;">
+        <summary style="cursor: pointer; padding: 12px 15px;">Webb took its first direct image of an exoplanet.</summary>
+        <div style="padding: 0 15px 13px;">
+            <p style="margin: 4px 0;">Supported. &ldquo;Its&rdquo; limits the claim to Webb. That one word preserves the achievement and leaves room for the earlier observation.</p>
+        </div>
+    </details>
+    <details style="margin: 8px 0px; border-radius: 8px; background-color: #ffffff; color: #153b40; border: 1px solid #bdcbd0;">
+        <summary style="cursor: pointer; padding: 12px 15px;">Webb discovered HIP 65426 b in 2022.</summary>
+        <div style="padding: 0 15px 13px;">
+            <p style="margin: 4px 0;">The NASA update documents an image. A claim about discovery would need evidence identifying who first detected the planet and when.</p>
+        </div>
+    </details>
+</section>
+<section id="case-will-250-shirts-still-cover" style="margin: 36px 0; padding-top: 16px; border-top: 3px solid #205960;">
+    <p style="font-size: 0.82em; margin: 0 0 8px; color: #366468;">Case 2</p>
+    <h2 style="font-family: Georgia,serif; font-size: 2em; line-height: 1.15; color: #102f35; margin: 4px 0 12px;">Will 250 shirts still cover the costs?</h2>
+    <p>A campus print shop wants to lower its price. The owner asks you to review this illustrative AI estimate before approving the sale.</p>
+    <div style="margin: 16px 0; padding: 16px 20px; background-color: #f2f0fa; border-left: 5px solid #755994; color: #342845;">
+        <p style="font-size: 0.82em; margin: 0 0 8px;">AI claim to check</p>
+        <p style="font-family: Georgia,serif; font-size: 1.24em; line-height: 1.45; margin: 0;">Selling 250 shirts covers costs at $20 per shirt. If we cut the price to $18, we can keep the same target because rent stays the same.</p>
+    </div>
+    <details style="margin: 8px 0px; border-radius: 8px; background-color: #ecf6f2; color: #153b40; border: 1px solid #85b4aa;">
+        <summary style="cursor: pointer; padding: 12px 15px;">Inspect the owner&rsquo;s figures</summary>
+        <div style="padding: 0 15px 13px;">
+            <p>Monthly fixed costs are $3,000. Each shirt costs $8 to make. The regular price is $20 and the sale price is $18. Assume every shirt sells and these are the only costs.</p>
+        </div>
+    </details>
+    <h3 style="font-size: 1.15em; margin: 22px 0 6px;">Which recommendation would you give the owner?</h3>
+    <p style="margin: 0 0 12px;">Choose one to see what its calculation assumes.</p>
+    <details style="margin: 8px 0px; border-radius: 8px; background-color: #ffffff; color: #153b40; border: 1px solid #bdcbd0;">
+        <summary style="cursor: pointer; padding: 12px 15px;">Keep the target at 250 shirts for both prices.</summary>
+        <div style="padding: 0 15px 13px;">
+            <p style="margin: 4px 0;">At the sale price, each shirt contributes $18 &minus; $8 = $10. Selling 250 shirts contributes $2,500, leaving $500 of the monthly costs uncovered.</p>
+        </div>
+    </details>
+    <details style="margin: 8px 0px; border-radius: 8px; background-color: #ffffff; color: #153b40; border: 1px solid #bdcbd0;">
+        <summary style="cursor: pointer; padding: 12px 15px;">Lower the sale target to 167 shirts.</summary>
+        <div style="padding: 0 15px 13px;">
+            <p style="margin: 4px 0;">Dividing $3,000 by $18 treats the full selling price as available to pay rent. First subtract the $8 spent to make each shirt.</p>
+        </div>
+    </details>
+    <details style="margin: 8px 0px; border-radius: 8px; background-color: #ffffff; color: #153b40; border: 1px solid #bdcbd0;">
+        <summary style="cursor: pointer; padding: 12px 15px;">Keep 250 at the regular price and raise the sale target to 300.</summary>
+        <div style="padding: 0 15px 13px;">
+            <p style="margin: 4px 0;">Supported. At $20, each shirt contributes $12, so 250 shirts cover $3,000. At $18, each contributes $10, so the shop needs 300 shirts.</p>
+        </div>
+    </details>
+</section>
+<section style="background-color: #e9f4f0; color: #123c35; border-radius: 10px; padding: 20px; margin: 36px 0;">
+    <h2 style="font-family: Georgia,serif; font-size: 2em; line-height: 1.15; color: #102f35; margin: 4px 0 12px;">Try it on your own</h2>
+    <p>The owner now proposes charging $16 per shirt. Write a two-sentence reply stating the new monthly target and showing how the owner can verify it.</p>
+    <details style="margin: 8px 0px; border-radius: 8px; background-color: #ffffff; color: #153b40; border: 1px solid #bdcbd0;">
+        <summary style="cursor: pointer; padding: 12px 15px;">Compare with a worked response</summary>
+        <div style="padding: 0 15px 13px;">
+            <p>At $16, the shop must sell 375 shirts per month to break even. Each shirt contributes $8 after production costs, and 375 &times; $8 covers the $3,000 in fixed costs.</p>
+        </div>
+    </details>
+</section></div>
+    <details id="resource-source-3">
+      <summary>View and select Option 3 HTML</summary>
+      <textarea id="resource-code-3" aria-label="Learning Resources Option 3 Canvas HTML" readonly spellcheck="false">&lt;div style="padding: 24px; background-color: #102e35; color: #ffffff; border-radius: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px;"&gt;
+    &lt;div style="flex: 2 1 300px;"&gt;
+        &lt;h2 style="font-family: Georgia, serif; font-size: 2.9em; line-height: 1.05; margin: 12px 0px; color: #ffffff;"&gt;How do you know AI is wrong?&lt;/h2&gt;
+        &lt;p style="font-size: 1.1em; margin: 12px 0 0;"&gt;You have an AI-generated museum caption to approve and a price estimate to check. In each case, part of the answer sounds right. Which words or numbers would you keep?&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+&lt;p style="font-size: 1.08em; margin: 24px 0;"&gt;&lt;strong&gt;Your task.&lt;/strong&gt; Inspect the evidence, choose a response, and use its feedback to check your reasoning.&lt;/p&gt;
+&lt;p style="padding: 10px 0; border-top: 1px solid #bacdc9; border-bottom: 1px solid #bacdc9;"&gt;&lt;strong&gt;Jump to a case&lt;/strong&gt; &amp;nbsp; &lt;a style="color: #075868; text-decoration: underline;" href="#case-which-caption-belongs-beside-the"&gt;Which caption belongs beside the telescope image?&lt;/a&gt; &amp;nbsp;&amp;middot;&amp;nbsp; &lt;a style="color: #075868; text-decoration: underline;" href="#case-will-250-shirts-still-cover"&gt;Will 250 shirts still cover the costs?&lt;/a&gt;&lt;/p&gt;
+&lt;section id="case-which-caption-belongs-beside-the" style="margin: 36px 0; padding-top: 16px; border-top: 3px solid #205960;"&gt;
+    &lt;p style="font-size: 0.82em; margin: 0 0 8px; color: #366468;"&gt;Case 1&lt;/p&gt;
+    &lt;h2 style="font-family: Georgia,serif; font-size: 2em; line-height: 1.15; color: #102f35; margin: 4px 0 12px;"&gt;Which caption belongs beside the telescope image?&lt;/h2&gt;
+    &lt;p&gt;In a 2023 demo, Google Bard credited the James Webb Space Telescope with taking the first pictures of a planet outside our solar system. Imagine you are editing that claim for a museum exhibit.&lt;/p&gt;
+    &lt;details style="margin: 8px 0px; border-radius: 8px; background-color: #ecf6f2; color: #153b40; border: 1px solid #85b4aa;"&gt;
+        &lt;summary style="cursor: pointer; padding: 12px 15px;"&gt;Compare the image records&lt;/summary&gt;
+        &lt;div style="padding: 0 15px 13px;"&gt;
+            &lt;p&gt;In 2004, the European Southern Observatory&amp;rsquo;s Very Large Telescope imaged the exoplanet 2M1207b. In 2022, NASA announced Webb&amp;rsquo;s own first direct image of an exoplanet, HIP 65426 b. Read the two records and decide what the word &amp;ldquo;first&amp;rdquo; refers to in each.&lt;/p&gt;
+            &lt;p&gt;&lt;a style="color: #075868; text-decoration: underline;" href="https://www.eso.org/public/images/26a_big-vlt/" target="_blank" rel="noopener"&gt;Inspect the ESO image record&lt;/a&gt;&lt;/p&gt;
+            &lt;p&gt;&lt;a style="color: #075868; text-decoration: underline;" href="https://science.nasa.gov/blogs/webb/2022/09/01/nasas-webb-takes-its-first-ever-direct-image-of-distant-world/" target="_blank" rel="noopener"&gt;Read the NASA mission update&lt;/a&gt;&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/details&gt;
+    &lt;h3 style="font-size: 1.15em; margin: 22px 0 6px;"&gt;Which caption would you publish?&lt;/h3&gt;
+    &lt;p style="margin: 0 0 12px;"&gt;Choose one to check the wording.&lt;/p&gt;
+    &lt;details style="margin: 8px 0px; border-radius: 8px; background-color: #ffffff; color: #153b40; border: 1px solid #bdcbd0;"&gt;
+        &lt;summary style="cursor: pointer; padding: 12px 15px;"&gt;Webb took the first direct image of any exoplanet.&lt;/summary&gt;
+        &lt;div style="padding: 0 15px 13px;"&gt;
+            &lt;p style="margin: 4px 0;"&gt;Check the 2004 record. An image from another telescope predates Webb&amp;rsquo;s result. The word &amp;ldquo;any&amp;rdquo; makes this claim too broad.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/details&gt;
+    &lt;details style="margin: 8px 0px; border-radius: 8px; background-color: #ffffff; color: #153b40; border: 1px solid #bdcbd0;"&gt;
+        &lt;summary style="cursor: pointer; padding: 12px 15px;"&gt;Webb took its first direct image of an exoplanet.&lt;/summary&gt;
+        &lt;div style="padding: 0 15px 13px;"&gt;
+            &lt;p style="margin: 4px 0;"&gt;Supported. &amp;ldquo;Its&amp;rdquo; limits the claim to Webb. That one word preserves the achievement and leaves room for the earlier observation.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/details&gt;
+    &lt;details style="margin: 8px 0px; border-radius: 8px; background-color: #ffffff; color: #153b40; border: 1px solid #bdcbd0;"&gt;
+        &lt;summary style="cursor: pointer; padding: 12px 15px;"&gt;Webb discovered HIP 65426 b in 2022.&lt;/summary&gt;
+        &lt;div style="padding: 0 15px 13px;"&gt;
+            &lt;p style="margin: 4px 0;"&gt;The NASA update documents an image. A claim about discovery would need evidence identifying who first detected the planet and when.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/details&gt;
+&lt;/section&gt;
+&lt;section id="case-will-250-shirts-still-cover" style="margin: 36px 0; padding-top: 16px; border-top: 3px solid #205960;"&gt;
+    &lt;p style="font-size: 0.82em; margin: 0 0 8px; color: #366468;"&gt;Case 2&lt;/p&gt;
+    &lt;h2 style="font-family: Georgia,serif; font-size: 2em; line-height: 1.15; color: #102f35; margin: 4px 0 12px;"&gt;Will 250 shirts still cover the costs?&lt;/h2&gt;
+    &lt;p&gt;A campus print shop wants to lower its price. The owner asks you to review this illustrative AI estimate before approving the sale.&lt;/p&gt;
+    &lt;div style="margin: 16px 0; padding: 16px 20px; background-color: #f2f0fa; border-left: 5px solid #755994; color: #342845;"&gt;
+        &lt;p style="font-size: 0.82em; margin: 0 0 8px;"&gt;AI claim to check&lt;/p&gt;
+        &lt;p style="font-family: Georgia,serif; font-size: 1.24em; line-height: 1.45; margin: 0;"&gt;Selling 250 shirts covers costs at $20 per shirt. If we cut the price to $18, we can keep the same target because rent stays the same.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;details style="margin: 8px 0px; border-radius: 8px; background-color: #ecf6f2; color: #153b40; border: 1px solid #85b4aa;"&gt;
+        &lt;summary style="cursor: pointer; padding: 12px 15px;"&gt;Inspect the owner&amp;rsquo;s figures&lt;/summary&gt;
+        &lt;div style="padding: 0 15px 13px;"&gt;
+            &lt;p&gt;Monthly fixed costs are $3,000. Each shirt costs $8 to make. The regular price is $20 and the sale price is $18. Assume every shirt sells and these are the only costs.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/details&gt;
+    &lt;h3 style="font-size: 1.15em; margin: 22px 0 6px;"&gt;Which recommendation would you give the owner?&lt;/h3&gt;
+    &lt;p style="margin: 0 0 12px;"&gt;Choose one to see what its calculation assumes.&lt;/p&gt;
+    &lt;details style="margin: 8px 0px; border-radius: 8px; background-color: #ffffff; color: #153b40; border: 1px solid #bdcbd0;"&gt;
+        &lt;summary style="cursor: pointer; padding: 12px 15px;"&gt;Keep the target at 250 shirts for both prices.&lt;/summary&gt;
+        &lt;div style="padding: 0 15px 13px;"&gt;
+            &lt;p style="margin: 4px 0;"&gt;At the sale price, each shirt contributes $18 &amp;minus; $8 = $10. Selling 250 shirts contributes $2,500, leaving $500 of the monthly costs uncovered.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/details&gt;
+    &lt;details style="margin: 8px 0px; border-radius: 8px; background-color: #ffffff; color: #153b40; border: 1px solid #bdcbd0;"&gt;
+        &lt;summary style="cursor: pointer; padding: 12px 15px;"&gt;Lower the sale target to 167 shirts.&lt;/summary&gt;
+        &lt;div style="padding: 0 15px 13px;"&gt;
+            &lt;p style="margin: 4px 0;"&gt;Dividing $3,000 by $18 treats the full selling price as available to pay rent. First subtract the $8 spent to make each shirt.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/details&gt;
+    &lt;details style="margin: 8px 0px; border-radius: 8px; background-color: #ffffff; color: #153b40; border: 1px solid #bdcbd0;"&gt;
+        &lt;summary style="cursor: pointer; padding: 12px 15px;"&gt;Keep 250 at the regular price and raise the sale target to 300.&lt;/summary&gt;
+        &lt;div style="padding: 0 15px 13px;"&gt;
+            &lt;p style="margin: 4px 0;"&gt;Supported. At $20, each shirt contributes $12, so 250 shirts cover $3,000. At $18, each contributes $10, so the shop needs 300 shirts.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/details&gt;
+&lt;/section&gt;
+&lt;section style="background-color: #e9f4f0; color: #123c35; border-radius: 10px; padding: 20px; margin: 36px 0;"&gt;
+    &lt;h2 style="font-family: Georgia,serif; font-size: 2em; line-height: 1.15; color: #102f35; margin: 4px 0 12px;"&gt;Try it on your own&lt;/h2&gt;
+    &lt;p&gt;The owner now proposes charging $16 per shirt. Write a two-sentence reply stating the new monthly target and showing how the owner can verify it.&lt;/p&gt;
+    &lt;details style="margin: 8px 0px; border-radius: 8px; background-color: #ffffff; color: #153b40; border: 1px solid #bdcbd0;"&gt;
+        &lt;summary style="cursor: pointer; padding: 12px 15px;"&gt;Compare with a worked response&lt;/summary&gt;
+        &lt;div style="padding: 0 15px 13px;"&gt;
+            &lt;p&gt;At $16, the shop must sell 375 shirts per month to break even. Each shirt contributes $8 after production costs, and 375 &amp;times; $8 covers the $3,000 in fixed costs.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/details&gt;
+&lt;/section&gt;</textarea>
+    </details>
+  </div>
+  <p><a href="evaluate-ai-output/canvas-lesson.txt" download>Download the full three-case lesson HTML (.txt)</a></p>
+</article>
+</section>
+<section id="module-overview" hidden aria-label="Module 1 overview templates">
   <nav class="module-options" aria-label="Module 1 layout">
     <a href="#module-overview" aria-current="true">Option 1 <span>Introduction and checklist</span></a>
     <a href="#module-overview-2">Option 2 <span>Overview and essential questions</span></a>
@@ -166,124 +553,7 @@
   <p class="note">Replace the bracketed prompts with your own hook, overview, questions, and tasks. Link each activity and check its learning objectives.</p>
 </article>
 </section>
-<section id="learning-resources" aria-labelledby="resources-title" hidden>
-<h2 class="heading" id="resources-title">Learning Resources</h2>
-<p class="description">Help students use readings, media, and tools to make sense of real situations and prepare for meaningful practice.</p>
-<div class="workflow"><div class="actions"><a class="action" download href="template-assets/word/learning-resources.docx">Download Word template <span aria-hidden="true">↓</span></a><a class="action secondary" href="prototype/">Open Text to Template <span aria-hidden="true">↗</span></a></div><p>Fill in the Word prompts, then paste the lesson body as plain text into <strong>Original content</strong>. Choose <strong>Learning Resources</strong> and select <strong>Apply style</strong>.</p></div><details class="instructions"><summary>Design for application</summary><ol>
-<li>Choose resources that directly support the module objectives. Use the three resource blocks as examples; duplicate, adapt, or remove them to match your course.</li>
-<li>Replace each bracketed prompt with student-facing directions. Identify what to use, why it matters, and what students should do with it.</li>
-<li>Use <strong>Connect to Practice</strong> to move from a realistic situation to an action or decision supported by evidence. Scale the task to students’ current knowledge and provide support before asking for independent application.</li>
-<li>Specify whether responses are notes, preparation, or submissions. Keep these directions consistent with the module checklist and assessment instructions.</li>
-<li>The video uses the same responsive 16:9 player as Template 2. Keep the example or replace its embed URL, title, attribution, and direct link with your selected video. Add the other resource links and verify access, captions or a transcript, file accessibility, and any software requirements. Check the saved page in Canvas Student View.</li>
-</ol></details>
-<div class="panel"><div class="bar"><h3>Template preview</h3><span>Instructional guidance included</span></div><div class="preview"><h2 style="color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 6px;"><strong>[Module Topic]: Learning Resources</strong></h2>
-<p>[Introduce a realistic situation in which this module’s knowledge or skills matter. In 1–2 sentences, show what someone needs to understand, decide, or do. Connect to the module’s opening hook without repeating it.]</p>
-<p>[Explain how these resources prepare students to <strong>perform a specific task or make an informed decision.</strong> Identify the learning objective or objectives they support and the recommended order for using them.]</p>
-<hr style="border: 1px solid #00406e;" />
-<h2>Resource 1: [Reading Title] <span aria-hidden="true">📘</span></h2>
-<p>[Identify the reading and author or source. Specify the required chapter, pages, or sections and whether the resource is required or optional. State what students should focus on and how it prepares them for the next learning activity.]</p>
-<p>[Insert a descriptive link here using the Canvas editor, such as “Read: Resource Title.” Link to the actual reading rather than a general website.]</p>
-<div style="background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;">
-    <h3 style="color: #00406e; font-size: 1.2em; margin: 0 0 10px;">Connect to Practice</h3>
-    <ul>
-        <li>[Describe a brief, realistic situation in which the reading’s central concept helps explain a problem or inform a decision. Ask students to identify the relevant concept and connect it to specific details in the situation.]</li>
-        <li>[Ask students to recommend an action or explain a likely outcome using evidence from the reading. Specify the decision and its constraints so students have something concrete to reason about.]</li>
-        <li>[State how students should capture their thinking, such as a brief note or annotated example, and where they will use it next. Clarify whether it is preparation only or a required submission; link to submission instructions when applicable.]</li>
-    </ul>
-</div>
-<hr style="border: 1px solid #00406e;" />
-<h2>Resource 2: [Video or Demonstration Title] <span aria-hidden="true">🎥</span></h2>
-<p>[Identify the video or demonstration and its creator. Specify the full length or assigned segment, required or optional status, and the process, decision, or technique students should observe. Provide access to captions or a transcript.]</p>
-<p><strong>Example video:</strong> <em>What Is AI and How Does It Work?</em> by AdzProductions.</p>
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;">
-    <iframe style="position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; border: 0px none currentcolor;" title="What Is AI and How Does It Work? — AdzProductions" src="https://www.youtube.com/embed/kbBhh0qCl4w" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-</div>
-<p><a href="https://www.youtube.com/watch?v=kbBhh0qCl4w" target="_blank" rel="noopener">Watch: What Is AI and How Does It Work? on YouTube (opens in a new tab)</a></p>
-<div style="background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;">
-    <h3 style="color: #00406e; font-size: 1.2em; margin: 0 0 10px;">Connect to Practice</h3>
-    <ul>
-        <li>[Identify a specific moment or step to pause at. Ask students to notice the evidence, cues, or constraints that influence the demonstrator’s action.]</li>
-        <li>[Present a similar situation with one meaningful change. Ask students to predict how the approach should change and explain their reasoning using what they observed.]</li>
-        <li>[Ask students to describe a step they would try themselves and how they would judge whether it worked. State whether this is a personal reflection, preparation for practice, or a response to submit.]</li>
-    </ul>
-</div>
-<hr style="border: 1px solid #00406e;" />
-<h2>Resource 3: [Guide, Tool, or Worked Example Title] <span aria-hidden="true">📊</span></h2>
-<p>[Identify the guide, tool, or worked example and its purpose. State when students should use it, whether it is required or optional, and any file format or software needed. Explain how its organization helps students complete the target task.]</p>
-<p>[Insert a descriptive link to the current resource, such as “Download: Guide Title (PDF).” For a course file, select the file within this Canvas course so the link points to the correct copy.]</p>
-<div style="background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;">
-    <h3 style="color: #00406e; font-size: 1.2em; margin: 0 0 10px;">Connect to Practice</h3>
-    <ul>
-        <li>[Provide a manageable, realistic case or sample input. Ask students to select the relevant part of the guide or tool and use it to complete a task or reach a decision.]</li>
-        <li>[Ask students to justify their result with the case evidence and the guide’s criteria. Include a way to check their work, such as a worked example, answer explanation, or feedback in the practice activity.]</li>
-        <li>[Introduce a limitation, ambiguous detail, or changed condition. Ask students what additional information or adjustment they would need before using the result in practice.]</li>
-    </ul>
-</div>
-<hr style="border: 1px solid #00406e;" />
-<h2>Check Your Understanding <span aria-hidden="true">✅</span></h2>
-<p>[Turn the aligned learning objectives into 2–3 observable self-checks. Ask students to produce an explanation, decision, or demonstration rather than simply rate their confidence. Refer to the application prompts above and the work they will do next.]</p>
-<ul>
-    <li>[Explain a central concept in your own words and illustrate it with a new real-world example. Replace this prompt with the specific concept students must explain.]</li>
-    <li>[Apply the method or tool to a short, unfamiliar case and justify the result with evidence. Identify the case and the criteria students should use.]</li>
-    <li>[Compare two possible approaches or identify an error, then explain a correction. Specify the approaches or error so students can check a concrete skill.]</li>
-</ul>
-<p>[Tell students how to check their responses and what to revisit if they need more practice. Link to the relevant explanation, feedback, or support, then identify the next activity. Do not imply that self-checks are graded unless they are.]</p>
-<hr style="border: 8px solid #00406e;" /></div></div>
-<div class="panel"><div class="code-head"><h3>Canvas HTML</h3><button type="button" id="copy-resources">Copy Learning Resources HTML</button></div><p id="resources-status" role="status" aria-live="polite">Copy the complete Learning Resources template, including its formatting.</p><details id="resources-code-panel"><summary>View and select Learning Resources HTML code</summary><textarea id="resources-code" aria-label="Learning Resources template HTML" readonly spellcheck="false">&lt;h2 style=&quot;color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 6px;&quot;&gt;&lt;strong&gt;[Module Topic]: Learning Resources&lt;/strong&gt;&lt;/h2&gt;
-&lt;p&gt;[Introduce a realistic situation in which this module’s knowledge or skills matter. In 1–2 sentences, show what someone needs to understand, decide, or do. Connect to the module’s opening hook without repeating it.]&lt;/p&gt;
-&lt;p&gt;[Explain how these resources prepare students to &lt;strong&gt;perform a specific task or make an informed decision.&lt;/strong&gt; Identify the learning objective or objectives they support and the recommended order for using them.]&lt;/p&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h2&gt;Resource 1: [Reading Title] &lt;span aria-hidden=&quot;true&quot;&gt;📘&lt;/span&gt;&lt;/h2&gt;
-&lt;p&gt;[Identify the reading and author or source. Specify the required chapter, pages, or sections and whether the resource is required or optional. State what students should focus on and how it prepares them for the next learning activity.]&lt;/p&gt;
-&lt;p&gt;[Insert a descriptive link here using the Canvas editor, such as “Read: Resource Title.” Link to the actual reading rather than a general website.]&lt;/p&gt;
-&lt;div style=&quot;background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;&quot;&gt;
-    &lt;h3 style=&quot;color: #00406e; font-size: 1.2em; margin: 0 0 10px;&quot;&gt;Connect to Practice&lt;/h3&gt;
-    &lt;ul&gt;
-        &lt;li&gt;[Describe a brief, realistic situation in which the reading’s central concept helps explain a problem or inform a decision. Ask students to identify the relevant concept and connect it to specific details in the situation.]&lt;/li&gt;
-        &lt;li&gt;[Ask students to recommend an action or explain a likely outcome using evidence from the reading. Specify the decision and its constraints so students have something concrete to reason about.]&lt;/li&gt;
-        &lt;li&gt;[State how students should capture their thinking, such as a brief note or annotated example, and where they will use it next. Clarify whether it is preparation only or a required submission; link to submission instructions when applicable.]&lt;/li&gt;
-    &lt;/ul&gt;
-&lt;/div&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h2&gt;Resource 2: [Video or Demonstration Title] &lt;span aria-hidden=&quot;true&quot;&gt;🎥&lt;/span&gt;&lt;/h2&gt;
-&lt;p&gt;[Identify the video or demonstration and its creator. Specify the full length or assigned segment, required or optional status, and the process, decision, or technique students should observe. Provide access to captions or a transcript.]&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Example video:&lt;/strong&gt; &lt;em&gt;What Is AI and How Does It Work?&lt;/em&gt; by AdzProductions.&lt;/p&gt;
-&lt;div style=&quot;position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;&quot;&gt;
-    &lt;iframe style=&quot;position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; border: 0px none currentcolor;&quot; title=&quot;What Is AI and How Does It Work? — AdzProductions&quot; src=&quot;https://www.youtube.com/embed/kbBhh0qCl4w&quot; loading=&quot;lazy&quot; allowfullscreen=&quot;allowfullscreen&quot; allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share&quot; referrerpolicy=&quot;strict-origin-when-cross-origin&quot;&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/watch?v=kbBhh0qCl4w&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Watch: What Is AI and How Does It Work? on YouTube (opens in a new tab)&lt;/a&gt;&lt;/p&gt;
-&lt;div style=&quot;background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;&quot;&gt;
-    &lt;h3 style=&quot;color: #00406e; font-size: 1.2em; margin: 0 0 10px;&quot;&gt;Connect to Practice&lt;/h3&gt;
-    &lt;ul&gt;
-        &lt;li&gt;[Identify a specific moment or step to pause at. Ask students to notice the evidence, cues, or constraints that influence the demonstrator’s action.]&lt;/li&gt;
-        &lt;li&gt;[Present a similar situation with one meaningful change. Ask students to predict how the approach should change and explain their reasoning using what they observed.]&lt;/li&gt;
-        &lt;li&gt;[Ask students to describe a step they would try themselves and how they would judge whether it worked. State whether this is a personal reflection, preparation for practice, or a response to submit.]&lt;/li&gt;
-    &lt;/ul&gt;
-&lt;/div&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h2&gt;Resource 3: [Guide, Tool, or Worked Example Title] &lt;span aria-hidden=&quot;true&quot;&gt;📊&lt;/span&gt;&lt;/h2&gt;
-&lt;p&gt;[Identify the guide, tool, or worked example and its purpose. State when students should use it, whether it is required or optional, and any file format or software needed. Explain how its organization helps students complete the target task.]&lt;/p&gt;
-&lt;p&gt;[Insert a descriptive link to the current resource, such as “Download: Guide Title (PDF).” For a course file, select the file within this Canvas course so the link points to the correct copy.]&lt;/p&gt;
-&lt;div style=&quot;background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;&quot;&gt;
-    &lt;h3 style=&quot;color: #00406e; font-size: 1.2em; margin: 0 0 10px;&quot;&gt;Connect to Practice&lt;/h3&gt;
-    &lt;ul&gt;
-        &lt;li&gt;[Provide a manageable, realistic case or sample input. Ask students to select the relevant part of the guide or tool and use it to complete a task or reach a decision.]&lt;/li&gt;
-        &lt;li&gt;[Ask students to justify their result with the case evidence and the guide’s criteria. Include a way to check their work, such as a worked example, answer explanation, or feedback in the practice activity.]&lt;/li&gt;
-        &lt;li&gt;[Introduce a limitation, ambiguous detail, or changed condition. Ask students what additional information or adjustment they would need before using the result in practice.]&lt;/li&gt;
-    &lt;/ul&gt;
-&lt;/div&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h2&gt;Check Your Understanding &lt;span aria-hidden=&quot;true&quot;&gt;✅&lt;/span&gt;&lt;/h2&gt;
-&lt;p&gt;[Turn the aligned learning objectives into 2–3 observable self-checks. Ask students to produce an explanation, decision, or demonstration rather than simply rate their confidence. Refer to the application prompts above and the work they will do next.]&lt;/p&gt;
-&lt;ul&gt;
-    &lt;li&gt;[Explain a central concept in your own words and illustrate it with a new real-world example. Replace this prompt with the specific concept students must explain.]&lt;/li&gt;
-    &lt;li&gt;[Apply the method or tool to a short, unfamiliar case and justify the result with evidence. Identify the case and the criteria students should use.]&lt;/li&gt;
-    &lt;li&gt;[Compare two possible approaches or identify an error, then explain a correction. Specify the approaches or error so students can check a concrete skill.]&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;[Tell students how to check their responses and what to revisit if they need more practice. Link to the relevant explanation, feedback, or support, then identify the next activity. Do not imply that self-checks are graded unless they are.]&lt;/p&gt;
-&lt;hr style=&quot;border: 8px solid #00406e;&quot; /&gt;</textarea></details></div>
-<p class="note">“Connect to Practice” gives each resource an application focus. Pair the heading with a specific situation, a purposeful action, and a way to check the reasoning.</p>
-</section><section id="assignment" aria-labelledby="assignment-title" hidden>
+<section id="assignment" aria-labelledby="assignment-title" hidden>
 <h2 class="heading" id="assignment-title">Assignment</h2>
 <p class="description">Make the purpose, task, and criteria clear so students understand what to do, why it matters, and what successful work looks like.</p>
 <div class="workflow"><div class="actions"><a class="action" download href="template-assets/word/assignment.docx">Download Word template <span aria-hidden="true">↓</span></a><a class="action secondary" href="prototype/">Open Text to Template <span aria-hidden="true">↗</span></a></div><p>Fill in the Word prompts, then paste the lesson body as plain text into <strong>Original content</strong>. Choose <strong>Assignment</strong> and select <strong>Apply style</strong>.</p></div><details class="instructions"><summary>Design a clear, aligned assignment</summary><ol>
@@ -413,133 +683,6 @@
 &lt;p&gt;[Tell students where they will receive feedback and when they can expect it. If revision is part of the assignment, explain how they should use that feedback.]&lt;/p&gt;
 &lt;hr style=&quot;border: 8px solid #00406e;&quot; /&gt;</textarea></details></div>
 <p class="note">Keep the blue section headings, gold strategy callout, and blue reminder box. Replace the instructor guidance before publishing the assignment for students.</p>
-</section><section id="learning-resources-2" aria-labelledby="resources2-title" hidden>
-<h2 class="heading" id="resources2-title">Learning Resources Template 2</h2>
-<p class="description">Keep playable media and reading guidance alongside application activities. Includes an article selected from SPC’s AI Literacy library guide and your YouTube video as examples.</p>
-<div class="workflow"><div class="actions"><a class="action" download href="template-assets/word/learning-resources-2.docx">Download Word template <span aria-hidden="true">↓</span></a><a class="action secondary" href="prototype/">Open Text to Template <span aria-hidden="true">↗</span></a></div><p>Fill in the Word prompts, then paste the lesson body as plain text into <strong>Original content</strong>. Choose <strong>Learning Resources Template 2</strong> and select <strong>Apply style</strong>.</p></div><details class="instructions"><summary>Prepare embedded learning resources</summary><ol>
-<li>Replace the bracketed guidance with student-facing directions. Adapt the objectives, preparation, and application prompts to your resources.</li>
-<li>The example YouTube video has an embedded player and a direct link. For another video, use the provider’s embed code, give the player a descriptive title, and keep a direct link below it.</li>
-<li><strong>Article reader ready for testing:</strong> the Campus Technology article is linked from SPC’s AI Literacy library guide. Its response had no frame-blocking headers when checked on October 29, 2026. Confirm it displays in Canvas Student View; the direct link remains available if it does not.</li>
-<li>For another article, use a publisher-approved embed when available. If embedding is blocked, retain an introduction and direct link, or use an accessible reading you have permission to host in Canvas.</li>
-<li>After saving in Canvas, check the page in Student View: play the video, check captions or a transcript, test links and mobile sizing, and verify any article embed. A GitHub preview does not establish that your institution’s Canvas settings will permit every embed.</li>
-</ol></details>
-<details class="panel"><summary>Optional article embed pattern — for publishers that allow it</summary><p style="padding: 0 20px;">Replace every bracketed value before using this pattern. Insert it in the reading section only after confirming the publisher permits embedding. Some publishers block embedded readers; this pattern cannot override those restrictions.</p><textarea aria-label="Optional permitted article embed HTML" readonly spellcheck="false" style="min-height: 160px;">&lt;iframe src=&quot;[Publisher-approved HTTPS embed URL]&quot; title=&quot;[Article title and publisher]&quot; width=&quot;100%&quot; height=&quot;700&quot; style=&quot;width: 100%; border: 1px solid #d7e2ec;&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
-&lt;p&gt;&lt;a href=&quot;[Direct article URL]&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Read: [Article title] (opens in a new tab)&lt;/a&gt;&lt;/p&gt;</textarea></details>
-<div class="panel"><div class="bar"><h3>Template preview</h3><span>Example resources + instructor guidance</span></div><div class="preview"><h2 style="color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 6px;"><strong>[Module Topic]: Learning Resources</strong></h2>
-<p>[Introduce a realistic situation in which this module&rsquo;s knowledge or skills matter. In 1&ndash;2 sentences, show what someone needs to understand, decide, or do. Connect to the module&rsquo;s opening hook without repeating it.]</p>
-<p>[Explain how these resources prepare students to <strong>perform a specific task or make an informed decision.</strong> Identify the learning objective or objectives they support and the recommended order for using them.]</p>
-<hr style="border: 1px solid #00406e;" />
-<h3>Resource 1: Digital Education Council Defines 5 Dimensions of AI Literacy <span aria-hidden="true">📘</span></h3>
-<p>[Identify the reading and author or source. Specify the required chapter, pages, or sections and whether the resource is required or optional. State what students should focus on and how it prepares them for the next learning activity.]</p>
-<p><strong>Source:</strong> Rhea Kelly, <em>Campus Technology</em>, March 31, 2025. Selected from <a href="https://spcollege.libguides.com/c.php?g=1524039&amp;p=11412741" target="_blank" rel="noopener">SPC’s AI Literacy library guide (opens in a new tab)</a>.</p>
-<p>This article introduces five dimensions of AI literacy and connects understanding AI with critical thinking, responsible use, and practical skills.</p>
-<iframe src="https://campustechnology.com/articles/2025/03/31/digital-education-council-defines-5-dimensions-of-ai-literacy.aspx" title="Digital Education Council Defines 5 Dimensions of AI Literacy — Campus Technology" width="100%" height="750" style="width: 100%; height: 750px; border: 1px solid #d7e2ec; border-radius: 6px;" loading="lazy"></iframe>
-<p><a href="https://campustechnology.com/articles/2025/03/31/digital-education-council-defines-5-dimensions-of-ai-literacy.aspx" target="_blank" rel="noopener">Read: Digital Education Council Defines 5 Dimensions of AI Literacy (opens in a new tab)</a></p>
-<p>If the article does not display in the reader above, use the direct link to read it on the publisher’s website.</p>
-<div style="background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;">
-    <h4 style="color: #00406e; font-size: 1.2em; margin: 0 0 10px;">Connect to Practice</h4>
-    <ul>
-        <li>[Describe a brief, realistic situation in which the reading&rsquo;s central concept helps explain a problem or inform a decision. Ask students to identify the relevant concept and connect it to specific details in the situation.]</li>
-        <li>[Ask students to recommend an action or explain a likely outcome using evidence from the reading. Specify the decision and its constraints so students have something concrete to reason about.]</li>
-        <li>[State how students should capture their thinking, such as a brief note or annotated example, and where they will use it next. Clarify whether it is preparation only or a required submission; link to submission instructions when applicable.]</li>
-    </ul>
-</div>
-<hr style="border: 1px solid #00406e;" />
-<h3>Resource 2: What Is AI and How Does It Work? <span aria-hidden="true">🎥</span></h3>
-<p>[Identify the video or demonstration and its creator. Specify the full length or assigned segment, required or optional status, and the process, decision, or technique students should observe. Provide access to captions or a transcript.]</p>
-<p><strong>Example video:</strong> <em>What Is AI and How Does It Work?</em> by AdzProductions.</p>
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;">
-    <iframe style="position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; border: 0px none currentcolor;" title="What Is AI and How Does It Work? — AdzProductions" src="https://www.youtube.com/embed/kbBhh0qCl4w" loading="lazy" allowfullscreen="allowfullscreen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-</div>
-<p><a href="https://www.youtube.com/watch?v=kbBhh0qCl4w" target="_blank" rel="noopener">Watch: What Is AI and How Does It Work? on YouTube (opens in a new tab)</a></p>
-<div style="background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;">
-    <h4 style="color: #00406e; font-size: 1.2em; margin: 0 0 10px;">Connect to Practice</h4>
-    <ul>
-        <li>[Identify a specific moment or step to pause at. Ask students to notice the evidence, cues, or constraints that influence the demonstrator&rsquo;s action.]</li>
-        <li>[Present a similar situation with one meaningful change. Ask students to predict how the approach should change and explain their reasoning using what they observed.]</li>
-        <li>[Ask students to describe a step they would try themselves and how they would judge whether it worked. State whether this is a personal reflection, preparation for practice, or a response to submit.]</li>
-    </ul>
-</div>
-<hr style="border: 1px solid #00406e;" />
-<h3>Resource 3: [Guide, Tool, or Worked Example Title] <span aria-hidden="true">📊</span></h3>
-<p>[Identify the guide, tool, or worked example and its purpose. State when students should use it, whether it is required or optional, and any file format or software needed. Explain how its organization helps students complete the target task.]</p>
-<p>[Insert a descriptive link to the current resource, such as &ldquo;Download: Guide Title (PDF).&rdquo; For a course file, select the file within this Canvas course so the link points to the correct copy.]</p>
-<div style="background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;">
-    <h4 style="color: #00406e; font-size: 1.2em; margin: 0 0 10px;">Connect to Practice</h4>
-    <ul>
-        <li>[Provide a manageable, realistic case or sample input. Ask students to select the relevant part of the guide or tool and use it to complete a task or reach a decision.]</li>
-        <li>[Ask students to justify their result with the case evidence and the guide&rsquo;s criteria. Include a way to check their work, such as a worked example, answer explanation, or feedback in the practice activity.]</li>
-        <li>[Introduce a limitation, ambiguous detail, or changed condition. Ask students what additional information or adjustment they would need before using the result in practice.]</li>
-    </ul>
-</div>
-<hr style="border: 1px solid #00406e;" />
-<h3>Check Your Understanding <span aria-hidden="true">✅</span></h3>
-<p>[Turn the aligned learning objectives into 2&ndash;3 observable self-checks. Ask students to produce an explanation, decision, or demonstration rather than simply rate their confidence. Refer to the application prompts above and the work they will do next.]</p>
-<ul>
-    <li>[Explain a central concept in your own words and illustrate it with a new real-world example. Replace this prompt with the specific concept students must explain.]</li>
-    <li>[Apply the method or tool to a short, unfamiliar case and justify the result with evidence. Identify the case and the criteria students should use.]</li>
-    <li>[Compare two possible approaches or identify an error, then explain a correction. Specify the approaches or error so students can check a concrete skill.]</li>
-</ul>
-<p>[Tell students how to check their responses and what to revisit if they need more practice. Link to the relevant explanation, feedback, or support, then identify the next activity. Do not imply that self-checks are graded unless they are.]</p>
-<hr style="border: 8px solid #00406e;" /></div></div>
-<div class="panel"><div class="code-head"><h3>Canvas HTML</h3><button type="button" id="copy-resources2">Copy Learning Resources Template 2 HTML</button></div><p id="resources2-status" role="status" aria-live="polite">Copy the complete template, including the article reader, video player, and direct resource links.</p><details id="resources2-code-panel"><summary>View and select Learning Resources Template 2 HTML code</summary><textarea id="resources2-code" aria-label="Learning Resources Template 2 HTML" readonly spellcheck="false">&lt;h2 style=&quot;color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 6px;&quot;&gt;&lt;strong&gt;[Module Topic]: Learning Resources&lt;/strong&gt;&lt;/h2&gt;
-&lt;p&gt;[Introduce a realistic situation in which this module&amp;rsquo;s knowledge or skills matter. In 1&amp;ndash;2 sentences, show what someone needs to understand, decide, or do. Connect to the module&amp;rsquo;s opening hook without repeating it.]&lt;/p&gt;
-&lt;p&gt;[Explain how these resources prepare students to &lt;strong&gt;perform a specific task or make an informed decision.&lt;/strong&gt; Identify the learning objective or objectives they support and the recommended order for using them.]&lt;/p&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h3&gt;Resource 1: Digital Education Council Defines 5 Dimensions of AI Literacy &lt;span aria-hidden=&quot;true&quot;&gt;📘&lt;/span&gt;&lt;/h3&gt;
-&lt;p&gt;[Identify the reading and author or source. Specify the required chapter, pages, or sections and whether the resource is required or optional. State what students should focus on and how it prepares them for the next learning activity.]&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Source:&lt;/strong&gt; Rhea Kelly, &lt;em&gt;Campus Technology&lt;/em&gt;, March 31, 2025. Selected from &lt;a href=&quot;https://spcollege.libguides.com/c.php?g=1524039&amp;amp;p=11412741&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;SPC’s AI Literacy library guide (opens in a new tab)&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;This article introduces five dimensions of AI literacy and connects understanding AI with critical thinking, responsible use, and practical skills.&lt;/p&gt;
-&lt;iframe src=&quot;https://campustechnology.com/articles/2025/03/31/digital-education-council-defines-5-dimensions-of-ai-literacy.aspx&quot; title=&quot;Digital Education Council Defines 5 Dimensions of AI Literacy — Campus Technology&quot; width=&quot;100%&quot; height=&quot;750&quot; style=&quot;width: 100%; height: 750px; border: 1px solid #d7e2ec; border-radius: 6px;&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
-&lt;p&gt;&lt;a href=&quot;https://campustechnology.com/articles/2025/03/31/digital-education-council-defines-5-dimensions-of-ai-literacy.aspx&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Read: Digital Education Council Defines 5 Dimensions of AI Literacy (opens in a new tab)&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;If the article does not display in the reader above, use the direct link to read it on the publisher’s website.&lt;/p&gt;
-&lt;div style=&quot;background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;&quot;&gt;
-    &lt;h4 style=&quot;color: #00406e; font-size: 1.2em; margin: 0 0 10px;&quot;&gt;Connect to Practice&lt;/h4&gt;
-    &lt;ul&gt;
-        &lt;li&gt;[Describe a brief, realistic situation in which the reading&amp;rsquo;s central concept helps explain a problem or inform a decision. Ask students to identify the relevant concept and connect it to specific details in the situation.]&lt;/li&gt;
-        &lt;li&gt;[Ask students to recommend an action or explain a likely outcome using evidence from the reading. Specify the decision and its constraints so students have something concrete to reason about.]&lt;/li&gt;
-        &lt;li&gt;[State how students should capture their thinking, such as a brief note or annotated example, and where they will use it next. Clarify whether it is preparation only or a required submission; link to submission instructions when applicable.]&lt;/li&gt;
-    &lt;/ul&gt;
-&lt;/div&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h3&gt;Resource 2: What Is AI and How Does It Work? &lt;span aria-hidden=&quot;true&quot;&gt;🎥&lt;/span&gt;&lt;/h3&gt;
-&lt;p&gt;[Identify the video or demonstration and its creator. Specify the full length or assigned segment, required or optional status, and the process, decision, or technique students should observe. Provide access to captions or a transcript.]&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Example video:&lt;/strong&gt; &lt;em&gt;What Is AI and How Does It Work?&lt;/em&gt; by AdzProductions.&lt;/p&gt;
-&lt;div style=&quot;position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;&quot;&gt;
-    &lt;iframe style=&quot;position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; border: 0px none currentcolor;&quot; title=&quot;What Is AI and How Does It Work? — AdzProductions&quot; src=&quot;https://www.youtube.com/embed/kbBhh0qCl4w&quot; loading=&quot;lazy&quot; allowfullscreen=&quot;allowfullscreen&quot; allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share&quot; referrerpolicy=&quot;strict-origin-when-cross-origin&quot;&gt;&lt;/iframe&gt;
-&lt;/div&gt;
-&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/watch?v=kbBhh0qCl4w&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Watch: What Is AI and How Does It Work? on YouTube (opens in a new tab)&lt;/a&gt;&lt;/p&gt;
-&lt;div style=&quot;background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;&quot;&gt;
-    &lt;h4 style=&quot;color: #00406e; font-size: 1.2em; margin: 0 0 10px;&quot;&gt;Connect to Practice&lt;/h4&gt;
-    &lt;ul&gt;
-        &lt;li&gt;[Identify a specific moment or step to pause at. Ask students to notice the evidence, cues, or constraints that influence the demonstrator&amp;rsquo;s action.]&lt;/li&gt;
-        &lt;li&gt;[Present a similar situation with one meaningful change. Ask students to predict how the approach should change and explain their reasoning using what they observed.]&lt;/li&gt;
-        &lt;li&gt;[Ask students to describe a step they would try themselves and how they would judge whether it worked. State whether this is a personal reflection, preparation for practice, or a response to submit.]&lt;/li&gt;
-    &lt;/ul&gt;
-&lt;/div&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h3&gt;Resource 3: [Guide, Tool, or Worked Example Title] &lt;span aria-hidden=&quot;true&quot;&gt;📊&lt;/span&gt;&lt;/h3&gt;
-&lt;p&gt;[Identify the guide, tool, or worked example and its purpose. State when students should use it, whether it is required or optional, and any file format or software needed. Explain how its organization helps students complete the target task.]&lt;/p&gt;
-&lt;p&gt;[Insert a descriptive link to the current resource, such as &amp;ldquo;Download: Guide Title (PDF).&amp;rdquo; For a course file, select the file within this Canvas course so the link points to the correct copy.]&lt;/p&gt;
-&lt;div style=&quot;background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;&quot;&gt;
-    &lt;h4 style=&quot;color: #00406e; font-size: 1.2em; margin: 0 0 10px;&quot;&gt;Connect to Practice&lt;/h4&gt;
-    &lt;ul&gt;
-        &lt;li&gt;[Provide a manageable, realistic case or sample input. Ask students to select the relevant part of the guide or tool and use it to complete a task or reach a decision.]&lt;/li&gt;
-        &lt;li&gt;[Ask students to justify their result with the case evidence and the guide&amp;rsquo;s criteria. Include a way to check their work, such as a worked example, answer explanation, or feedback in the practice activity.]&lt;/li&gt;
-        &lt;li&gt;[Introduce a limitation, ambiguous detail, or changed condition. Ask students what additional information or adjustment they would need before using the result in practice.]&lt;/li&gt;
-    &lt;/ul&gt;
-&lt;/div&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h3&gt;Check Your Understanding &lt;span aria-hidden=&quot;true&quot;&gt;✅&lt;/span&gt;&lt;/h3&gt;
-&lt;p&gt;[Turn the aligned learning objectives into 2&amp;ndash;3 observable self-checks. Ask students to produce an explanation, decision, or demonstration rather than simply rate their confidence. Refer to the application prompts above and the work they will do next.]&lt;/p&gt;
-&lt;ul&gt;
-    &lt;li&gt;[Explain a central concept in your own words and illustrate it with a new real-world example. Replace this prompt with the specific concept students must explain.]&lt;/li&gt;
-    &lt;li&gt;[Apply the method or tool to a short, unfamiliar case and justify the result with evidence. Identify the case and the criteria students should use.]&lt;/li&gt;
-    &lt;li&gt;[Compare two possible approaches or identify an error, then explain a correction. Specify the approaches or error so students can check a concrete skill.]&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;[Tell students how to check their responses and what to revisit if they need more practice. Link to the relevant explanation, feedback, or support, then identify the next activity. Do not imply that self-checks are graded unless they are.]&lt;/p&gt;
-&lt;hr style=&quot;border: 8px solid #00406e;&quot; /&gt;</textarea></details></div>
-<p class="note">Canvas supports external media embeds. See <a href="https://community.instructure.com/en/kb/articles/662934-unknown" target="_blank" rel="noopener">Instructure’s guide to embedding media</a>. Playback and external content remain subject to provider and institution settings.</p>
 </section><section id="assignment-2" aria-labelledby="assignment2-title" hidden>
 <h2 class="heading" id="assignment2-title">Assignment 2</h2>
 <p class="description">An expanded assignment layout with materials, six guided steps, documentation support, and an academic integrity callout.</p>
@@ -792,19 +935,24 @@
 &lt;hr style=&quot;border: 8px solid #00406e;&quot; /&gt;</textarea></details></div>
 <p class="note">Replace the bracketed guidance before publishing the discussion for students.</p>
 </section></div></div></main><footer class="wrap foot"><span>St. Petersburg College · IDEAS Resource Library</span><a href="resources-overview.html">Resources overview</a></footer><script>
-const templateIds = ['learning-resource-interactive', 'module-overview', 'learning-resources', 'learning-resources-2', 'assignment', 'assignment-2', 'discussion'];
+const templateIds = ['module-overview', 'learning-resources', 'assignment', 'assignment-2', 'discussion'];
 function showTemplate() {
   const requested = location.hash.slice(1);
-  const secondOption = requested === 'module-overview-2';
-  const selected = secondOption ? 'module-overview' :
-    templateIds.includes(requested) ? requested : 'learning-resource-interactive';
-  if (selected === 'module-overview') {
-    document.getElementById('module-option-1').hidden = secondOption;
-    document.getElementById('module-option-2').hidden = !secondOption;
-    for (const option of document.querySelectorAll('.module-options a')) {
-      if (option.hash === location.hash) option.setAttribute('aria-current', 'true');
-      else option.removeAttribute('aria-current');
-    }
+  const caseTarget = document.getElementById(requested);
+  const isCase = caseTarget && caseTarget.matches('#resource-option-3 .preview section[id]');
+  const selected = requested === 'module-overview-2' ? 'module-overview' :
+    templateIds.includes(requested) ? requested : 'learning-resources';
+  if (selected === 'module-overview' || selected === 'learning-resources') {
+    const isModule = selected === 'module-overview';
+    const prefix = isModule ? 'module' : 'resource';
+    const choice = requested === selected ? 1 : requested === selected + '-2' ? 2 : 3;
+    const options = document.querySelectorAll('#' + selected + ' .module-options a');
+    options.forEach((link, index) => {
+      const active = index + 1 === choice;
+      document.getElementById(prefix + '-option-' + (index + 1)).hidden = !active;
+      if (active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
   }
   document.getElementById('template-picker').value = selected;
   for (const id of templateIds) {
@@ -813,30 +961,30 @@ function showTemplate() {
     if (id === selected) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
-  if (selected === 'module-overview') document.getElementById(selected).scrollIntoView();
+  if (isCase) caseTarget.scrollIntoView();
+  else if (requested && requested !== 'catalog') document.getElementById(selected).scrollIntoView();
 }
 document.getElementById('template-picker').addEventListener('change', event => { location.hash = event.target.value; });
 window.addEventListener('hashchange', showTemplate);
 showTemplate();
 
-for (const button of document.querySelectorAll('[data-copy-module]')) {
+for (const button of document.querySelectorAll('[data-copy-module], [data-copy-resource]')) {
   button.addEventListener('click', async () => {
-    const option = button.dataset.copyModule;
-    const code = document.getElementById('module-code-' + option);
-    const status = document.getElementById('module-status-' + option);
+    const option = button.dataset.copyModule || button.dataset.copyResource;
+    const prefix = button.dataset.copyModule ? 'module' : 'resource';
+    const code = document.getElementById(prefix + '-code-' + option);
+    const status = document.getElementById(prefix + '-status-' + option);
     try {
       await navigator.clipboard.writeText(code.value);
       status.textContent = 'Option ' + option + ' copied. Paste it into the HTML editor on your Canvas page.';
     } catch {
-      document.getElementById('module-source-' + option).open = true;
+      document.getElementById(prefix + '-source-' + option).open = true;
       code.focus();
       code.select();
       status.textContent = 'HTML selected. Press Ctrl+C or Command+C to copy.';
     }
   });
 }
-document.getElementById('copy-resources').addEventListener('click',async()=>{const code=document.getElementById('resources-code');const status=document.getElementById('resources-status');try{await navigator.clipboard.writeText(code.value);status.textContent='Copied! Paste the Learning Resources HTML into your Canvas page’s HTML editor.';}catch(e){document.getElementById('resources-code-panel').open=true;code.focus();code.select();status.textContent='Automatic copying is unavailable. The HTML is selected; press Ctrl+C or Command+C to copy.';}});
 document.getElementById('copy-assignment').addEventListener('click',async()=>{const code=document.getElementById('assignment-code');const status=document.getElementById('assignment-status');try{await navigator.clipboard.writeText(code.value);status.textContent='Copied! Paste the Assignment HTML into your Canvas assignment’s HTML editor.';}catch(e){document.getElementById('assignment-code-panel').open=true;code.focus();code.select();status.textContent='Automatic copying is unavailable. The HTML is selected; press Ctrl+C or Command+C to copy.';}});
-document.getElementById('copy-resources2').addEventListener('click',async()=>{const code=document.getElementById('resources2-code');const status=document.getElementById('resources2-status');try{await navigator.clipboard.writeText(code.value);status.textContent='Copied! Paste the template into your Canvas page’s HTML editor, then save and check Student View.';}catch(e){document.getElementById('resources2-code-panel').open=true;code.focus();code.select();status.textContent='Automatic copying is unavailable. The HTML is selected; press Ctrl+C or Command+C to copy.';}});
 document.getElementById('copy-assignment2').addEventListener('click',async()=>{const code=document.getElementById('assignment2-code');const status=document.getElementById('assignment2-status');try{await navigator.clipboard.writeText(code.value);status.textContent='Copied! Paste the Assignment 2 HTML into Canvas, replace the placeholders, and remove instructor notes before publishing.';}catch(e){document.getElementById('assignment2-code-panel').open=true;code.focus();code.select();status.textContent='Automatic copying is unavailable. The HTML is selected; press Ctrl+C or Command+C to copy.';}});
 document.getElementById('copy-discussion').addEventListener('click',async()=>{const code=document.getElementById('discussion-code');const status=document.getElementById('discussion-status');try{await navigator.clipboard.writeText(code.value);status.textContent='Copied! Paste the Discussion HTML into your Canvas discussion’s HTML editor.';}catch(e){document.getElementById('discussion-code-panel').open=true;code.focus();code.select();status.textContent='Automatic copying is unavailable. The HTML is selected; press Ctrl+C or Command+C to copy.';}});</script></body></html>
