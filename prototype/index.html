@@ -305,13 +305,18 @@ body.resizing { cursor: ew-resize; user-select: none; }
   <div class="stylebar">
     <label for="style">Template style</label>
     <select id="style">
-      <option value="module-overview">Module Overview and To Do List</option>
-      <option value="learning-resources">Learning Resources</option>
-      <option value="learning-resources-2">Learning Resources Template 2</option>
-      <option value="assignment">Assignment</option>
-      <option value="assignment-2">Assignment 2</option>
+      <option value="module-overview-1">Module Overview Option 1 (Introduction and checklist)</option>
+      <option value="module-overview">Module Overview Option 2 (Overview and essential questions)</option>
+      <option value="learning-resources-1">Learning Resources Option 1 (Lecture and readings)</option>
+      <option value="learning-resources-2">Learning Resources Option 2 (Guided practice)</option>
+      <option value="learning-resource-interactive">Learning Resources Option 3 (Interactive cases)</option>
+      <option value="assignment-1">Assignment Option 1 (Instructions and guidelines)</option>
+      <option value="assignment">Assignment Option 2 (Step-by-step project)</option>
       <option value="discussion">Discussion</option>
-      <option value="learning-resource-interactive">Learning Resource Interactive</option>
+      <optgroup label="Earlier layouts">
+        <option value="learning-resources">Learning Resources (earlier layout)</option>
+        <option value="assignment-2">Assignment with AI policy card (earlier layout)</option>
+      </optgroup>
     </select>
     <button id="applyStyle" type="button" title="Rebuild the page in the chosen template style">Apply style</button>
     <a class="btn quiet" id="viewTemplate" href="../templates.html#module-overview" target="_blank" rel="noopener">View template<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
@@ -513,11 +518,19 @@ body.resizing { cursor: ew-resize; user-select: none; }
   const VIDEO_WRAP = 'position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;';
   const VIDEO_FRAME = 'position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; border: 0px none currentcolor;';
 
+  // Option 1 layouts on templates.html share one plain structure: banner, intro, then sections split by
+  // thin rules, ending with the thick rule. Only the banner corner and the section heading markup differ.
+  const H3_BLUE = t => `<h3 style="color: ${BLUE};"><strong>${t}</strong></h3>`;
+  const H3_SPAN = t => `<h3><span style="color: #003865;"><strong>${t}</strong></span></h3>`;
+  const H3_STRONG = t => `<h3><strong><span style="color: #003865;">${t}</span></strong></h3>`;
   const STYLES = {
-    'module-overview': { family: 'overview', anchor: 'module-overview' },
+    'module-overview-1': { family: 'overview-1', anchor: 'module-overview', classic: { radius: '6px', h3: H3_BLUE, tail: true } },
+    'module-overview': { family: 'overview', anchor: 'module-overview-2' },
+    'learning-resources-1': { family: 'resources-1', anchor: 'learning-resources', classic: { radius: '4px', h3: H3_SPAN, tail: true } },
     'learning-resources': { family: 'resources', anchor: 'learning-resources', top: 'h2', sub: 'h3' },
     'learning-resources-2': { family: 'resources', anchor: 'learning-resources-2', top: 'h3', sub: 'h4' },
-    'assignment': { family: 'assignment', anchor: 'assignment' },
+    'assignment-1': { family: 'assignment-1', anchor: 'assignment', classic: { radius: '4px', h3: H3_STRONG, tail: false } },
+    'assignment': { family: 'assignment', anchor: 'assignment-2' },
     'assignment-2': { family: 'assignment', anchor: 'assignment-2' },
     'discussion': { family: 'discussion', anchor: 'discussion' },
     'learning-resource-interactive': { family: 'interactive', href: '../evaluate-ai-output/' }
@@ -535,6 +548,49 @@ body.resizing { cursor: ew-resize; user-select: none; }
 
   /* ---------- Examples ---------- */
   const EXAMPLES = {
+    'overview-1': `Introduction to Plate Tectonics
+This module explains how moving plates cause **earthquakes, volcanoes, and mountain ranges**. Pay special attention to the three types of plate boundaries; you will use them in the discussion and in the Earthquake Map Analysis assignment.
+
+To Do List
+In order to successfully complete this module, please do the following:
+1. Review: Module 3 Lesson [Learning Objectives: 1a, 2b]
+2. Post and Reply: Module 3 Discussion [LO: 1c, 1d]
+3. Submit: Earthquake Map Analysis [LO: 2b, 2c]
+4. Take: Module 3 Quiz [LO: 1a]
+5. Review: Module 3 Wrap-Up and Looking Ahead`,
+    'resources-1': `Introduction
+In this lesson you will learn how plate boundaries create earthquake and volcano hazards. You will use these ideas when you advise a town council in the Module 3 assignment. Start with the video lecture.
+
+Video Lecture
+In this 4-minute video, a geologist explains the three types of plate boundaries. As you watch, note one hazard at each boundary.
+https://www.youtube.com/watch?v=kbBhh0qCl4w
+[Read the transcript](https://example.edu/plate-boundaries-transcript)
+
+Required Readings and Web Resources
+Read Chapter 4, sections 4.1 to 4.3, in *Earth Science Today* (3rd ed., 2024). Look for the difference between convergent and divergent boundaries.
+[Read Chapter 4: Plate Tectonics](https://example.edu/chapter-4)
+The USGS earthquake map shows every recorded earthquake from the past 30 days. You will use it in the assignment.
+[Explore the USGS earthquake map](https://earthquake.usgs.gov/earthquakes/map/)
+
+Supplemental Resources
+If you want to see plates move over millions of years, try this optional animation. It is useful before the quiz.
+[Explore the plate motion animation](https://example.edu/plate-animation)`,
+    'assignment-1': `Assignment
+You will act as a hazard analyst and write a one-page memo that advises a town council about its earthquake risk. This assignment addresses Learning Objective 3: use data to evaluate natural hazard risk.
+Review the three plate boundary types from the lesson first. Then choose a region, gather five recent earthquakes from the [USGS earthquake map](https://earthquake.usgs.gov/earthquakes/map/), and write your recommendation.
+Submit your memo to this assignment in Canvas by Sunday at 11:59 p.m.
+
+Purpose
+This assignment builds your ability to read scientific maps and support a recommendation with evidence, a skill you will use in later science courses and in everyday decisions.
+
+Guidelines
+- Length: One page, single-spaced, as a PDF or Word file.
+- Organization: Region and boundary type, a table of five earthquakes, then your risk rating.
+- Sources: Cite the USGS map and any other source in APA style.
+
+Grading Criteria
+This assignment is worth 50 points: 20 for your data, 20 for your reasoning, and 10 for clear writing.
+The rubric is attached below. Expect feedback within one week.`,
     overview: `Module 3: Plate Tectonics and the Shape of Our Planet
 In 2011, the ground near Tōhoku, Japan slipped almost 50 meters in a few minutes. What could move that much rock so fast, and could it happen where you live?
 
@@ -1227,10 +1283,32 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
     return out.join('\n') + '\n';
   }
 
+  /* ---------- Option 1 layouts (Module Overview, Learning Resources, Assignment) ---------- */
+  function classicConvert(raw, cfg) {
+    const tokens = classify(raw, cfg);
+    const titleTok = tokens.find(t => t.type === 'title');
+    const { intro, sections } = sectionize(tokens.filter(t => t.type !== 'title'));
+    const title = titleTok ? titleTok.text.replace(/^\*\*(.*)\*\*$/, '$1') : '[Page Title]';
+    const out = [`<h2 style="${BANNER.replace('6px', cfg.classic.radius)}"><strong>${inline(title)}</strong></h2>`];
+    if (intro.length) out.push(renderBody(intro, '', {}));
+    sections.forEach(s => {
+      out.push(HR, cfg.classic.h3(headingText(s.heading)));
+      subsections(s.blocks).forEach(p => {
+        if (p.heading) out.push(`<h4><strong>${headingText(p.heading)}</strong></h4>`);
+        const body = renderBody(p.blocks, '', {});
+        if (body) out.push(body);
+      });
+    });
+    out.push(HR_END);
+    if (cfg.classic.tail) out.push('<p>&nbsp;</p>');
+    return out.filter(Boolean).join('\n') + '\n';
+  }
+
   function convert(text, styleKey) {
     const cfg = STYLES[styleKey];
     const raw = tokenize(text);
     if (cfg.family === 'interactive') return interactiveConvert(raw);
+    if (cfg.classic) return classicConvert(raw, cfg);
     const input = styleKey === 'assignment' ? assignmentInput(raw) : cfg.family === 'discussion' ? discussionInput(raw) : {tokens: raw};
     const tokens = classify(input.tokens, cfg).map(t => t.type === 'assignmentBody' ? {...t, type: 'p'} : t);
     const titleTok = tokens.find(t => t.type === 'title');
