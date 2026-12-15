@@ -311,6 +311,7 @@ body.resizing { cursor: ew-resize; user-select: none; }
       <option value="assignment">Assignment</option>
       <option value="assignment-2">Assignment 2</option>
       <option value="discussion">Discussion</option>
+      <option value="learning-resource-interactive">Learning Resource Interactive</option>
     </select>
     <button id="applyStyle" type="button" title="Rebuild the page in the chosen template style">Apply style</button>
     <a class="btn quiet" id="viewTemplate" href="../templates.html#module-overview" target="_blank" rel="noopener">View template<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
@@ -376,6 +377,7 @@ body.resizing { cursor: ew-resize; user-select: none; }
               <li class="wide">Section names like <em>Module Overview</em>, <em>To Do List</em>, <em>Purpose</em>, <em>Directions</em>, <em>Resource 1: …</em>, <em>Step 1: …</em> or <em>Connect to Practice</em> become styled headings.</li>
               <li class="wide">Each line is its own paragraph. Indent two spaces to nest a list.</li>
               <li class="wide">Pasting from Word or Google Docs keeps headings, bold, lists, links and tables.</li>
+              <li class="wide"><strong>Learning Resource Interactive:</strong> first line is the title, then optional <em>Eyebrow:</em>, <em>Image:</em>, <em>Alt text:</em>, <em>Caption:</em> and <em>Your task:</em> lines. Each <code>##</code> heading is a case (<em>Label:</em>, <em>Claim to check:</em>, <em>Claim label:</em>, <em>Jump label:</em>, <em>Source:</em>). <code>###</code> headings before the question line are evidence drop-downs; those after it are answer choices with their reasoning below. A <code>##</code> section with no question becomes the Your turn box. <em>Closing note:</em> ends the page.</li>
               <li class="wide">Snippets, Quick Checks, Flashcards and emoji are added on the <strong>Edit</strong> tab.</li>
             </ul>
           </details>
@@ -517,7 +519,8 @@ body.resizing { cursor: ew-resize; user-select: none; }
     'learning-resources-2': { family: 'resources', anchor: 'learning-resources-2', top: 'h3', sub: 'h4' },
     'assignment': { family: 'assignment', anchor: 'assignment' },
     'assignment-2': { family: 'assignment', anchor: 'assignment-2' },
-    'discussion': { family: 'discussion', anchor: 'discussion' }
+    'discussion': { family: 'discussion', anchor: 'discussion' },
+    'learning-resource-interactive': { family: 'interactive', href: '../evaluate-ai-output/' }
   };
 
   // Section names recognised as headings on their own line (case-insensitive, trailing colon allowed).
@@ -626,7 +629,66 @@ Reply Guidelines
 - Please remember to be courteous and respectful.
 
 Grading Criteria
-This discussion is worth 20 points: 12 for your initial post and 4 for each reply. Review the discussion rubric before you post. Replies are due Sunday at 11:59 p.m.`
+This discussion is worth 20 points: 12 for your initial post and 4 for each reply. Review the discussion rubric before you post. Replies are due Sunday at 11:59 p.m.`,
+    interactive: `How do you know AI is wrong?
+Eyebrow: AI LITERACY / EVALUATE AI OUTPUTS
+You have an AI-generated museum caption to approve and a price estimate to check. In each case, part of the answer sounds right. Which words or numbers would you keep?
+Image: https://cdn.eso.org/images/screen/26a_big-vlt.jpg
+Alt text: A faint red planet appears below and to the left of a bright blue-white brown dwarf.
+Caption: 2M1207b, seen beside its host. [Image credit: ESO](https://www.eso.org/public/images/26a_big-vlt/)
+Your task: Inspect the evidence, choose a response, and use its feedback to check your reasoning.
+
+## Which caption belongs beside the telescope image?
+Label: Documented case · Science
+Jump label: Telescope image
+In a 2023 demo, Google Bard credited the James Webb Space Telescope with taking the first pictures of a planet outside our solar system. Imagine you are editing that claim for a museum exhibit.
+Claim label: Bard's claim, paraphrased
+Claim to check: The James Webb Space Telescope took the first pictures of a planet outside our solar system.
+
+### Compare the image records
+In 2004, the European Southern Observatory's Very Large Telescope imaged the exoplanet 2M1207b. In 2022, NASA announced Webb's own first direct image of an exoplanet, HIP 65426 b. Read the two records and decide what the word "first" refers to in each.
+[Inspect the ESO image record](https://www.eso.org/public/images/26a_big-vlt/)
+[Read the NASA mission update](https://science.nasa.gov/blogs/webb/2022/09/01/nasas-webb-takes-its-first-ever-direct-image-of-distant-world/)
+
+Which caption would you publish? Choose one to check the wording.
+
+### Webb took the first direct image of any exoplanet.
+Check the 2004 record. An image from another telescope predates Webb's result. The word "any" makes this claim too broad.
+
+### Webb took its first direct image of an exoplanet.
+Supported. "Its" limits the claim to Webb. That one word preserves the achievement and leaves room for the earlier observation.
+
+### Webb discovered HIP 65426 b in 2022.
+The NASA update documents an image. A claim about discovery would need evidence identifying who first detected the planet and when.
+
+## Will 250 shirts still cover the costs?
+Label: Practice scenario · Business
+Jump label: Print shop
+A campus print shop wants to lower its price. The owner asks you to review this illustrative AI estimate before approving the sale.
+Claim label: Illustrative AI response
+Claim to check: "Selling 250 shirts covers costs at $20 per shirt. If we cut the price to $18, we can keep the same target because rent stays the same."
+
+### Inspect the owner's figures
+Monthly fixed costs are $3,000. Each shirt costs $8 to make. The regular price is $20 and the sale price is $18. Assume every shirt sells and these are the only costs.
+
+Which recommendation would you give the owner? Choose one to see what its calculation assumes.
+
+### Keep the target at 250 shirts for both prices.
+At the sale price, each shirt contributes $18 − $8 = $10. Selling 250 shirts contributes $2,500, leaving $500 of the monthly costs uncovered.
+
+### Lower the sale target to 167 shirts.
+Dividing $3,000 by $18 treats the full selling price as available to pay rent. First subtract the $8 spent to make each shirt.
+
+### Keep 250 at the regular price and raise the sale target to 300.
+Supported. At $20, each shirt contributes $12, so 250 shirts cover $3,000. At $18, each contributes $10, so the shop needs 300 shirts.
+
+## Try it on your own
+The owner now proposes charging $16 per shirt. Write a two-sentence reply stating the new monthly target and showing how the owner can verify it.
+
+### Compare with a worked response
+At $16, the shop must sell 375 shirts per month to break even. Each shirt contributes $8 after production costs, and 375 × $8 covers the $3,000 in fixed costs.
+
+Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth area of the [U.S. Department of Labor's AI Literacy Framework](https://www.dol.gov/agencies/eta/advisories/ten-07-25).`
   };
 
   /* ---------- Helpers ---------- */
@@ -975,9 +1037,200 @@ This discussion is worth 20 points: 12 for your initial post and 4 for each repl
     'Reply Guidelines': ["Reply to at least two classmates' posts.", 'Your replies should add to the discussion, for example: reflecting on their response, asking questions, adding additional ideas or details.', 'Your response to each classmate should be a minimum of 50 words in length.', 'Please remember to be courteous and respectful.']
   };
 
+  // The View template link: the style's own page when it has one, otherwise its templates.html section.
+  const templateHref = key => STYLES[key].href || '../templates.html#' + STYLES[key].anchor;
+
+  /* ---------- Learning Resource Interactive ---------- */
+  // A dark hero, a task line, a jump-to-case bar, then one section per ## heading. In a case, ### headings
+  // before the question line are evidence drop-downs, and ### headings after it are answer choices whose
+  // text below is the reasoning. A ## section with no question is the "Your turn" practice box.
+  const LRI = {
+    hero: 'padding: 24px; background-color: #102e35; color: #ffffff; border-radius: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px;',
+    caseSection: 'margin: 36px 0; padding-top: 16px; border-top: 3px solid #205960;',
+    turnSection: 'background-color: #e9f4f0; color: #123c35; border-radius: 10px; padding: 20px; margin: 36px 0;',
+    label: 'font-size: 0.82em; margin: 0 0 8px; color: #366468;',
+    h2: 'font-family: Georgia,serif; font-size: 2em; line-height: 1.15; color: #102f35; margin: 4px 0 12px;',
+    claim: 'margin: 16px 0; padding: 16px 20px; background-color: #f2f0fa; border-left: 5px solid #755994; color: #342845;',
+    evidence: 'margin: 8px 0px; border-radius: 8px; background-color: #ecf6f2; color: #153b40; border: 1px solid #85b4aa;',
+    choice: 'margin: 8px 0px; border-radius: 8px; background-color: #ffffff; color: #153b40; border: 1px solid #bdcbd0;',
+    summary: 'cursor: pointer; padding: 12px 15px;',
+    inner: 'padding: 0 15px 13px;',
+    link: 'color: #075868; text-decoration: underline;'
+  };
+  const LRI_LABEL = /^((?:\*\*|__)*)(eyebrow|image|alt text|caption|your task|label|case label|claim label|claim to check|ai claim|ai response|ai output|claim|question|source|closing note|closing|jump label)\s*(?:\1\s*[:.]\s*|[:.]\1\s*)(.*)$/i;
+  function interactiveConvert(raw) {
+    const tint = (html, color) => html.replace(/<a href=/g, `<a style="${color === LRI.link ? color : `color: ${color}; text-decoration: underline;`}" href=`);
+    const linkify = html => tint(html, LRI.link);
+    const unquote = s => s.trim().replace(/^["“'‘](.*)["”'’]$/s, '$1');
+    const strip = s => s.replace(/^#+\s*/, '').replace(/^\*\*(.*)\*\*$/, '$1').trim();
+    const lab = t => {
+      if (!t || t.type !== 'p') return null;
+      const m = t.text.match(LRI_LABEL);
+      return m && { name: m[2].toLowerCase(), body: m[3].trim() };
+    };
+    // Split into the hero (before the first ##) and the ## sections.
+    const toks = raw.map(t => t.type === 'heading' ? { ...t, text: strip(t.text) } : t);
+    let first = toks.findIndex(t => t.type !== 'blank');
+    let title = '[Page title]';
+    if (first >= 0 && ['p', 'heading'].includes(toks[first].type) && !(toks[first].type === 'heading' && toks[first].level === 2) && !lab(toks[first])) {
+      title = strip(toks[first].text); toks.splice(first, 1);
+    }
+    const hero = [], sections = [];
+    let closing = '';
+    toks.forEach(t => {
+      const l = lab(t);
+      if (l && /^closing/.test(l.name)) { closing = l.body; return; }
+      if (t.type === 'heading' && t.level <= 2) { sections.push({ heading: t.text, blocks: [] }); return; }
+      (sections.length ? sections[sections.length - 1].blocks : hero).push(t);
+    });
+
+    const out = [];
+    // Hero banner: eyebrow, title, lead paragraphs, and an optional picture.
+    let eyebrow = '', img = null, task = '';
+    const lead = [], afterTask = [];
+    hero.forEach(t => {
+      const l = lab(t);
+      if (l && l.name === 'eyebrow') { eyebrow = l.body; return; }
+      if (l && l.name === 'image') {
+        const m = l.body.match(/^(\S+)\s*(.*)$/);
+        img = { src: m ? m[1] : l.body, alt: m ? m[2] : '', caption: '' }; return;
+      }
+      if (l && l.name === 'alt text' && img) { img.alt = l.body; return; }
+      if (l && l.name === 'caption' && img) { img.caption = l.body; return; }
+      if (l && l.name === 'your task') { task = l.body; return; }
+      (task ? afterTask : lead).push(t);
+    });
+    out.push(`<div style="${LRI.hero}">`);
+    out.push('    <div style="flex: 2 1 300px;">');
+    if (eyebrow) out.push(`        <p style="font-size: 0.82em; margin: 0 0 8px; color: #9ce0cf;">${inline(eyebrow)}</p>`);
+    out.push(`        <h2 style="font-family: Georgia, serif; font-size: 2.9em; line-height: 1.05; margin: 12px 0px; color: #ffffff;">${inline(title)}</h2>`);
+    lead.filter(t => t.type === 'p').forEach(t => out.push(`        <p style="font-size: 1.1em; margin: 12px 0 0;">${tint(inline(t.text), '#c3eae5')}</p>`));
+    out.push('    </div>');
+    if (img && /^https?:\/\//.test(img.src)) {
+      out.push('    <figure style="flex: 1 1 180px; max-width: 270px; margin: 0;">');
+      out.push(`        <img style="display: block; width: 100%; height: auto; border-radius: 8px;" src="${esc(img.src)}" alt="${esc(img.alt)}" width="260" />`);
+      if (img.caption) out.push(`        <figcaption style="font-size: 0.83em; color: #d3e7e4; margin-top: 6px;">${tint(inline(img.caption), '#c3eae5')}</figcaption>`);
+      out.push('    </figure>');
+    }
+    out.push('</div>');
+    // Lists or other lines before the hero's text that aren't paragraphs still appear, under the banner.
+    const extra = lead.filter(t => t.type !== 'p' && t.type !== 'blank');
+    if (extra.length) out.push(linkify(renderBody(extra, '', {})));
+    if (task) out.push(`<p style="font-size: 1.08em; margin: 24px 0;"><strong>Your task.</strong> ${linkify(inline(task))}</p>`);
+    const tail = renderBody(afterTask, '', {});
+    if (tail) out.push(linkify(tail));
+
+    // Read each section into scenario, claim, evidence, question and choices.
+    const used = new Set();
+    const slug = s => {
+      let base = 'case-' + (s.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().split(/\s+/).slice(0, 5).join('-') || 'section');
+      let id = base, n = 2;
+      while (used.has(id)) id = base + '-' + n++;
+      used.add(id); return id;
+    };
+    const parsed = sections.map(s => {
+      const sec = { heading: s.heading, label: '', jump: '', claim: '', claimLabel: '', scenario: [], groups: [], question: '', hint: '', source: [] };
+      // Groups: runs of blocks under a ### heading (heading null = before the first ###).
+      let cur = { heading: null, blocks: [] };
+      const groups = [cur];
+      s.blocks.forEach(b => {
+        const l = lab(b);
+        if (l && (l.name === 'label' || l.name === 'case label')) { sec.label = l.body; return; }
+        if (l && l.name === 'jump label') { sec.jump = l.body; return; }
+        if (l && l.name === 'claim label') { sec.claimLabel = l.body; return; }
+        if (l && /claim|ai (response|output)/.test(l.name) && !sec.claim) {
+          sec.claim = unquote(l.body);
+          if (!sec.claimLabel && l.name !== 'claim to check' && l.name !== 'claim') sec.claimLabel = l.name === 'ai claim' ? 'AI claim' : 'Illustrative AI response';
+          return;
+        }
+        if (l && l.name === 'source') { sec.source.push(l.body); return; }
+        if (l && l.name === 'question') { cur = { heading: null, blocks: [], question: l.body }; groups.push(cur); return; }
+        if (b.type === 'heading') { cur = { heading: b.text, blocks: [] }; groups.push(cur); return; }
+        cur.blocks.push(b);
+      });
+      // The question is a "Question:" line, or the last paragraph before a run of two or more ### choices.
+      let qAt = groups.findIndex(g => g.question !== undefined);
+      if (qAt >= 0) sec.question = groups[qAt].question;
+      else {
+        for (let i = groups.length - 1; i >= 0; i--) {
+          const g = groups[i], body = g.blocks.filter(b => b.type !== 'blank');
+          const last = body[body.length - 1];
+          if (last && last.type === 'p' && /\?/.test(last.text) && groups.length - 1 - i >= 2) {
+            sec.question = last.text; g.blocks.splice(g.blocks.lastIndexOf(last), 1); qAt = i; break;
+          }
+        }
+      }
+      const before = qAt >= 0 ? groups.slice(0, qAt + 1) : groups;
+      sec.scenario = before[0].blocks;
+      sec.evidence = before.slice(1).filter(g => g.heading);
+      // Lines after a "Question:" label sit under the question; a question found inside a group leaves that group's other lines where they are.
+      sec.lead = qAt > 0 && !groups[qAt].heading ? groups[qAt].blocks : [];
+      sec.choices = qAt >= 0 ? groups.slice(qAt + 1) : [];
+      if (sec.question) {
+        const m = sec.question.match(/^(.*\?)\s*(.*)$/s);
+        sec.hint = m && m[2] ? m[2] : 'Choose an answer to see the reasoning.';
+        sec.question = m ? m[1] : sec.question;
+      }
+      sec.isTurn = !sec.choices.length;
+      return sec;
+    });
+    const cases = parsed.filter(s => !s.isTurn);
+    cases.forEach((s, i) => { s.id = slug(s.jump || s.heading); if (!s.label) s.label = 'Case ' + (i + 1); });
+    if (cases.length > 1) {
+      out.push(`<p style="padding: 10px 0; border-top: 1px solid #bacdc9; border-bottom: 1px solid #bacdc9;"><strong>Jump to a case</strong> &nbsp; ${cases.map(s => `<a style="${LRI.link}" href="#${s.id}">${inline(s.jump || s.heading)}</a>`).join(' &nbsp;&middot;&nbsp; ')}</p>`);
+    }
+    const dropdown = (style, head, blocks, tight) => {
+      let body = linkify(renderBody(blocks, '        ', {}));
+      if (tight) body = body.replace(/<p>/g, '<p style="margin: 4px 0;">');
+      return [
+        `    <details style="${style}">`,
+        `        <summary style="${LRI.summary}">${inline(head)}</summary>`,
+        `        <div style="${LRI.inner}">`,
+        ...(body ? [body.replace(/^ {8}/gm, '            ')] : []),
+        '        </div>',
+        '    </details>'
+      ].join('\n');
+    };
+    const paras = blocks => { const b = linkify(renderBody(blocks, '    ', {})); return b ? [b] : []; };
+    parsed.forEach(s => {
+      const lines = [];
+      if (s.isTurn) {
+        lines.push(`<section style="${LRI.turnSection}">`);
+        if (s.label) lines.push(`    <p style="${LRI.label}">${inline(s.label)}</p>`);
+      } else {
+        lines.push(`<section id="${s.id}" style="${LRI.caseSection}">`);
+        lines.push(`    <p style="${LRI.label}">${inline(s.label)}</p>`);
+      }
+      lines.push(`    <h2 style="${LRI.h2}">${inline(s.heading)}</h2>`);
+      lines.push(...paras(s.scenario));
+      if (s.claim) {
+        lines.push(`    <div style="${LRI.claim}">`);
+        lines.push(`        <p style="font-size: 0.82em; margin: 0 0 8px;">${inline(s.claimLabel || 'AI claim to check')}</p>`);
+        lines.push(`        <p style="font-family: Georgia,serif; font-size: 1.24em; line-height: 1.45; margin: 0;">${linkify(inline(s.claim))}</p>`);
+        lines.push('    </div>');
+      }
+      s.evidence.forEach(g => lines.push(dropdown(s.isTurn ? LRI.choice : LRI.evidence, g.heading, g.blocks, false)));
+      lines.push(...paras(s.lead));
+      if (s.question) {
+        lines.push(`    <h3 style="font-size: 1.15em; margin: 22px 0 6px;">${inline(s.question)}</h3>`);
+        lines.push(`    <p style="margin: 0 0 12px;">${linkify(inline(s.hint))}</p>`);
+      }
+      s.choices.forEach(g => {
+        if (g.heading) lines.push(dropdown(LRI.choice, g.heading, g.blocks, true));
+        else lines.push(...paras(g.blocks));
+      });
+      s.source.forEach(t => lines.push(`    <p style="font-size: 0.9em;">${linkify(inline(t))}</p>`));
+      lines.push('</section>');
+      out.push(lines.join('\n'));
+    });
+    if (closing) out.push(`<p style="font-size: 0.9em; margin: 24px 0;">${linkify(inline(closing))}</p>`);
+    return out.join('\n') + '\n';
+  }
+
   function convert(text, styleKey) {
     const cfg = STYLES[styleKey];
     const raw = tokenize(text);
+    if (cfg.family === 'interactive') return interactiveConvert(raw);
     const input = styleKey === 'assignment' ? assignmentInput(raw) : cfg.family === 'discussion' ? discussionInput(raw) : {tokens: raw};
     const tokens = classify(input.tokens, cfg).map(t => t.type === 'assignmentBody' ? {...t, type: 'p'} : t);
     const titleTok = tokens.find(t => t.type === 'title');
@@ -2479,7 +2732,7 @@ This discussion is worth 20 points: 12 for your initial post and 4 for each repl
     $('applyStyle').classList.toggle('pending', pending);
   }
   styleSel.addEventListener('change', () => {
-    $('viewTemplate').href = '../templates.html#' + STYLES[styleSel.value].anchor;
+    $('viewTemplate').href = templateHref(styleSel.value);
     markStylePending();
     if (styleSel.value !== appliedStyle) say('Select Apply to use the ' + styleSel.options[styleSel.selectedIndex].text + ' style.');
   });
@@ -2633,7 +2886,7 @@ This discussion is worth 20 points: 12 for your initial post and 4 for each repl
   if (STYLES[hashStyle]) styleSel.value = hashStyle;
   else if (savedStyle && STYLES[savedStyle]) styleSel.value = savedStyle;
   appliedStyle = styleSel.value;
-  $('viewTemplate').href = '../templates.html#' + STYLES[styleSel.value].anchor;
+  $('viewTemplate').href = templateHref(styleSel.value);
   src.value = saved || EXAMPLES[STYLES[styleSel.value].family];
   try { localStorage.setItem('t2tp-probe', '1'); localStorage.removeItem('t2tp-probe'); } catch (e) { $('savedNote').textContent = 'Drafts are not saved in this browser'; }
   run();
