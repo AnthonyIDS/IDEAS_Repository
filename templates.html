@@ -1,14 +1,39 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Preview seven Canvas templates, try an interactive lesson, and turn an editable Word draft into a Canvas page."><title>Canvas Templates | SPC IDEAS</title><link rel="stylesheet" href="template-assets/gallery.css"></head><body><a class="skip" href="#catalog">Skip to templates</a>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Preview seven Canvas templates, try an interactive lesson, and turn an editable Word draft into a Canvas page."><title>Canvas Templates | SPC IDEAS</title><link rel="stylesheet" href="template-assets/gallery.css"><style>
+.module-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.module-options a {
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.module-options span {display: block; font-weight: 400; font-size: .92rem; line-height: 1.35}
+.module-options a:hover {border-color: var(--teal)}
+.module-options a[aria-current] {background: var(--teal); border-color: var(--teal); color: white}
+#module-overview .heading {font-size: clamp(1.85rem, 3vw, 2.55rem); text-wrap: balance}
+#module-overview [role=status]:empty {margin: 0}
+@media (max-width: 560px) {
+  .module-options a {padding: 10px}
+  .module-options span {font-size: .85rem}
+  #module-overview .actions > * {width: 100%}
+}
+</style></head><body><a class="skip" href="#catalog">Skip to templates</a>
 <header class="mast"><div class="wrap mast-inner"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">i</span> SPC IDEAS</a><nav class="site-links" aria-label="Resource library"><a href="resources-overview.html">Resources overview</a><a href="html-code.html">HTML snippets</a></nav></div></header>
 <main class="wrap"><header class="hero"><div class="hero-copy"><h1>Canvas <em>templates</em></h1><p>Try a lesson as a student. Then draft your own in Word and turn it into an editable Canvas page.</p><a class="hero-action" href="#learning-resource-interactive">Try the interactive template <span aria-hidden="true">↓</span></a></div><figure class="specimen"><img src="https://cdn.eso.org/images/screen/26a_big-vlt.jpg" width="1024" height="961" alt="A small red exoplanet appears beside a bright blue-white brown dwarf."><figcaption>Evidence from the telescope case · <a href="https://www.eso.org/public/images/26a_big-vlt/">Image by ESO</a></figcaption></figure></header>
 <div id="catalog" class="layout" tabindex="-1"><nav aria-label="Choose a template" class="rail"><h2>Template collection</h2><a href="#learning-resource-interactive">Interactive Learning</a>
-<a href="#module-overview">Module Overview and To Do List</a>
+<a href="#module-overview">Module 1 Overview and To Do List</a>
 <a href="#learning-resources">Learning Resources</a>
 <a href="#learning-resources-2">Learning Resources Template 2</a>
 <a href="#assignment">Assignment</a>
 <a href="#assignment-2">Assignment 2</a>
-<a href="#discussion">Discussion</a></nav><div class="mobile-choose"><label for="template-picker">Choose a template</label><select id="template-picker"><option value="learning-resource-interactive">Interactive Learning</option><option value="module-overview">Module Overview and To Do List</option><option value="learning-resources">Learning Resources</option><option value="learning-resources-2">Learning Resources Template 2</option><option value="assignment">Assignment</option><option value="assignment-2">Assignment 2</option><option value="discussion">Discussion</option></select></div><div class="content"><section id="learning-resource-interactive" aria-labelledby="interactive-title"><h2 class="heading" id="interactive-title">Interactive Learning</h2><p class="description">Build a lesson around a decision. Students inspect evidence, choose an answer, and open feedback that explains the reasoning.</p><div class="workflow"><div class="actions"><a class="action" download href="template-assets/word/learning-resource-interactive.docx">Download Word template <span aria-hidden="true">↓</span></a><a class="action secondary" href="prototype/">Open Text to Template <span aria-hidden="true">↗</span></a></div><p>Fill in the Word prompts, then paste the lesson body as plain text into <strong>Original content</strong>. Choose <strong>Learning Resource Interactive</strong> and select <strong>Apply style</strong>. The Prototype builds the evidence panels and answer feedback for you. <a download href="template-assets/word/interactive-worked-example.docx">Download a completed Word example</a>.</p></div>
+<a href="#discussion">Discussion</a></nav><div class="mobile-choose"><label for="template-picker">Choose a template</label><select id="template-picker"><option value="learning-resource-interactive">Interactive Learning</option><option value="module-overview">Module 1 Overview and To Do List</option><option value="learning-resources">Learning Resources</option><option value="learning-resources-2">Learning Resources Template 2</option><option value="assignment">Assignment</option><option value="assignment-2">Assignment 2</option><option value="discussion">Discussion</option></select></div><div class="content"><section id="learning-resource-interactive" aria-labelledby="interactive-title"><h2 class="heading" id="interactive-title">Interactive Learning</h2><p class="description">Build a lesson around a decision. Students inspect evidence, choose an answer, and open feedback that explains the reasoning.</p><div class="workflow"><div class="actions"><a class="action" download href="template-assets/word/learning-resource-interactive.docx">Download Word template <span aria-hidden="true">↓</span></a><a class="action secondary" href="prototype/">Open Text to Template <span aria-hidden="true">↗</span></a></div><p>Fill in the Word prompts, then paste the lesson body as plain text into <strong>Original content</strong>. Choose <strong>Learning Resource Interactive</strong> and select <strong>Apply style</strong>. The Prototype builds the evidence panels and answer feedback for you. <a download href="template-assets/word/interactive-worked-example.docx">Download a completed Word example</a>.</p></div>
 <div class="sample"><div class="bar"><h3>Try a case as a student</h3><span>From “How do you know AI is wrong?”</span></div><div class="sample-body"><h3>Who took the first picture?</h3><p>You’re editing a museum caption. In a 2023 demo, Google Bard credited the James Webb Space Telescope with an astronomical first. Which part of its claim can you print?</p><div class="demo-claim"><strong>Bard’s claim, paraphrased</strong><p>The James Webb Space Telescope took the first pictures of a planet outside our solar system.</p></div><details style="margin:8px 0;border:1px solid #85b4aa;border-radius:8px;background-color:#ecf6f2;color:#153b40">
 <summary style="cursor:pointer;padding:12px 15px;font-weight:bold">Compare the two image records</summary><div style="padding:0 15px 13px"><p><strong>2004 · European Southern Observatory</strong><br>The Very Large Telescope captured an image of the planet 2M1207b. Follow-up observations confirmed the planet’s identity in 2005. <a href="https://www.eso.org/public/images/26a_big-vlt/" style="color:#075868;text-decoration:underline">Inspect ESO’s image record</a>.</p><p><strong>2022 · NASA Webb mission team</strong><br>NASA announced Webb’s own first direct image of an exoplanet, HIP 65426 b. The headline uses the word “its.” <a href="https://science.nasa.gov/blogs/webb/2022/09/01/nasas-webb-takes-its-first-ever-direct-image-of-distant-world/" style="color:#075868;text-decoration:underline">Read NASA’s mission update</a>.</p></div></details>
 <h4 style="font-size:1.15em;margin:22px 0 6px">Which caption would you approve?</h4>
@@ -19,16 +44,85 @@
 <summary style="cursor:pointer;padding:12px 15px;font-weight:bold">Webb discovered HIP 65426 b in 2022.</summary><div style="padding:0 15px 13px"><p style="margin:4px 0">The NASA announcement describes an image. It does not claim that Webb discovered the planet. A discovery date would need its own evidence.</p></div></details>
 <p style="font-size:0.9em"><a href="https://www.opb.org/article/2023/02/09/google-s-ai-new-chatbot-made-a-100-billion-mistake-in-a-demo-ad/" style="color:#075868;text-decoration:underline">Reporting on the original Bard demo (NPR)</a></p>
 <a href="evaluate-ai-output/">Explore the full three-case lesson →</a></div></div>
-<div class="panel"><div class="code-head"><h3>Canvas HTML for the full lesson</h3><a href="evaluate-ai-output/canvas-lesson.txt" download>Download HTML (.txt)</a></div></div></section><section id="module-overview" hidden aria-labelledby="template-title"><h2 class="heading" id="template-title">Module Overview and To Do List</h2><p class="description">Orient students to the topic, frame the learning, and provide a clear sequence of activities.</p>
-<div class="workflow"><div class="actions"><a class="action" download href="template-assets/word/module-overview.docx">Download Word template <span aria-hidden="true">↓</span></a><a class="action secondary" href="prototype/">Open Text to Template <span aria-hidden="true">↗</span></a></div><p>Fill in the Word prompts, then paste the lesson body as plain text into <strong>Original content</strong>. Choose <strong>Module Overview and To Do List</strong> and select <strong>Apply style</strong>.</p></div><details class="instructions"><summary>Make this template your own</summary><ol><li>Copy the HTML and paste it into your Canvas page’s HTML editor.</li><li>Replace every bracketed prompt with student-facing content.</li><li>Use the hook to spark interest, the overview to orient students, and essential questions to guide inquiry. Organize the checklist in the actual learning sequence; add or remove activities to fit your module.</li><li>Link exact course-item titles and map each activity to the objectives it actually supports. Define LO as Learning Objective on first use. Include due dates or link to the course schedule; check links and consistency with activity instructions before publishing.</li></ol></details>
-<div class="panel"><div class="bar"><h3>Template preview</h3><span>Instructional guidance included</span></div><div class="preview"><h2 style="color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 6px; margin-top: 0;"><strong>[Module Number: Concise, Student-Friendly Title]</strong></h2>
-<p>[Create a brief hook that makes students want to learn more. In 2–3 sentences, place them in a realistic situation, introduce a compelling dilemma, describe an unexpected outcome, or challenge a familiar assumption. Make the stakes concrete by connecting the situation to their lives, goals, or future work. Leave a tension or possibility for the module to explore; save the guiding questions for Essential Questions below.]</p>
+<div class="panel"><div class="code-head"><h3>Canvas HTML for the full lesson</h3><a href="evaluate-ai-output/canvas-lesson.txt" download>Download HTML (.txt)</a></div></div></section><section id="module-overview" hidden aria-label="Module 1 overview templates">
+  <nav class="module-options" aria-label="Module 1 layout">
+    <a href="#module-overview" aria-current="true">Option 1 <span>Introduction and checklist</span></a>
+    <a href="#module-overview-2">Option 2 <span>Overview and essential questions</span></a>
+  </nav>
+<article id="module-option-1" aria-labelledby="module-title-1">
+  <h2 class="heading" id="module-title-1">Module 1 Overview and To Do List Option 1</h2>
+  <p class="description">Introduce the topic and guide students through five activities in module order.</p>
+  <div class="workflow">
+    <div class="actions">
+      <a class="action" download href="template-assets/word/module-1-overview-option-1.docx">Download Option 1 Word template <span aria-hidden="true">↓</span></a>
+      <a class="action secondary" href="prototype/#assignment">Open Text to Template <span aria-hidden="true">↗</span></a>
+      <button type="button" data-copy-module="1">Copy Option 1 HTML</button>
+    </div>
+    <p>Fill in the Word draft and paste its body as plain text into <strong>Original content</strong>. The Prototype’s <strong>Assignment</strong> style gives you the simple introduction and checklist. Select <strong>Apply style</strong>.</p>
+    <p id="module-status-1" role="status"></p>
+  </div>
+  <div class="panel">
+    <div class="bar"><h3>Template preview</h3><span>Option 1</span></div>
+    <div class="preview"><h2 style="color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 6px;"><strong>Introduction to [add what the module is about]</strong></h2>
+<p>[<span style="background-color: #fbeeb8; color: #c71f23;"><strong>NOTE FOR FACULTY</strong><strong>: Use this space to introduce the major topics, concepts, essential questions, or themes for this module. Consider covering some main ideas that students should pay special attention to, talk about any major projects coming up, etc. Delete these highlighted instructions.</strong></span>]</p>
+<p>Be sure to remove the <span>faculty developer</span> note above and type your information here...</p>
+<hr style="border: 1px solid #00406e;" />
+<h3 style="color: #00406e;"><strong>To Do List</strong></h3>
+<p>[<span style="color: #c71f23; background-color: #fbeeb8;"><strong>NOTE FOR FACULTY</strong><strong>: </strong><strong>Help keep students on track by providing a To Do list in this space. Follow the organization of the Module (top to bottom) to keep the learning path clear and concise. Please see the sample below. Be sure to remove this faculty developer note and type your information below. Delete these highlighted instructions.</strong></span>]</p>
+<p>In order to successfully complete this module, please do the following:</p>
+<ol>
+    <li><strong>Review</strong>: Module 1 Lesson [Learning Objectives: 1a, 2b]</li>
+    <li><strong>Post and Reply</strong>: Module 1 Discussion [LO: 1c, 1d]</li>
+    <li><strong>Submit:</strong> Module 1 Assignment [LO: 2b, 2c]</li>
+    <li><strong>Take</strong>: Module 1 Quiz [LO: 1a]</li>
+    <li><strong>Review:</strong> Module 1 Wrap-Up and Looking Ahead</li>
+</ol>
+<hr style="border: 8px solid #00406e;" />
+<p>&nbsp;</p></div>
+    <details id="module-source-1">
+      <summary>View and select Option 1 HTML</summary>
+      <textarea id="module-code-1" aria-label="Option 1 Canvas HTML" readonly spellcheck="false">&lt;h2 style="color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 6px;"&gt;&lt;strong&gt;Introduction to [add what the module is about]&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;[&lt;span style="background-color: #fbeeb8; color: #c71f23;"&gt;&lt;strong&gt;NOTE FOR FACULTY&lt;/strong&gt;&lt;strong&gt;: Use this space to introduce the major topics, concepts, essential questions, or themes for this module. Consider covering some main ideas that students should pay special attention to, talk about any major projects coming up, etc. Delete these highlighted instructions.&lt;/strong&gt;&lt;/span&gt;]&lt;/p&gt;
+&lt;p&gt;Be sure to remove the &lt;span&gt;faculty developer&lt;/span&gt; note above and type your information here...&lt;/p&gt;
+&lt;hr style="border: 1px solid #00406e;" /&gt;
+&lt;h3 style="color: #00406e;"&gt;&lt;strong&gt;To Do List&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;[&lt;span style="color: #c71f23; background-color: #fbeeb8;"&gt;&lt;strong&gt;NOTE FOR FACULTY&lt;/strong&gt;&lt;strong&gt;: &lt;/strong&gt;&lt;strong&gt;Help keep students on track by providing a To Do list in this space. Follow the organization of the Module (top to bottom) to keep the learning path clear and concise. Please see the sample below. Be sure to remove this faculty developer note and type your information below. Delete these highlighted instructions.&lt;/strong&gt;&lt;/span&gt;]&lt;/p&gt;
+&lt;p&gt;In order to successfully complete this module, please do the following:&lt;/p&gt;
+&lt;ol&gt;
+    &lt;li&gt;&lt;strong&gt;Review&lt;/strong&gt;: Module 1 Lesson [Learning Objectives: 1a, 2b]&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Post and Reply&lt;/strong&gt;: Module 1 Discussion [LO: 1c, 1d]&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Submit:&lt;/strong&gt; Module 1 Assignment [LO: 2b, 2c]&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Take&lt;/strong&gt;: Module 1 Quiz [LO: 1a]&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Review:&lt;/strong&gt; Module 1 Wrap-Up and Looking Ahead&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr style="border: 8px solid #00406e;" /&gt;
+&lt;p&gt;&amp;nbsp;&lt;/p&gt;</textarea>
+    </details>
+  </div>
+  <p class="note">Remove both highlighted faculty notes and replace the introduction. Update the sample tasks and objective numbers before publishing.</p>
+</article>
+<article id="module-option-2" aria-labelledby="module-title-2" hidden>
+  <h2 class="heading" id="module-title-2">Module 1 Overview and To Do List Option 2</h2>
+  <p class="description">Open with a real-world situation, introduce the module in a shaded box, and give students two essential questions to revisit.</p>
+  <div class="workflow">
+    <div class="actions">
+      <a class="action" download href="template-assets/word/module-1-overview-option-2.docx">Download Option 2 Word template <span aria-hidden="true">↓</span></a>
+      <a class="action secondary" href="prototype/#module-overview">Open Text to Template <span aria-hidden="true">↗</span></a>
+      <button type="button" data-copy-module="2">Copy Option 2 HTML</button>
+    </div>
+    <p>Fill in the Word draft and paste its body as plain text into <strong>Original content</strong>. Use the <strong>Module Overview and To Do List</strong> style for the shaded overview and essential questions. Select <strong>Apply style</strong>.</p>
+    <p id="module-status-2" role="status"></p>
+  </div>
+  <div class="panel">
+    <div class="bar"><h3>Template preview</h3><span>Option 2</span></div>
+    <div class="preview"><h2 style="color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 6px; margin-top: 0;"><strong>[Module Number: Concise, Student-Friendly Title]</strong></h2>
+<p>[Create a brief hook that makes students want to learn more. In 2&ndash;3 sentences, place them in a realistic situation, introduce a compelling dilemma, describe an unexpected outcome, or challenge a familiar assumption. Make the stakes concrete by connecting the situation to their lives, goals, or future work. Leave a tension or possibility for the module to explore; save the guiding questions for Essential Questions below.]</p>
 <div style="border-radius: 8px; padding: 18px 22px; margin: 22px 0; background-color: #f2f6fa; border-width: 1px 1px 1px 6px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e;">
     <h3 style="color: #00406e; margin-top: 0;"><strong>Module Overview <span aria-hidden="true">📘</span></strong></h3>
-    <p>[Orient students to the learning ahead. Name the module’s <strong>central concepts or skills</strong> and explain what students will be able to do with them by the end. Briefly connect this learning to prior knowledge or the larger course, then describe how students will move from exploring ideas to practicing and demonstrating their learning. Keep this overview concise; list individual tasks in the To Do List.]</p>
+    <p>[Orient students to the learning ahead. Name the module&rsquo;s <strong>central concepts or skills</strong> and explain what students will be able to do with them by the end. Briefly connect this learning to prior knowledge or the larger course, then describe how students will move from exploring ideas to practicing and demonstrating their learning. Keep this overview concise; list individual tasks in the To Do List.]</p>
     <h4 style="color: #00406e; margin-bottom: 6px;"><strong>Essential Questions</strong></h4>
     <ul>
-        <li style="margin-bottom: 8px;">[Write a broad, open-ended question that frames the module’s central idea and aligns with its learning objectives. Invite interpretation, explanation, or judgment supported by evidence; avoid questions answered by a definition or a single fact.]</li>
+        <li style="margin-bottom: 8px;">[Write a broad, open-ended question that frames the module&rsquo;s central idea and aligns with its learning objectives. Invite interpretation, explanation, or judgment supported by evidence; avoid questions answered by a definition or a single fact.]</li>
         <li>[Add a complementary question that asks students to transfer the central idea to a new situation, weigh competing perspectives, or examine its implications. Choose a question students can revisit and answer with greater depth as they learn.]</li>
     </ul>
 </div>
@@ -38,34 +132,41 @@
 <ol style="list-style-type: decimal;">
     <li style="margin-bottom: 8px;"><strong>Read:</strong> [Link to the required reading using its exact course title. Specify pages or sections and give students a concept, relationship, or problem to focus on as they read.] [Learning Objectives: insert aligned objective numbers]</li>
     <li style="margin-bottom: 8px;"><strong>Explore:</strong> [Link to the video, demonstration, or other resource. State what students should notice, compare, or record and how that preparation supports the next activity.] [LO: insert aligned objective numbers]</li>
-    <li style="margin-bottom: 8px;"><strong>Participate:</strong> [Link to the discussion or collaborative activity. Briefly state how students will use the module’s ideas and identify both the initial contribution and any peer follow-up. Keep detailed directions on the activity page.] [LO: insert aligned objective numbers]</li>
+    <li style="margin-bottom: 8px;"><strong>Participate:</strong> [Link to the discussion or collaborative activity. Briefly state how students will use the module&rsquo;s ideas and identify both the initial contribution and any peer follow-up. Keep detailed directions on the activity page.] [LO: insert aligned objective numbers]</li>
     <li style="margin-bottom: 8px;"><strong>Practice:</strong> [Link to a practice activity that rehearses the knowledge or skill students will demonstrate in the assessment. Indicate how they will receive feedback and whether they can retry or revise.] [LO: insert aligned objective numbers]</li>
-    <li><strong>Complete:</strong> [Link to the quiz, assignment, or project. Briefly identify the performance or product students will complete and direct them to the activity’s instructions and success criteria or rubric.] [LO: insert aligned objective numbers]</li>
+    <li><strong>Complete:</strong> [Link to the quiz, assignment, or project. Briefly identify the performance or product students will complete and direct them to the activity&rsquo;s instructions and success criteria or rubric.] [LO: insert aligned objective numbers]</li>
 </ol>
-<hr style="margin-top: 28px; border: 8px solid #00406e;" /></div></div>
-<div class="panel"><div class="code-head"><h3>Canvas HTML</h3><button type="button" id="copy">Copy HTML</button></div><p id="status" role="status" aria-live="polite">Copy the complete template, including its formatting.</p><details id="code-panel"><summary>View and select HTML code</summary><textarea id="code" aria-label="Module overview template HTML" readonly spellcheck="false">&lt;h2 style=&quot;color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 6px; margin-top: 0;&quot;&gt;&lt;strong&gt;[Module Number: Concise, Student-Friendly Title]&lt;/strong&gt;&lt;/h2&gt;
-&lt;p&gt;[Create a brief hook that makes students want to learn more. In 2–3 sentences, place them in a realistic situation, introduce a compelling dilemma, describe an unexpected outcome, or challenge a familiar assumption. Make the stakes concrete by connecting the situation to their lives, goals, or future work. Leave a tension or possibility for the module to explore; save the guiding questions for Essential Questions below.]&lt;/p&gt;
-&lt;div style=&quot;border-radius: 8px; padding: 18px 22px; margin: 22px 0; background-color: #f2f6fa; border-width: 1px 1px 1px 6px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e;&quot;&gt;
-    &lt;h3 style=&quot;color: #00406e; margin-top: 0;&quot;&gt;&lt;strong&gt;Module Overview &lt;span aria-hidden=&quot;true&quot;&gt;📘&lt;/span&gt;&lt;/strong&gt;&lt;/h3&gt;
-    &lt;p&gt;[Orient students to the learning ahead. Name the module’s &lt;strong&gt;central concepts or skills&lt;/strong&gt; and explain what students will be able to do with them by the end. Briefly connect this learning to prior knowledge or the larger course, then describe how students will move from exploring ideas to practicing and demonstrating their learning. Keep this overview concise; list individual tasks in the To Do List.]&lt;/p&gt;
-    &lt;h4 style=&quot;color: #00406e; margin-bottom: 6px;&quot;&gt;&lt;strong&gt;Essential Questions&lt;/strong&gt;&lt;/h4&gt;
+<hr style="margin-top: 28px; border: 8px solid #00406e;" /></div>
+    <details id="module-source-2">
+      <summary>View and select Option 2 HTML</summary>
+      <textarea id="module-code-2" aria-label="Option 2 Canvas HTML" readonly spellcheck="false">&lt;h2 style="color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 6px; margin-top: 0;"&gt;&lt;strong&gt;[Module Number: Concise, Student-Friendly Title]&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;[Create a brief hook that makes students want to learn more. In 2&amp;ndash;3 sentences, place them in a realistic situation, introduce a compelling dilemma, describe an unexpected outcome, or challenge a familiar assumption. Make the stakes concrete by connecting the situation to their lives, goals, or future work. Leave a tension or possibility for the module to explore; save the guiding questions for Essential Questions below.]&lt;/p&gt;
+&lt;div style="border-radius: 8px; padding: 18px 22px; margin: 22px 0; background-color: #f2f6fa; border-width: 1px 1px 1px 6px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e;"&gt;
+    &lt;h3 style="color: #00406e; margin-top: 0;"&gt;&lt;strong&gt;Module Overview &lt;span aria-hidden="true"&gt;📘&lt;/span&gt;&lt;/strong&gt;&lt;/h3&gt;
+    &lt;p&gt;[Orient students to the learning ahead. Name the module&amp;rsquo;s &lt;strong&gt;central concepts or skills&lt;/strong&gt; and explain what students will be able to do with them by the end. Briefly connect this learning to prior knowledge or the larger course, then describe how students will move from exploring ideas to practicing and demonstrating their learning. Keep this overview concise; list individual tasks in the To Do List.]&lt;/p&gt;
+    &lt;h4 style="color: #00406e; margin-bottom: 6px;"&gt;&lt;strong&gt;Essential Questions&lt;/strong&gt;&lt;/h4&gt;
     &lt;ul&gt;
-        &lt;li style=&quot;margin-bottom: 8px;&quot;&gt;[Write a broad, open-ended question that frames the module’s central idea and aligns with its learning objectives. Invite interpretation, explanation, or judgment supported by evidence; avoid questions answered by a definition or a single fact.]&lt;/li&gt;
+        &lt;li style="margin-bottom: 8px;"&gt;[Write a broad, open-ended question that frames the module&amp;rsquo;s central idea and aligns with its learning objectives. Invite interpretation, explanation, or judgment supported by evidence; avoid questions answered by a definition or a single fact.]&lt;/li&gt;
         &lt;li&gt;[Add a complementary question that asks students to transfer the central idea to a new situation, weigh competing perspectives, or examine its implications. Choose a question students can revisit and answer with greater depth as they learn.]&lt;/li&gt;
     &lt;/ul&gt;
 &lt;/div&gt;
 &lt;hr /&gt;
-&lt;h3 style=&quot;color: #00406e;&quot;&gt;&lt;strong&gt;To Do List &lt;span aria-hidden=&quot;true&quot;&gt;✅&lt;/span&gt;&lt;/strong&gt;&lt;/h3&gt;
+&lt;h3 style="color: #00406e;"&gt;&lt;strong&gt;To Do List &lt;span aria-hidden="true"&gt;✅&lt;/span&gt;&lt;/strong&gt;&lt;/h3&gt;
 &lt;p&gt;Use this checklist to organize your work. Complete the activities in the order listed.&lt;/p&gt;
-&lt;ol style=&quot;list-style-type: decimal;&quot;&gt;
-    &lt;li style=&quot;margin-bottom: 8px;&quot;&gt;&lt;strong&gt;Read:&lt;/strong&gt; [Link to the required reading using its exact course title. Specify pages or sections and give students a concept, relationship, or problem to focus on as they read.] [Learning Objectives: insert aligned objective numbers]&lt;/li&gt;
-    &lt;li style=&quot;margin-bottom: 8px;&quot;&gt;&lt;strong&gt;Explore:&lt;/strong&gt; [Link to the video, demonstration, or other resource. State what students should notice, compare, or record and how that preparation supports the next activity.] [LO: insert aligned objective numbers]&lt;/li&gt;
-    &lt;li style=&quot;margin-bottom: 8px;&quot;&gt;&lt;strong&gt;Participate:&lt;/strong&gt; [Link to the discussion or collaborative activity. Briefly state how students will use the module’s ideas and identify both the initial contribution and any peer follow-up. Keep detailed directions on the activity page.] [LO: insert aligned objective numbers]&lt;/li&gt;
-    &lt;li style=&quot;margin-bottom: 8px;&quot;&gt;&lt;strong&gt;Practice:&lt;/strong&gt; [Link to a practice activity that rehearses the knowledge or skill students will demonstrate in the assessment. Indicate how they will receive feedback and whether they can retry or revise.] [LO: insert aligned objective numbers]&lt;/li&gt;
-    &lt;li&gt;&lt;strong&gt;Complete:&lt;/strong&gt; [Link to the quiz, assignment, or project. Briefly identify the performance or product students will complete and direct them to the activity’s instructions and success criteria or rubric.] [LO: insert aligned objective numbers]&lt;/li&gt;
+&lt;ol style="list-style-type: decimal;"&gt;
+    &lt;li style="margin-bottom: 8px;"&gt;&lt;strong&gt;Read:&lt;/strong&gt; [Link to the required reading using its exact course title. Specify pages or sections and give students a concept, relationship, or problem to focus on as they read.] [Learning Objectives: insert aligned objective numbers]&lt;/li&gt;
+    &lt;li style="margin-bottom: 8px;"&gt;&lt;strong&gt;Explore:&lt;/strong&gt; [Link to the video, demonstration, or other resource. State what students should notice, compare, or record and how that preparation supports the next activity.] [LO: insert aligned objective numbers]&lt;/li&gt;
+    &lt;li style="margin-bottom: 8px;"&gt;&lt;strong&gt;Participate:&lt;/strong&gt; [Link to the discussion or collaborative activity. Briefly state how students will use the module&amp;rsquo;s ideas and identify both the initial contribution and any peer follow-up. Keep detailed directions on the activity page.] [LO: insert aligned objective numbers]&lt;/li&gt;
+    &lt;li style="margin-bottom: 8px;"&gt;&lt;strong&gt;Practice:&lt;/strong&gt; [Link to a practice activity that rehearses the knowledge or skill students will demonstrate in the assessment. Indicate how they will receive feedback and whether they can retry or revise.] [LO: insert aligned objective numbers]&lt;/li&gt;
+    &lt;li&gt;&lt;strong&gt;Complete:&lt;/strong&gt; [Link to the quiz, assignment, or project. Briefly identify the performance or product students will complete and direct them to the activity&amp;rsquo;s instructions and success criteria or rubric.] [LO: insert aligned objective numbers]&lt;/li&gt;
 &lt;/ol&gt;
-&lt;hr style=&quot;margin-top: 28px; border: 8px solid #00406e;&quot; /&gt;</textarea></details></div>
-<p class="note">The preview shows guidance for the instructor. Replace it before students see the page. The copied template uses inline styles and does not require scripts.</p></section><section id="learning-resources" aria-labelledby="resources-title" hidden>
+&lt;hr style="margin-top: 28px; border: 8px solid #00406e;" /&gt;</textarea>
+    </details>
+  </div>
+  <p class="note">Replace the bracketed prompts with your own hook, overview, questions, and tasks. Link each activity and check its learning objectives.</p>
+</article>
+</section>
+<section id="learning-resources" aria-labelledby="resources-title" hidden>
 <h2 class="heading" id="resources-title">Learning Resources</h2>
 <p class="description">Help students use readings, media, and tools to make sense of real situations and prepare for meaningful practice.</p>
 <div class="workflow"><div class="actions"><a class="action" download href="template-assets/word/learning-resources.docx">Download Word template <span aria-hidden="true">↓</span></a><a class="action secondary" href="prototype/">Open Text to Template <span aria-hidden="true">↗</span></a></div><p>Fill in the Word prompts, then paste the lesson body as plain text into <strong>Original content</strong>. Choose <strong>Learning Resources</strong> and select <strong>Apply style</strong>.</p></div><details class="instructions"><summary>Design for application</summary><ol>
@@ -694,7 +795,17 @@
 const templateIds = ['learning-resource-interactive', 'module-overview', 'learning-resources', 'learning-resources-2', 'assignment', 'assignment-2', 'discussion'];
 function showTemplate() {
   const requested = location.hash.slice(1);
-  const selected = templateIds.includes(requested) ? requested : 'learning-resource-interactive';
+  const secondOption = requested === 'module-overview-2';
+  const selected = secondOption ? 'module-overview' :
+    templateIds.includes(requested) ? requested : 'learning-resource-interactive';
+  if (selected === 'module-overview') {
+    document.getElementById('module-option-1').hidden = secondOption;
+    document.getElementById('module-option-2').hidden = !secondOption;
+    for (const option of document.querySelectorAll('.module-options a')) {
+      if (option.hash === location.hash) option.setAttribute('aria-current', 'true');
+      else option.removeAttribute('aria-current');
+    }
+  }
   document.getElementById('template-picker').value = selected;
   for (const id of templateIds) {
     document.getElementById(id).hidden = id !== selected;
@@ -702,12 +813,28 @@ function showTemplate() {
     if (id === selected) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
+  if (selected === 'module-overview') document.getElementById(selected).scrollIntoView();
 }
 document.getElementById('template-picker').addEventListener('change', event => { location.hash = event.target.value; });
 window.addEventListener('hashchange', showTemplate);
 showTemplate();
 
-document.getElementById('copy').addEventListener('click',async()=>{const code=document.getElementById('code');const status=document.getElementById('status');try{await navigator.clipboard.writeText(code.value);status.textContent='Copied! Paste the HTML into your Canvas page’s HTML editor.';}catch(e){document.getElementById('code-panel').open=true;code.focus();code.select();status.textContent='Automatic copying is unavailable. The HTML is selected; press Ctrl+C or Command+C to copy.';}});
+for (const button of document.querySelectorAll('[data-copy-module]')) {
+  button.addEventListener('click', async () => {
+    const option = button.dataset.copyModule;
+    const code = document.getElementById('module-code-' + option);
+    const status = document.getElementById('module-status-' + option);
+    try {
+      await navigator.clipboard.writeText(code.value);
+      status.textContent = 'Option ' + option + ' copied. Paste it into the HTML editor on your Canvas page.';
+    } catch {
+      document.getElementById('module-source-' + option).open = true;
+      code.focus();
+      code.select();
+      status.textContent = 'HTML selected. Press Ctrl+C or Command+C to copy.';
+    }
+  });
+}
 document.getElementById('copy-resources').addEventListener('click',async()=>{const code=document.getElementById('resources-code');const status=document.getElementById('resources-status');try{await navigator.clipboard.writeText(code.value);status.textContent='Copied! Paste the Learning Resources HTML into your Canvas page’s HTML editor.';}catch(e){document.getElementById('resources-code-panel').open=true;code.focus();code.select();status.textContent='Automatic copying is unavailable. The HTML is selected; press Ctrl+C or Command+C to copy.';}});
 document.getElementById('copy-assignment').addEventListener('click',async()=>{const code=document.getElementById('assignment-code');const status=document.getElementById('assignment-status');try{await navigator.clipboard.writeText(code.value);status.textContent='Copied! Paste the Assignment HTML into your Canvas assignment’s HTML editor.';}catch(e){document.getElementById('assignment-code-panel').open=true;code.focus();code.select();status.textContent='Automatic copying is unavailable. The HTML is selected; press Ctrl+C or Command+C to copy.';}});
 document.getElementById('copy-resources2').addEventListener('click',async()=>{const code=document.getElementById('resources2-code');const status=document.getElementById('resources2-status');try{await navigator.clipboard.writeText(code.value);status.textContent='Copied! Paste the template into your Canvas page’s HTML editor, then save and check Student View.';}catch(e){document.getElementById('resources2-code-panel').open=true;code.focus();code.select();status.textContent='Automatic copying is unavailable. The HTML is selected; press Ctrl+C or Command+C to copy.';}});
