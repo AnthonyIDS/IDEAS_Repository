@@ -17,12 +17,12 @@
 .module-options span {display: block; font-weight: 400; font-size: .92rem; line-height: 1.35}
 .module-options a:hover {border-color: var(--teal)}
 .module-options a[aria-current] {background: var(--teal); border-color: var(--teal); color: white}
-:is(#module-overview,#learning-resources) .heading {font-size: clamp(1.85rem, 3vw, 2.55rem); text-wrap: balance}
-:is(#module-overview,#learning-resources) [role=status]:empty {margin: 0}
+:is(#module-overview,#learning-resources,#assignment) .heading {font-size: clamp(1.85rem, 3vw, 2.55rem); text-wrap: balance}
+:is(#module-overview,#learning-resources,#assignment) [role=status]:empty {margin: 0}
 @media (max-width: 560px) {
   .module-options a {padding: 10px}
   .module-options span {font-size: .85rem}
-  :is(#module-overview,#learning-resources) .actions > * {width: 100%}
+  :is(#module-overview,#learning-resources,#assignment) .actions > * {width: 100%}
 }
 .resource-options {grid-template-columns:repeat(3,minmax(0,1fr))}
 .video-placeholder {display:flex; flex-direction:column; align-items:center; justify-content:center; width:min(100%,279px); aspect-ratio:16/9; color:white; background:#003865; border-radius:6px}
@@ -38,8 +38,7 @@
 <div id="catalog" class="layout" tabindex="-1"><nav aria-label="Choose a template" class="rail"><h2>Template collection</h2><a href="#module-overview">Module 1 Overview and To Do List</a>
 <a href="#learning-resources">Learning Resources</a>
 <a href="#assignment">Assignment</a>
-<a href="#assignment-2">Assignment 2</a>
-<a href="#discussion">Discussion</a></nav><div class="mobile-choose"><label for="template-picker">Choose a template</label><select id="template-picker"><option value="module-overview">Module 1 Overview and To Do List</option><option value="learning-resources">Learning Resources</option><option value="assignment">Assignment</option><option value="assignment-2">Assignment 2</option><option value="discussion">Discussion</option></select></div><div class="content"><section id="learning-resources" aria-label="Learning Resources templates">
+<a href="#discussion">Discussion</a></nav><div class="mobile-choose"><label for="template-picker">Choose a template</label><select id="template-picker"><option value="module-overview">Module 1 Overview and To Do List</option><option value="learning-resources">Learning Resources</option><option value="assignment">Assignment</option><option value="discussion">Discussion</option></select></div><div class="content"><section id="learning-resources" aria-label="Learning Resources templates">
   <nav class="module-options resource-options" aria-label="Learning Resources layout">
     <a href="#learning-resources">Option 1 <span>Lecture and readings</span></a>
     <a href="#learning-resources-2">Option 2 <span>Guided practice</span></a>
@@ -553,28 +552,98 @@
   <p class="note">Replace the bracketed prompts with your own hook, overview, questions, and tasks. Link each activity and check its learning objectives.</p>
 </article>
 </section>
-<section id="assignment" aria-labelledby="assignment-title" hidden>
-<h2 class="heading" id="assignment-title">Assignment</h2>
-<p class="description">Make the purpose, task, and criteria clear so students understand what to do, why it matters, and what successful work looks like.</p>
-<div class="workflow"><div class="actions"><a class="action" download href="template-assets/word/assignment.docx">Download Word template <span aria-hidden="true">↓</span></a><a class="action secondary" href="prototype/">Open Text to Template <span aria-hidden="true">↗</span></a></div><p>Fill in the Word prompts, then paste the lesson body as plain text into <strong>Original content</strong>. Choose <strong>Assignment</strong> and select <strong>Apply style</strong>.</p></div><details class="instructions"><summary>Design a clear, aligned assignment</summary><ol>
-<li>Start with the learning objectives and the evidence students need to produce. Choose a meaningful task that allows them to demonstrate that learning.</li>
-<li>Replace every bracketed prompt with student-facing content. Adapt the five suggested steps to your task; combine, reorder, or remove steps that do not apply.</li>
-<li>Use the overview for the scope, the directions for the process, and grading criteria for the qualities of successful work. Keep requirements consistent across all three.</li>
-<li>Add real resource links and a usable rubric or scoring guide. Check file access, submission settings, points, dates, and any tool or collaboration expectations before publishing.</li>
-</ol></details>
-<div class="panel"><div class="bar"><h3>Template preview</h3><span>Instructional guidance included</span></div><div class="preview"><h2 style="color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 6px;"><strong>[Assignment Title: Name the Task or Product]</strong></h2>
-<p style="margin-top: 16px; font-size: 18px;">[Introduce what students will create, investigate, solve, or demonstrate. In 2–3 student-facing sentences, identify a meaningful situation or audience and describe the outcome their work should accomplish. Give students a clear picture of the task before explaining the details.]</p>
+<section id="assignment" hidden aria-label="Assignment templates">
+  <nav class="module-options" aria-label="Assignment layout">
+    <a href="#assignment">Option 1 <span>Instructions and guidelines</span></a>
+    <a href="#assignment-2">Option 2 <span>Step-by-step project</span></a>
+  </nav>
+<article id="assignment-option-1" aria-labelledby="assignment-title-1">
+  <h2 class="heading" id="assignment-title-1">Assignment Option 1</h2>
+  <p class="description">Give students the task, its purpose, the guidelines, and the grading criteria in one concise layout.</p>
+  <div class="workflow">
+    <div class="actions">
+      <a class="action" download href="template-assets/word/assignment-option-1.docx">Download Option 1 Word template <span aria-hidden="true">↓</span></a>
+      <a class="action secondary" href="prototype/#assignment">Open Text to Template <span aria-hidden="true">↗</span></a>
+      <button type="button" data-copy-assignment="1">Copy Option 1 HTML</button>
+    </div>
+    <p>Fill in the Word template. Paste the body as plain text into <strong>Original content</strong>, choose <strong>Assignment</strong>, then select <strong>Apply style</strong>.</p>
+    <p>If you use the HTML directly, replace the highlighted faculty notes and sample directions with your own instructions.</p>
+    <p id="assignment-status-1" role="status"></p>
+  </div>
+  <div class="panel">
+    <div class="bar"><h3>Template preview</h3><span>Option 1</span></div>
+    <div class="preview"><h2 style="color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 4px;"><strong>Assignment</strong></h2>
+<p>[<strong><span style="color: #c71f23; background-color: #fbeeb8;">NOTE FOR FACULTY: Type your</span><span style="background-color: #fbeeb8;"> <a class="inline_disabled" style="background-color: #fbeeb8;" href="https://design.instructure.com/courses/221/pages/assignments" target="_blank" rel="noopener">Assignment</a> <span style="color: #c71f23;">instructions here. You can link to articles, websites, or embed images/videos as part of the instructions. </span></span></strong><span style="background-color: #fbeeb8; color: #c71f23;"><strong>As you craft your instructions for this assignment, please consider the following:&nbsp;</strong></span></p>
+<ul>
+    <li><span style="background-color: #fbeeb8; color: #c71f23;"><strong>The connection between the assignment and course learning outcomes is clear.</strong></span></li>
+    <li><span style="background-color: #fbeeb8; color: #c71f23;"><strong>Each step of the assignment is understandable and achievable by the student in the allotted time.</strong></span></li>
+    <li><span style="background-color: #fbeeb8; color: #c71f23;"><strong>The key concept(s) are explained prior to the assignment.</strong></span></li>
+    <li><span><span style="background-color: #fbeeb8; color: #c71f23;"><strong>Instructions are jargon-free.</strong></span>]</span></li>
+</ul>
+<p><span> Be sure to remove the faculty developer note above and type the instructions here...</span></p>
+<hr style="border: 1px solid #00406e;" />
+<h3><strong><span style="color: #003865;">Purpose</span></strong></h3>
+<p>[<strong><span style="color: #c71f23; background-color: #fbeeb8;">NOTE FOR FACULTY:&nbsp;Explain the value of completing this Assignment to your students' future learning and/or career goals.</span></strong>]</p>
+<p><span>Be sure to remove the faculty developer note above and type the purpose explanation here...</span></p>
+<hr style="border: 1px solid #00406e;" />
+<h3><span style="color: #003865;"><strong>Guidelines</strong></span></h3>
+<p>[<strong><span style="color: #c71f23; background-color: #fbeeb8;">NOTE FOR FACULTY:&nbsp;Use this space to provide specific guidelines for students to follow. Include details regarding your expectation for word count, formatting (e.g., MLA, APA), organization, etc.</span></strong>]</p>
+<p><span>Be sure to remove the faculty developer note above and type the guidelines here...</span></p>
+<hr style="border: 1px solid #00406e;" />
+<h3><strong><span style="color: #003865;">Grading Criteria</span></strong></h3>
+<p>[<span style="background-color: #fbeeb8;"><strong><span style="color: #c71f23;">NOTE FOR FACULTY: </span><span style="color: #c71f23;">Use t</span><span style="color: #c71f23;">his space to explain how a student's Assignment submission will be assessed. Consider creating and attaching a grading </span><a class="inline_disabled" style="background-color: #fbeeb8;" href="https://design.instructure.com/courses/221/pages/rubrics" target="_blank" rel="noopener">Rubric</a>.</strong></span>]</p>
+<p>Be sure to remove the <span>faculty developer</span> note above and type the grading criteria here...</p>
+<hr style="border: 8px solid #00406e;" /></div>
+    <details id="assignment-source-1">
+      <summary>View and select Option 1 HTML</summary>
+      <textarea id="assignment-code-1" aria-label="Assignment Option 1 Canvas HTML" readonly spellcheck="false">&lt;h2 style="color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 4px;"&gt;&lt;strong&gt;Assignment&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;[&lt;strong&gt;&lt;span style="color: #c71f23; background-color: #fbeeb8;"&gt;NOTE FOR FACULTY: Type your&lt;/span&gt;&lt;span style="background-color: #fbeeb8;"&gt; &lt;a class="inline_disabled" style="background-color: #fbeeb8;" href="https://design.instructure.com/courses/221/pages/assignments" target="_blank" rel="noopener"&gt;Assignment&lt;/a&gt; &lt;span style="color: #c71f23;"&gt;instructions here. You can link to articles, websites, or embed images/videos as part of the instructions. &lt;/span&gt;&lt;/span&gt;&lt;/strong&gt;&lt;span style="background-color: #fbeeb8; color: #c71f23;"&gt;&lt;strong&gt;As you craft your instructions for this assignment, please consider the following:&amp;nbsp;&lt;/strong&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;ul&gt;
+    &lt;li&gt;&lt;span style="background-color: #fbeeb8; color: #c71f23;"&gt;&lt;strong&gt;The connection between the assignment and course learning outcomes is clear.&lt;/strong&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span style="background-color: #fbeeb8; color: #c71f23;"&gt;&lt;strong&gt;Each step of the assignment is understandable and achievable by the student in the allotted time.&lt;/strong&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span style="background-color: #fbeeb8; color: #c71f23;"&gt;&lt;strong&gt;The key concept(s) are explained prior to the assignment.&lt;/strong&gt;&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;span&gt;&lt;span style="background-color: #fbeeb8; color: #c71f23;"&gt;&lt;strong&gt;Instructions are jargon-free.&lt;/strong&gt;&lt;/span&gt;]&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;span&gt; Be sure to remove the faculty developer note above and type the instructions here...&lt;/span&gt;&lt;/p&gt;
+&lt;hr style="border: 1px solid #00406e;" /&gt;
+&lt;h3&gt;&lt;strong&gt;&lt;span style="color: #003865;"&gt;Purpose&lt;/span&gt;&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;[&lt;strong&gt;&lt;span style="color: #c71f23; background-color: #fbeeb8;"&gt;NOTE FOR FACULTY:&amp;nbsp;Explain the value of completing this Assignment to your students' future learning and/or career goals.&lt;/span&gt;&lt;/strong&gt;]&lt;/p&gt;
+&lt;p&gt;&lt;span&gt;Be sure to remove the faculty developer note above and type the purpose explanation here...&lt;/span&gt;&lt;/p&gt;
+&lt;hr style="border: 1px solid #00406e;" /&gt;
+&lt;h3&gt;&lt;span style="color: #003865;"&gt;&lt;strong&gt;Guidelines&lt;/strong&gt;&lt;/span&gt;&lt;/h3&gt;
+&lt;p&gt;[&lt;strong&gt;&lt;span style="color: #c71f23; background-color: #fbeeb8;"&gt;NOTE FOR FACULTY:&amp;nbsp;Use this space to provide specific guidelines for students to follow. Include details regarding your expectation for word count, formatting (e.g., MLA, APA), organization, etc.&lt;/span&gt;&lt;/strong&gt;]&lt;/p&gt;
+&lt;p&gt;&lt;span&gt;Be sure to remove the faculty developer note above and type the guidelines here...&lt;/span&gt;&lt;/p&gt;
+&lt;hr style="border: 1px solid #00406e;" /&gt;
+&lt;h3&gt;&lt;strong&gt;&lt;span style="color: #003865;"&gt;Grading Criteria&lt;/span&gt;&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;[&lt;span style="background-color: #fbeeb8;"&gt;&lt;strong&gt;&lt;span style="color: #c71f23;"&gt;NOTE FOR FACULTY: &lt;/span&gt;&lt;span style="color: #c71f23;"&gt;Use t&lt;/span&gt;&lt;span style="color: #c71f23;"&gt;his space to explain how a student's Assignment submission will be assessed. Consider creating and attaching a grading &lt;/span&gt;&lt;a class="inline_disabled" style="background-color: #fbeeb8;" href="https://design.instructure.com/courses/221/pages/rubrics" target="_blank" rel="noopener"&gt;Rubric&lt;/a&gt;.&lt;/strong&gt;&lt;/span&gt;]&lt;/p&gt;
+&lt;p&gt;Be sure to remove the &lt;span&gt;faculty developer&lt;/span&gt; note above and type the grading criteria here...&lt;/p&gt;
+&lt;hr style="border: 8px solid #00406e;" /&gt;</textarea>
+    </details>
+  </div>
+</article>
+<article id="assignment-option-2" aria-labelledby="assignment-title-2" hidden>
+  <h2 class="heading" id="assignment-title-2">Assignment Option 2</h2>
+  <p class="description">Guide students through five steps, from planning to revision. Include your AI policy, submission instructions, and grading criteria.</p>
+  <div class="workflow">
+    <div class="actions">
+      <a class="action" download href="template-assets/word/assignment-option-2.docx">Download Option 2 Word template <span aria-hidden="true">↓</span></a>
+      <a class="action secondary" href="prototype/#assignment-2">Open Text to Template <span aria-hidden="true">↗</span></a>
+      <button type="button" data-copy-assignment="2">Copy Option 2 HTML</button>
+    </div>
+    <p>Fill in the Word template. Paste the body as plain text into <strong>Original content</strong>, choose <strong>Assignment 2</strong>, then select <strong>Apply style</strong>.</p>
+    <p>Before publishing, fill in the AI Policy section and check that the deadline, file types, and points match your Canvas settings.</p>
+    <p id="assignment-status-2" role="status"></p>
+  </div>
+  <div class="panel">
+    <div class="bar"><h3>Template preview</h3><span>Option 2</span></div>
+    <div class="preview"><h2 style="color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 6px;"><strong>[Assignment Title: Name the Task or Product]</strong></h2>
+<p style="margin-top: 16px; font-size: 18px;">[Introduce what students will create, investigate, solve, or demonstrate. In 2&ndash;3 student-facing sentences, identify a meaningful situation or audience and describe the outcome their work should accomplish. Give students a clear picture of the task before explaining the details.]</p>
 <hr style="border: 1px solid #00406e;" />
 <h3 style="color: #00406e;"><strong>Purpose</strong></h3>
-<p>[Explain why this assignment matters: identify the knowledge and skills students will develop and where they could use them in future coursework, work, or everyday life. Connect the task to the module’s learning rather than simply restating what students must submit.]</p>
-<p><strong>Aligned Learning Objectives:</strong></p>
-<ul>
-    <li>[Insert the number and exact wording of a relevant approved course or module objective. Include only objectives that this assignment gives students an opportunity to demonstrate and that its grading criteria actually assess.]</li>
-    <li>[Add another aligned objective if needed; remove this item if it does not apply. Preserve any official numbering and sub-objective wording.]</li>
-</ul>
+<p>[Explain why this assignment matters: identify the knowledge and skills students will develop and where they could use them in future coursework, work, or everyday life. Connect the task to the module&rsquo;s learning rather than simply restating what students must submit.]</p>
 <hr style="border: 1px solid #00406e;" />
 <h3 style="color: #00406e;"><strong>Assignment Overview</strong></h3>
-<p>[Summarize the task’s scope and context. Link to the required preparation, examples, or resources using descriptive titles. Identify any scenario, audience, provided materials, or constraints that students need before they begin.]</p>
+<p>[Summarize the task&rsquo;s scope and context. Link to the required preparation, examples, or resources using descriptive titles. Identify any scenario, audience, provided materials, or constraints that students need before they begin.]</p>
 <ul>
     <li><strong>Final product:</strong> [Name the deliverable and whether students work individually or in a group. For group work, clarify shared and individual responsibilities.]</li>
     <li><strong>Required content:</strong> [List the essential components, scope, and any meaningful length or quantity requirements. Make these consistent with the directions and rubric.]</li>
@@ -609,46 +678,42 @@
     <li>[Check that sources and any permitted assistance are acknowledged as directed.]</li>
     <li>[Check that the intended audience can read, view, hear, or otherwise access the complete submission.]</li>
 </ul>
+<h4><strong>AI Policy</strong></h4>
+<p>&nbsp;</p>
 <hr style="border: 1px solid #00406e;" />
 <h3 style="color: #00406e;"><strong>Submission Instructions</strong></h3>
-<p>[State exactly where and how students should submit their work. Identify accepted file types or response format, the number of files, and any necessary naming or sharing-permission requirements. Ensure these instructions match the Canvas assignment settings. Provide the due date and time with time zone, or clearly direct students to the assignment’s displayed due date.]</p>
+<p>[State exactly where and how students should submit their work. Identify accepted file types or response format, the number of files, and any necessary naming or sharing-permission requirements. Ensure these instructions match the Canvas assignment settings. Provide the due date and time with time zone, or clearly direct students to the assignment&rsquo;s displayed due date.]</p>
 <p>[Explain how students can confirm a successful submission and verify that the submitted file or link opens correctly. State any applicable resubmission expectations and where students can get help if they encounter a problem.]</p>
-<div style="background: #e8f0f7; border-left: 6px solid #00406e; padding: 20px; border-radius: 12px; margin-top: 22px;">
-    <p style="margin-top: 0;"><strong>Remember:</strong></p>
-    <p style="margin-bottom: 0;">[Reinforce the most important quality of successful work in one encouraging sentence. Point back to the purpose or a key criterion, such as making reasoning visible or using evidence accurately. Avoid vague reminders such as “add detail,” and do not introduce a new requirement.]</p>
-</div>
+<p><strong>Remember:</strong> [Reinforce the most important quality of successful work in one encouraging sentence. Point back to the purpose or a key criterion, such as making reasoning visible or using evidence accurately. Avoid vague reminders such as &ldquo;add detail,&rdquo; and do not introduce a new requirement.]</p>
 <hr style="border: 1px solid #00406e;" />
 <h3 style="color: #00406e;"><strong>Grading Criteria</strong></h3>
 <p>[Explain how the work will be evaluated and tell students exactly where to find the rubric or scoring guide. Name the major criteria and their points or weights as appropriate. Describe observable qualities of successful work, align them with the stated objectives, and ensure the total matches the assignment settings. Attach the promised rubric or provide the criteria here before publishing.]</p>
 <p>[Tell students where they will receive feedback and when they can expect it. If revision is part of the assignment, explain how they should use that feedback.]</p>
-<hr style="border: 8px solid #00406e;" /></div></div>
-<div class="panel"><div class="code-head"><h3>Canvas HTML</h3><button type="button" id="copy-assignment">Copy Assignment HTML</button></div><p id="assignment-status" role="status" aria-live="polite">Copy the complete Assignment template, including its formatting.</p><details id="assignment-code-panel"><summary>View and select Assignment HTML code</summary><textarea id="assignment-code" aria-label="Assignment template HTML" readonly spellcheck="false">&lt;h2 style=&quot;color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 6px;&quot;&gt;&lt;strong&gt;[Assignment Title: Name the Task or Product]&lt;/strong&gt;&lt;/h2&gt;
-&lt;p style=&quot;margin-top: 16px; font-size: 18px;&quot;&gt;[Introduce what students will create, investigate, solve, or demonstrate. In 2–3 student-facing sentences, identify a meaningful situation or audience and describe the outcome their work should accomplish. Give students a clear picture of the task before explaining the details.]&lt;/p&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h3 style=&quot;color: #00406e;&quot;&gt;&lt;strong&gt;Purpose&lt;/strong&gt;&lt;/h3&gt;
-&lt;p&gt;[Explain why this assignment matters: identify the knowledge and skills students will develop and where they could use them in future coursework, work, or everyday life. Connect the task to the module’s learning rather than simply restating what students must submit.]&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Aligned Learning Objectives:&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-    &lt;li&gt;[Insert the number and exact wording of a relevant approved course or module objective. Include only objectives that this assignment gives students an opportunity to demonstrate and that its grading criteria actually assess.]&lt;/li&gt;
-    &lt;li&gt;[Add another aligned objective if needed; remove this item if it does not apply. Preserve any official numbering and sub-objective wording.]&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h3 style=&quot;color: #00406e;&quot;&gt;&lt;strong&gt;Assignment Overview&lt;/strong&gt;&lt;/h3&gt;
-&lt;p&gt;[Summarize the task’s scope and context. Link to the required preparation, examples, or resources using descriptive titles. Identify any scenario, audience, provided materials, or constraints that students need before they begin.]&lt;/p&gt;
+<hr style="border: 8px solid #00406e;" /></div>
+    <details id="assignment-source-2">
+      <summary>View and select Option 2 HTML</summary>
+      <textarea id="assignment-code-2" aria-label="Assignment Option 2 Canvas HTML" readonly spellcheck="false">&lt;h2 style="color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 6px;"&gt;&lt;strong&gt;[Assignment Title: Name the Task or Product]&lt;/strong&gt;&lt;/h2&gt;
+&lt;p style="margin-top: 16px; font-size: 18px;"&gt;[Introduce what students will create, investigate, solve, or demonstrate. In 2&amp;ndash;3 student-facing sentences, identify a meaningful situation or audience and describe the outcome their work should accomplish. Give students a clear picture of the task before explaining the details.]&lt;/p&gt;
+&lt;hr style="border: 1px solid #00406e;" /&gt;
+&lt;h3 style="color: #00406e;"&gt;&lt;strong&gt;Purpose&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;[Explain why this assignment matters: identify the knowledge and skills students will develop and where they could use them in future coursework, work, or everyday life. Connect the task to the module&amp;rsquo;s learning rather than simply restating what students must submit.]&lt;/p&gt;
+&lt;hr style="border: 1px solid #00406e;" /&gt;
+&lt;h3 style="color: #00406e;"&gt;&lt;strong&gt;Assignment Overview&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;[Summarize the task&amp;rsquo;s scope and context. Link to the required preparation, examples, or resources using descriptive titles. Identify any scenario, audience, provided materials, or constraints that students need before they begin.]&lt;/p&gt;
 &lt;ul&gt;
     &lt;li&gt;&lt;strong&gt;Final product:&lt;/strong&gt; [Name the deliverable and whether students work individually or in a group. For group work, clarify shared and individual responsibilities.]&lt;/li&gt;
     &lt;li&gt;&lt;strong&gt;Required content:&lt;/strong&gt; [List the essential components, scope, and any meaningful length or quantity requirements. Make these consistent with the directions and rubric.]&lt;/li&gt;
     &lt;li&gt;&lt;strong&gt;Evidence and reasoning:&lt;/strong&gt; [Explain what students must support, demonstrate, or justify and what evidence is appropriate. Specify source or citation expectations when relevant.]&lt;/li&gt;
 &lt;/ul&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h3 style=&quot;color: #00406e;&quot;&gt;&lt;strong&gt;Directions&lt;/strong&gt;&lt;/h3&gt;
+&lt;hr style="border: 1px solid #00406e;" /&gt;
+&lt;h3 style="color: #00406e;"&gt;&lt;strong&gt;Directions&lt;/strong&gt;&lt;/h3&gt;
 &lt;h4&gt;&lt;strong&gt;Step 1: Prepare and Plan&lt;/strong&gt;&lt;/h4&gt;
 &lt;p&gt;[Tell students exactly what to review and what to notice in those materials. Identify the first planning action, such as choosing a case, analyzing a prompt, gathering data, or outlining an approach. Link to any required template or example and explain how to use it.]&lt;/p&gt;
 &lt;h4&gt;&lt;strong&gt;Step 2: Develop Your Work&lt;/strong&gt;&lt;/h4&gt;
 &lt;p&gt;[Describe how students should begin building the product or performing the task. Use observable action verbs, specify essential tools or methods, and explain any constraints that affect their choices. Include an achievable starting point for students who are new to the task.]&lt;/p&gt;
-&lt;div style=&quot;background: #f7fafc; border-left: 6px solid #f2a900; padding: 18px; border-radius: 10px; margin: 18px 0;&quot;&gt;
-    &lt;p style=&quot;margin-top: 0;&quot;&gt;&lt;strong&gt;Strategy for Success:&lt;/strong&gt;&lt;/p&gt;
-    &lt;p style=&quot;margin-bottom: 0;&quot;&gt;[Offer one practical strategy for a likely difficulty or misconception. Explain how the strategy helps students make progress. Keep required instructions in the numbered steps so this tip does not introduce a hidden requirement.]&lt;/p&gt;
+&lt;div style="background: #f7fafc; border-left: 6px solid #f2a900; padding: 18px; border-radius: 10px; margin: 18px 0;"&gt;
+    &lt;p style="margin-top: 0;"&gt;&lt;strong&gt;Strategy for Success:&lt;/strong&gt;&lt;/p&gt;
+    &lt;p style="margin-bottom: 0;"&gt;[Offer one practical strategy for a likely difficulty or misconception. Explain how the strategy helps students make progress. Keep required instructions in the numbered steps so this tip does not introduce a hidden requirement.]&lt;/p&gt;
 &lt;/div&gt;
 &lt;h4&gt;&lt;strong&gt;Step 3: Include the Required Components&lt;/strong&gt;&lt;/h4&gt;
 &lt;p&gt;[Break the deliverable into a short, concrete list of required elements. Specify what each element must show and what counts as sufficient detail. Adapt the number of items to the assignment.]&lt;/p&gt;
@@ -669,208 +734,23 @@
     &lt;li&gt;[Check that sources and any permitted assistance are acknowledged as directed.]&lt;/li&gt;
     &lt;li&gt;[Check that the intended audience can read, view, hear, or otherwise access the complete submission.]&lt;/li&gt;
 &lt;/ul&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h3 style=&quot;color: #00406e;&quot;&gt;&lt;strong&gt;Submission Instructions&lt;/strong&gt;&lt;/h3&gt;
-&lt;p&gt;[State exactly where and how students should submit their work. Identify accepted file types or response format, the number of files, and any necessary naming or sharing-permission requirements. Ensure these instructions match the Canvas assignment settings. Provide the due date and time with time zone, or clearly direct students to the assignment’s displayed due date.]&lt;/p&gt;
+&lt;h4&gt;&lt;strong&gt;AI Policy&lt;/strong&gt;&lt;/h4&gt;
+&lt;p&gt;&amp;nbsp;&lt;/p&gt;
+&lt;hr style="border: 1px solid #00406e;" /&gt;
+&lt;h3 style="color: #00406e;"&gt;&lt;strong&gt;Submission Instructions&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;[State exactly where and how students should submit their work. Identify accepted file types or response format, the number of files, and any necessary naming or sharing-permission requirements. Ensure these instructions match the Canvas assignment settings. Provide the due date and time with time zone, or clearly direct students to the assignment&amp;rsquo;s displayed due date.]&lt;/p&gt;
 &lt;p&gt;[Explain how students can confirm a successful submission and verify that the submitted file or link opens correctly. State any applicable resubmission expectations and where students can get help if they encounter a problem.]&lt;/p&gt;
-&lt;div style=&quot;background: #e8f0f7; border-left: 6px solid #00406e; padding: 20px; border-radius: 12px; margin-top: 22px;&quot;&gt;
-    &lt;p style=&quot;margin-top: 0;&quot;&gt;&lt;strong&gt;Remember:&lt;/strong&gt;&lt;/p&gt;
-    &lt;p style=&quot;margin-bottom: 0;&quot;&gt;[Reinforce the most important quality of successful work in one encouraging sentence. Point back to the purpose or a key criterion, such as making reasoning visible or using evidence accurately. Avoid vague reminders such as “add detail,” and do not introduce a new requirement.]&lt;/p&gt;
-&lt;/div&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h3 style=&quot;color: #00406e;&quot;&gt;&lt;strong&gt;Grading Criteria&lt;/strong&gt;&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Remember:&lt;/strong&gt; [Reinforce the most important quality of successful work in one encouraging sentence. Point back to the purpose or a key criterion, such as making reasoning visible or using evidence accurately. Avoid vague reminders such as &amp;ldquo;add detail,&amp;rdquo; and do not introduce a new requirement.]&lt;/p&gt;
+&lt;hr style="border: 1px solid #00406e;" /&gt;
+&lt;h3 style="color: #00406e;"&gt;&lt;strong&gt;Grading Criteria&lt;/strong&gt;&lt;/h3&gt;
 &lt;p&gt;[Explain how the work will be evaluated and tell students exactly where to find the rubric or scoring guide. Name the major criteria and their points or weights as appropriate. Describe observable qualities of successful work, align them with the stated objectives, and ensure the total matches the assignment settings. Attach the promised rubric or provide the criteria here before publishing.]&lt;/p&gt;
 &lt;p&gt;[Tell students where they will receive feedback and when they can expect it. If revision is part of the assignment, explain how they should use that feedback.]&lt;/p&gt;
-&lt;hr style=&quot;border: 8px solid #00406e;&quot; /&gt;</textarea></details></div>
-<p class="note">Keep the blue section headings, gold strategy callout, and blue reminder box. Replace the instructor guidance before publishing the assignment for students.</p>
-</section><section id="assignment-2" aria-labelledby="assignment2-title" hidden>
-<h2 class="heading" id="assignment2-title">Assignment 2</h2>
-<p class="description">An expanded assignment layout with materials, six guided steps, documentation support, and an academic integrity callout.</p>
-<div class="workflow"><div class="actions"><a class="action" download href="template-assets/word/assignment-2.docx">Download Word template <span aria-hidden="true">↓</span></a><a class="action secondary" href="prototype/">Open Text to Template <span aria-hidden="true">↗</span></a></div><p>Fill in the Word prompts, then paste the lesson body as plain text into <strong>Original content</strong>. Choose <strong>Assignment 2</strong> and select <strong>Apply style</strong>.</p></div><details class="instructions"><summary>Customize before publishing</summary><ol>
-<li>Replace all bracketed placeholders with student-facing content and remove every Instructor Note.</li>
-<li>Adapt the six steps, materials, and review checklist to the learning task. Set only the scope and source requirements that support the objectives.</li>
-<li>Define the assignment’s AI and collaboration expectations using your course policies. Update the callout label and color to match; no policy or penalty is predetermined by this template.</li>
-<li>Add actual resource links and grading criteria, then check alignment with Canvas submission settings and due dates.</li>
-</ol></details>
-<div class="panel"><div class="bar"><h3>Template preview</h3><span>Generic placeholders + instructor notes</span></div><div class="preview"><h2 style="color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 6px;"><strong>[Module Number: Assignment Title]</strong></h2>
-<p style="margin-top: 16px; font-size: 18px;">[Introduce the task in 2–3 sentences. State what students will create, investigate, or demonstrate, the situation or audience they will address, and the outcome their work should achieve.]</p>
-<hr style="border: 1px solid #00406e;" />
-<h3 style="color: #00406e;"><strong>Purpose</strong></h3>
-<p>[Explain the knowledge and skills this assignment develops and why they matter beyond this task. Connect the work to relevant course or module learning objectives and to a realistic application.]</p>
-<p>[Clarify the level of thinking expected, such as applying a method, evaluating evidence, or developing a supported interpretation. Explain what students should emphasize and how that differs from merely describing or summarizing information.]</p>
-<hr style="border: 1px solid #00406e;" />
-<h3 style="color: #00406e;"><strong>Assignment Overview</strong></h3>
-<p>[Describe the task’s scope. If students may choose a topic, case, or resource, list the available choices and explain how to select one. Remove choice instructions when all students complete the same task.]</p>
-<ul>
-    <li><strong>Final product:</strong> [Name the deliverable and whether the work is individual or collaborative.]</li>
-    <li><strong>Scope or length:</strong> [Specify the extent of work needed to demonstrate learning. Use a meaningful word count, duration, number of items, or other measure only when relevant.]</li>
-    <li><strong>Organization:</strong> [Identify required sections or components and explain the purpose of each.]</li>
-    <li><strong>Required evidence:</strong> [Identify the sources, data, examples, or observations students must use and any selection requirements.]</li>
-    <li><strong>Documentation:</strong> [State what sources, materials, methods, or assistance students must acknowledge.]</li>
-</ul>
-<hr style="border: 1px solid #00406e;" />
-<h3 style="color: #00406e;"><strong>Materials</strong></h3>
-<p>[Identify the preparation students must complete before starting. Explain how each resource supports the task and distinguish required materials from optional support.]</p>
-<ul>
-    <li>[Required reading, case, dataset, or other source: add a descriptive link and the assigned sections.]</li>
-    <li>[Required tool, template, or example: add a descriptive link and explain how students should use it.]</li>
-    <li>[Optional support resource: label it optional and describe when it may help. Remove this item if unnecessary.]</li>
-</ul>
-<hr style="border: 1px solid #00406e;" />
-<h3 style="color: #00406e;"><strong>Directions</strong></h3>
-<h4><strong>Step 1: Review the Task and Select a Focus</strong></h4>
-<p>[Tell students what to review, what to notice, and how to choose an appropriate focus or approach. Identify any approval requirement or planning checkpoint. For a fixed task, explain the first preparation action instead.]</p>
-<h4><strong>Step 2: Gather and Evaluate Evidence</strong></h4>
-<p>[Specify which materials students should consult or what information they should collect. Explain how to judge relevance and quality, and how to record useful evidence for the task.]</p>
-<p>[Clarify any source quantity or type requirements and distinguish assigned resources from independent research. Remove research requirements if the task does not involve research.]</p>
-<h4><strong>Step 3: Establish Context and Organize Your Work</strong></h4>
-<p>[Describe what students should include at the beginning of their product so the intended audience can understand the work. Specify the components that are necessary for this assignment.]</p>
-<ul>
-    <li>[Identify the topic, problem, case, or question.]</li>
-    <li>[Provide essential background, definitions, or conditions.]</li>
-    <li>[State the focus, intended outcome, or approach.]</li>
-</ul>
-<p>[Explain how much context is sufficient and where students should transition to the main work. Avoid imposing a fixed paragraph structure unless it serves the learning goal.]</p>
-<h4><strong>Step 4: Develop and Support Your Response</strong></h4>
-<p>[State the main performance students must demonstrate. Use observable action verbs and explain how students should connect evidence to their conclusions, decisions, or product.]</p>
-<ul>
-    <li>[Prompt students to apply the central concept, skill, or method to the selected task.]</li>
-    <li>[Prompt students to use specific evidence and explain how it supports their response.]</li>
-    <li>[Prompt students to consider relevant alternatives, limitations, or implications when appropriate.]</li>
-    <li>[Prompt students to explain how the result addresses the task’s purpose or intended audience.]</li>
-</ul>
-<div style="background: #f7fafc; border-left: 6px solid #f2a900; padding: 18px; border-radius: 10px; margin: 18px 0;">
-    <p style="margin-top: 0;"><strong>Strategy Tip:</strong></p>
-    <p style="margin-bottom: 0;">[Offer one actionable strategy for a common difficulty. Explain how it improves the work, such as connecting each claim to evidence and explaining the connection. Keep mandatory requirements in the directions.]</p>
-</div>
-<h4><strong>Step 5: Document Your Sources and Process</strong></h4>
-<p>[Specify the required citation or documentation method, including in-text acknowledgment and a reference list when applicable. Explain how to acknowledge data, images, media, code, collaboration, or permitted tools relevant to this task.]</p>
-<p><strong>Documentation example:</strong><br />[Insert an accurate example for a source or material students will actually use. Adapt the example to the required style and link to relevant support.]</p>
-<p><strong>Instructor Note:</strong> [Verify citation examples and links before publishing. Align documentation expectations with the task and course policy; do not require source types that are not part of the assignment.]</p>
-<h4><strong>Step 6: Review and Revise</strong></h4>
-<p>[Direct students to review their work against the published criteria. Adapt the checks below to match the assignment and remove items that do not apply.]</p>
-<ul>
-    <li>[The work addresses the assigned task and any approved topic or focus.]</li>
-    <li>[All required components are present and developed to the expected depth.]</li>
-    <li>[The main response demonstrates the intended knowledge or skill.]</li>
-    <li>[Relevant evidence supports the reasoning, decisions, or conclusions.]</li>
-    <li>[Sources and permitted assistance are acknowledged as instructed.]</li>
-    <li>[The work meets the stated scope, format, and accessibility requirements.]</li>
-    <li>[The final submission has been checked for accuracy, clarity, and completeness.]</li>
-</ul>
-<hr style="border: 1px solid #00406e;" />
-<h3 style="color: #00406e;"><strong>Academic Integrity</strong></h3>
-<div style="background-color: #fff5f5; border-width: 5px 1px 1px; border-style: solid; border-color: #b42332 #edc6c6 #edc6c6; border-radius: 12px; padding: 24px; margin: 20px 0px; font-family: Arial, sans-serif; color: #27343b; line-height: 1.7;">
-    <p style="margin: 0 0 14px;"><span style="display: inline-block; background-color: #fbe0e3; color: #851b28; border-radius: 6px; padding: 4px 12px; font-size: 12px; border: 1px solid #edc6c6;">[ASSIGNMENT AI-USE LEVEL]</span></p>
-    <h4 style="margin: 0 0 12px; color: #851b28; font-size: 24px;"><strong>AI and Collaboration Expectations</strong></h4>
-    <p style="margin: 0 0 16px;">[State which forms of AI assistance or collaboration are permitted, limited, or prohibited for this assignment. Give task-specific examples and distinguish those expectations from ordinary approved support tools.]</p>
-    <p style="margin: 0 0 16px;"><strong style="color: #851b28;">Why these expectations apply:</strong><br />[Explain how the boundaries support the knowledge or skills students need to demonstrate themselves.]</p>
-    <p style="margin: 0 0 16px;"><strong style="color: #851b28;">Your responsibilities:</strong><br />[Explain what students must produce independently, verify, cite, or disclose. Direct students to the applicable course or institutional policy for procedures rather than inventing consequences.]</p>
-    <p style="margin-bottom: 0;"><strong>Instructor Note:</strong> [Choose the policy for this assignment and align the label and color with your course’s established system. The red styling is retained from the sample; it does not establish a no-AI policy. Remove this note before publishing.]</p>
-</div>
-<hr style="border: 1px solid #00406e;" />
-<h3 style="color: #00406e;"><strong>Submission Instructions</strong></h3>
-<p>[State where and how to submit, accepted file types or response format, any necessary naming or sharing requirements, and the due date or where to find it. Match these instructions to the Canvas assignment settings.]</p>
-<p><strong>Instructor Note:</strong> [Confirm that students can access the materials and submit the required format. Explain how to verify a successful submission and where to seek help. Remove this note before publishing.]</p>
-<div style="background: #e8f0f7; border-left: 6px solid #00406e; padding: 20px; border-radius: 12px; margin-top: 22px;">
-    <p style="margin-top: 0;"><strong>Remember:</strong></p>
-    <p style="margin-bottom: 0;">[Reinforce one central quality of successful work in an encouraging sentence. Connect it to the purpose and grading criteria without introducing a new requirement.]</p>
-</div>
-<hr style="border: 1px solid #00406e;" />
-<h3 style="color: #00406e;"><strong>Grading Criteria</strong></h3>
-<p>[Explain how the work will be evaluated. Identify the main criteria and any points or weights, and tell students exactly where to find the rubric or scoring guide. Make sure the criteria assess the stated objectives and match the directions.]</p>
-<p><strong>Instructor Note:</strong> [Attach the promised rubric or include the scoring criteria here. Verify the total points and explain where students will receive feedback. Remove this note before publishing.]</p>
-<hr style="border: 8px solid #00406e;" /></div></div>
-<div class="panel"><div class="code-head"><h3>Canvas HTML</h3><button type="button" id="copy-assignment2">Copy Assignment 2 HTML</button></div><p id="assignment2-status" role="status" aria-live="polite">Copy the complete Assignment 2 template, including formatting and instructor notes.</p><details id="assignment2-code-panel"><summary>View and select Assignment 2 HTML code</summary><textarea id="assignment2-code" aria-label="Assignment 2 template HTML" readonly spellcheck="false">&lt;h2 style=&quot;color: #ffffff; background: #00406e; text-align: left; padding: 12px 14px; border-radius: 6px;&quot;&gt;&lt;strong&gt;[Module Number: Assignment Title]&lt;/strong&gt;&lt;/h2&gt;
-&lt;p style=&quot;margin-top: 16px; font-size: 18px;&quot;&gt;[Introduce the task in 2–3 sentences. State what students will create, investigate, or demonstrate, the situation or audience they will address, and the outcome their work should achieve.]&lt;/p&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h3 style=&quot;color: #00406e;&quot;&gt;&lt;strong&gt;Purpose&lt;/strong&gt;&lt;/h3&gt;
-&lt;p&gt;[Explain the knowledge and skills this assignment develops and why they matter beyond this task. Connect the work to relevant course or module learning objectives and to a realistic application.]&lt;/p&gt;
-&lt;p&gt;[Clarify the level of thinking expected, such as applying a method, evaluating evidence, or developing a supported interpretation. Explain what students should emphasize and how that differs from merely describing or summarizing information.]&lt;/p&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h3 style=&quot;color: #00406e;&quot;&gt;&lt;strong&gt;Assignment Overview&lt;/strong&gt;&lt;/h3&gt;
-&lt;p&gt;[Describe the task’s scope. If students may choose a topic, case, or resource, list the available choices and explain how to select one. Remove choice instructions when all students complete the same task.]&lt;/p&gt;
-&lt;ul&gt;
-    &lt;li&gt;&lt;strong&gt;Final product:&lt;/strong&gt; [Name the deliverable and whether the work is individual or collaborative.]&lt;/li&gt;
-    &lt;li&gt;&lt;strong&gt;Scope or length:&lt;/strong&gt; [Specify the extent of work needed to demonstrate learning. Use a meaningful word count, duration, number of items, or other measure only when relevant.]&lt;/li&gt;
-    &lt;li&gt;&lt;strong&gt;Organization:&lt;/strong&gt; [Identify required sections or components and explain the purpose of each.]&lt;/li&gt;
-    &lt;li&gt;&lt;strong&gt;Required evidence:&lt;/strong&gt; [Identify the sources, data, examples, or observations students must use and any selection requirements.]&lt;/li&gt;
-    &lt;li&gt;&lt;strong&gt;Documentation:&lt;/strong&gt; [State what sources, materials, methods, or assistance students must acknowledge.]&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h3 style=&quot;color: #00406e;&quot;&gt;&lt;strong&gt;Materials&lt;/strong&gt;&lt;/h3&gt;
-&lt;p&gt;[Identify the preparation students must complete before starting. Explain how each resource supports the task and distinguish required materials from optional support.]&lt;/p&gt;
-&lt;ul&gt;
-    &lt;li&gt;[Required reading, case, dataset, or other source: add a descriptive link and the assigned sections.]&lt;/li&gt;
-    &lt;li&gt;[Required tool, template, or example: add a descriptive link and explain how students should use it.]&lt;/li&gt;
-    &lt;li&gt;[Optional support resource: label it optional and describe when it may help. Remove this item if unnecessary.]&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h3 style=&quot;color: #00406e;&quot;&gt;&lt;strong&gt;Directions&lt;/strong&gt;&lt;/h3&gt;
-&lt;h4&gt;&lt;strong&gt;Step 1: Review the Task and Select a Focus&lt;/strong&gt;&lt;/h4&gt;
-&lt;p&gt;[Tell students what to review, what to notice, and how to choose an appropriate focus or approach. Identify any approval requirement or planning checkpoint. For a fixed task, explain the first preparation action instead.]&lt;/p&gt;
-&lt;h4&gt;&lt;strong&gt;Step 2: Gather and Evaluate Evidence&lt;/strong&gt;&lt;/h4&gt;
-&lt;p&gt;[Specify which materials students should consult or what information they should collect. Explain how to judge relevance and quality, and how to record useful evidence for the task.]&lt;/p&gt;
-&lt;p&gt;[Clarify any source quantity or type requirements and distinguish assigned resources from independent research. Remove research requirements if the task does not involve research.]&lt;/p&gt;
-&lt;h4&gt;&lt;strong&gt;Step 3: Establish Context and Organize Your Work&lt;/strong&gt;&lt;/h4&gt;
-&lt;p&gt;[Describe what students should include at the beginning of their product so the intended audience can understand the work. Specify the components that are necessary for this assignment.]&lt;/p&gt;
-&lt;ul&gt;
-    &lt;li&gt;[Identify the topic, problem, case, or question.]&lt;/li&gt;
-    &lt;li&gt;[Provide essential background, definitions, or conditions.]&lt;/li&gt;
-    &lt;li&gt;[State the focus, intended outcome, or approach.]&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;[Explain how much context is sufficient and where students should transition to the main work. Avoid imposing a fixed paragraph structure unless it serves the learning goal.]&lt;/p&gt;
-&lt;h4&gt;&lt;strong&gt;Step 4: Develop and Support Your Response&lt;/strong&gt;&lt;/h4&gt;
-&lt;p&gt;[State the main performance students must demonstrate. Use observable action verbs and explain how students should connect evidence to their conclusions, decisions, or product.]&lt;/p&gt;
-&lt;ul&gt;
-    &lt;li&gt;[Prompt students to apply the central concept, skill, or method to the selected task.]&lt;/li&gt;
-    &lt;li&gt;[Prompt students to use specific evidence and explain how it supports their response.]&lt;/li&gt;
-    &lt;li&gt;[Prompt students to consider relevant alternatives, limitations, or implications when appropriate.]&lt;/li&gt;
-    &lt;li&gt;[Prompt students to explain how the result addresses the task’s purpose or intended audience.]&lt;/li&gt;
-&lt;/ul&gt;
-&lt;div style=&quot;background: #f7fafc; border-left: 6px solid #f2a900; padding: 18px; border-radius: 10px; margin: 18px 0;&quot;&gt;
-    &lt;p style=&quot;margin-top: 0;&quot;&gt;&lt;strong&gt;Strategy Tip:&lt;/strong&gt;&lt;/p&gt;
-    &lt;p style=&quot;margin-bottom: 0;&quot;&gt;[Offer one actionable strategy for a common difficulty. Explain how it improves the work, such as connecting each claim to evidence and explaining the connection. Keep mandatory requirements in the directions.]&lt;/p&gt;
-&lt;/div&gt;
-&lt;h4&gt;&lt;strong&gt;Step 5: Document Your Sources and Process&lt;/strong&gt;&lt;/h4&gt;
-&lt;p&gt;[Specify the required citation or documentation method, including in-text acknowledgment and a reference list when applicable. Explain how to acknowledge data, images, media, code, collaboration, or permitted tools relevant to this task.]&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Documentation example:&lt;/strong&gt;&lt;br /&gt;[Insert an accurate example for a source or material students will actually use. Adapt the example to the required style and link to relevant support.]&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Instructor Note:&lt;/strong&gt; [Verify citation examples and links before publishing. Align documentation expectations with the task and course policy; do not require source types that are not part of the assignment.]&lt;/p&gt;
-&lt;h4&gt;&lt;strong&gt;Step 6: Review and Revise&lt;/strong&gt;&lt;/h4&gt;
-&lt;p&gt;[Direct students to review their work against the published criteria. Adapt the checks below to match the assignment and remove items that do not apply.]&lt;/p&gt;
-&lt;ul&gt;
-    &lt;li&gt;[The work addresses the assigned task and any approved topic or focus.]&lt;/li&gt;
-    &lt;li&gt;[All required components are present and developed to the expected depth.]&lt;/li&gt;
-    &lt;li&gt;[The main response demonstrates the intended knowledge or skill.]&lt;/li&gt;
-    &lt;li&gt;[Relevant evidence supports the reasoning, decisions, or conclusions.]&lt;/li&gt;
-    &lt;li&gt;[Sources and permitted assistance are acknowledged as instructed.]&lt;/li&gt;
-    &lt;li&gt;[The work meets the stated scope, format, and accessibility requirements.]&lt;/li&gt;
-    &lt;li&gt;[The final submission has been checked for accuracy, clarity, and completeness.]&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h3 style=&quot;color: #00406e;&quot;&gt;&lt;strong&gt;Academic Integrity&lt;/strong&gt;&lt;/h3&gt;
-&lt;div style=&quot;background-color: #fff5f5; border-width: 5px 1px 1px; border-style: solid; border-color: #b42332 #edc6c6 #edc6c6; border-radius: 12px; padding: 24px; margin: 20px 0px; font-family: Arial, sans-serif; color: #27343b; line-height: 1.7;&quot;&gt;
-    &lt;p style=&quot;margin: 0 0 14px;&quot;&gt;&lt;span style=&quot;display: inline-block; background-color: #fbe0e3; color: #851b28; border-radius: 6px; padding: 4px 12px; font-size: 12px; border: 1px solid #edc6c6;&quot;&gt;[ASSIGNMENT AI-USE LEVEL]&lt;/span&gt;&lt;/p&gt;
-    &lt;h4 style=&quot;margin: 0 0 12px; color: #851b28; font-size: 24px;&quot;&gt;&lt;strong&gt;AI and Collaboration Expectations&lt;/strong&gt;&lt;/h4&gt;
-    &lt;p style=&quot;margin: 0 0 16px;&quot;&gt;[State which forms of AI assistance or collaboration are permitted, limited, or prohibited for this assignment. Give task-specific examples and distinguish those expectations from ordinary approved support tools.]&lt;/p&gt;
-    &lt;p style=&quot;margin: 0 0 16px;&quot;&gt;&lt;strong style=&quot;color: #851b28;&quot;&gt;Why these expectations apply:&lt;/strong&gt;&lt;br /&gt;[Explain how the boundaries support the knowledge or skills students need to demonstrate themselves.]&lt;/p&gt;
-    &lt;p style=&quot;margin: 0 0 16px;&quot;&gt;&lt;strong style=&quot;color: #851b28;&quot;&gt;Your responsibilities:&lt;/strong&gt;&lt;br /&gt;[Explain what students must produce independently, verify, cite, or disclose. Direct students to the applicable course or institutional policy for procedures rather than inventing consequences.]&lt;/p&gt;
-    &lt;p style=&quot;margin-bottom: 0;&quot;&gt;&lt;strong&gt;Instructor Note:&lt;/strong&gt; [Choose the policy for this assignment and align the label and color with your course’s established system. The red styling is retained from the sample; it does not establish a no-AI policy. Remove this note before publishing.]&lt;/p&gt;
-&lt;/div&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h3 style=&quot;color: #00406e;&quot;&gt;&lt;strong&gt;Submission Instructions&lt;/strong&gt;&lt;/h3&gt;
-&lt;p&gt;[State where and how to submit, accepted file types or response format, any necessary naming or sharing requirements, and the due date or where to find it. Match these instructions to the Canvas assignment settings.]&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Instructor Note:&lt;/strong&gt; [Confirm that students can access the materials and submit the required format. Explain how to verify a successful submission and where to seek help. Remove this note before publishing.]&lt;/p&gt;
-&lt;div style=&quot;background: #e8f0f7; border-left: 6px solid #00406e; padding: 20px; border-radius: 12px; margin-top: 22px;&quot;&gt;
-    &lt;p style=&quot;margin-top: 0;&quot;&gt;&lt;strong&gt;Remember:&lt;/strong&gt;&lt;/p&gt;
-    &lt;p style=&quot;margin-bottom: 0;&quot;&gt;[Reinforce one central quality of successful work in an encouraging sentence. Connect it to the purpose and grading criteria without introducing a new requirement.]&lt;/p&gt;
-&lt;/div&gt;
-&lt;hr style=&quot;border: 1px solid #00406e;&quot; /&gt;
-&lt;h3 style=&quot;color: #00406e;&quot;&gt;&lt;strong&gt;Grading Criteria&lt;/strong&gt;&lt;/h3&gt;
-&lt;p&gt;[Explain how the work will be evaluated. Identify the main criteria and any points or weights, and tell students exactly where to find the rubric or scoring guide. Make sure the criteria assess the stated objectives and match the directions.]&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Instructor Note:&lt;/strong&gt; [Attach the promised rubric or include the scoring criteria here. Verify the total points and explain where students will receive feedback. Remove this note before publishing.]&lt;/p&gt;
-&lt;hr style=&quot;border: 8px solid #00406e;&quot; /&gt;</textarea></details></div>
-</section><section id="discussion" aria-labelledby="discussion-title" hidden>
+&lt;hr style="border: 8px solid #00406e;" /&gt;</textarea>
+    </details>
+  </div>
+</article>
+</section>
+<section id="discussion" aria-labelledby="discussion-title" hidden>
 <h2 class="heading" id="discussion-title">Discussion</h2>
 <p class="description">Give students a clear prompt, purpose, and expectations for their initial post and replies to classmates.</p>
 <div class="workflow"><div class="actions"><a class="action" download href="template-assets/word/discussion.docx">Download Word template <span aria-hidden="true">↓</span></a><a class="action secondary" href="prototype/">Open Text to Template <span aria-hidden="true">↗</span></a></div><p>Fill in the Word prompts, then paste the lesson body as plain text into <strong>Original content</strong>. Choose <strong>Discussion</strong> and select <strong>Apply style</strong>.</p></div><details class="instructions"><summary>Set up a focused discussion</summary><ol>
@@ -935,16 +815,16 @@
 &lt;hr style=&quot;border: 8px solid #00406e;&quot; /&gt;</textarea></details></div>
 <p class="note">Replace the bracketed guidance before publishing the discussion for students.</p>
 </section></div></div></main><footer class="wrap foot"><span>St. Petersburg College · IDEAS Resource Library</span><a href="resources-overview.html">Resources overview</a></footer><script>
-const templateIds = ['module-overview', 'learning-resources', 'assignment', 'assignment-2', 'discussion'];
+const templateIds = ['module-overview', 'learning-resources', 'assignment', 'discussion'];
 function showTemplate() {
   const requested = location.hash.slice(1);
   const caseTarget = document.getElementById(requested);
   const isCase = caseTarget && caseTarget.matches('#resource-option-3 .preview section[id]');
   const selected = requested === 'module-overview-2' ? 'module-overview' :
+    requested === 'assignment-2' ? 'assignment' :
     templateIds.includes(requested) ? requested : 'learning-resources';
-  if (selected === 'module-overview' || selected === 'learning-resources') {
-    const isModule = selected === 'module-overview';
-    const prefix = isModule ? 'module' : 'resource';
+  const prefix = { 'module-overview': 'module', 'learning-resources': 'resource', assignment: 'assignment' }[selected];
+  if (prefix) {
     const choice = requested === selected ? 1 : requested === selected + '-2' ? 2 : 3;
     const options = document.querySelectorAll('#' + selected + ' .module-options a');
     options.forEach((link, index) => {
@@ -968,15 +848,15 @@ document.getElementById('template-picker').addEventListener('change', event => {
 window.addEventListener('hashchange', showTemplate);
 showTemplate();
 
-for (const button of document.querySelectorAll('[data-copy-module], [data-copy-resource]')) {
+for (const button of document.querySelectorAll('[data-copy-module], [data-copy-resource], [data-copy-assignment]')) {
   button.addEventListener('click', async () => {
-    const option = button.dataset.copyModule || button.dataset.copyResource;
-    const prefix = button.dataset.copyModule ? 'module' : 'resource';
+    const option = button.dataset.copyModule || button.dataset.copyResource || button.dataset.copyAssignment;
+    const prefix = button.dataset.copyModule ? 'module' : button.dataset.copyResource ? 'resource' : 'assignment';
     const code = document.getElementById(prefix + '-code-' + option);
     const status = document.getElementById(prefix + '-status-' + option);
     try {
       await navigator.clipboard.writeText(code.value);
-      status.textContent = 'Option ' + option + ' copied. Paste it into the HTML editor on your Canvas page.';
+      status.textContent = 'Option ' + option + ' copied. Paste it into the HTML editor for your Canvas ' + (prefix === 'assignment' ? 'assignment.' : 'page.');
     } catch {
       document.getElementById(prefix + '-source-' + option).open = true;
       code.focus();
@@ -985,6 +865,4 @@ for (const button of document.querySelectorAll('[data-copy-module], [data-copy-r
     }
   });
 }
-document.getElementById('copy-assignment').addEventListener('click',async()=>{const code=document.getElementById('assignment-code');const status=document.getElementById('assignment-status');try{await navigator.clipboard.writeText(code.value);status.textContent='Copied! Paste the Assignment HTML into your Canvas assignment’s HTML editor.';}catch(e){document.getElementById('assignment-code-panel').open=true;code.focus();code.select();status.textContent='Automatic copying is unavailable. The HTML is selected; press Ctrl+C or Command+C to copy.';}});
-document.getElementById('copy-assignment2').addEventListener('click',async()=>{const code=document.getElementById('assignment2-code');const status=document.getElementById('assignment2-status');try{await navigator.clipboard.writeText(code.value);status.textContent='Copied! Paste the Assignment 2 HTML into Canvas, replace the placeholders, and remove instructor notes before publishing.';}catch(e){document.getElementById('assignment2-code-panel').open=true;code.focus();code.select();status.textContent='Automatic copying is unavailable. The HTML is selected; press Ctrl+C or Command+C to copy.';}});
 document.getElementById('copy-discussion').addEventListener('click',async()=>{const code=document.getElementById('discussion-code');const status=document.getElementById('discussion-status');try{await navigator.clipboard.writeText(code.value);status.textContent='Copied! Paste the Discussion HTML into your Canvas discussion’s HTML editor.';}catch(e){document.getElementById('discussion-code-panel').open=true;code.focus();code.select();status.textContent='Automatic copying is unavailable. The HTML is selected; press Ctrl+C or Command+C to copy.';}});</script></body></html>
