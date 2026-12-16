@@ -124,6 +124,7 @@ textarea { width: 100%; border: 0; resize: vertical; padding: 18px 20px; font-fa
 textarea:focus { outline: none; }
 #source { flex: 1; min-height: 520px; border-radius: 0 0 var(--radius) var(--radius); }
 #source::placeholder { color: #61748f; }
+.source-panel.dropping { box-shadow: var(--glow); }
 .source-panel:focus-within { box-shadow: 0 0 0 1px rgba(79, 216, 255, 0.4), 0 20px 60px rgba(0, 0, 0, 0.35); }
 .source-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 18px; border-top: 1px solid var(--line); }
 .source-foot .stat { color: var(--muted); font-size: 0.84rem; }
@@ -332,20 +333,22 @@ body.resizing { cursor: ew-resize; user-select: none; }
         <div class="panel-head">
           <div>
             <p class="eyebrow">Step 1</p>
-            <h2>Paste your original content</h2>
+            <h2>Paste or upload your original content</h2>
           </div>
           <div class="push">
             <div class="seg" role="tablist" aria-label="Show">
               <button type="button" role="tab" id="tabSrcText" aria-selected="true" aria-controls="source">Your text</button>
               <button type="button" role="tab" id="tabSrcCode" aria-selected="false" aria-controls="codeWrap" tabindex="-1">HTML</button>
             </div>
+            <button class="small" id="uploadBtn" type="button" title="Upload a completed Word document (.docx), such as one from the Templates page. It replaces Your text and is read in your browser, not sent anywhere.">⤒ Upload Doc</button>
+            <input type="file" id="uploadInput" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden />
             <button class="small" id="exampleBtn" type="button">Load example</button>
             <button class="small" id="clearBtn" type="button">Clear</button>
           </div>
         </div>
         <label class="sr-only" for="source">Original content</label>
         <div id="srcCodeSlot"></div>
-        <textarea id="source" spellcheck="true" placeholder="Paste from Word, Google Docs, or type here.&#10;&#10;The first line becomes the title banner.&#10;Section names like Module Overview or Directions on their own line become headings.&#10;Start lines with - for bullets or 1. for numbered steps."></textarea>
+        <textarea id="source" spellcheck="true" placeholder="Paste from Word, Google Docs, or type here. Or select Upload Doc (or drop a .docx file here) to use a completed Word document.&#10;&#10;The first line becomes the title banner.&#10;Section names like Module Overview or Directions on their own line become headings.&#10;Start lines with - for bullets or 1. for numbered steps."></textarea>
         <div class="source-foot">
           <span class="stat" id="sourceStat" aria-live="off"></span>
           <button class="primary" id="toEdit" type="button">Continue to Edit <span aria-hidden="true">→</span></button>
@@ -382,6 +385,7 @@ body.resizing { cursor: ew-resize; user-select: none; }
               <li class="wide">Section names like <em>Module Overview</em>, <em>To Do List</em>, <em>Purpose</em>, <em>Directions</em>, <em>Resource 1: …</em>, <em>Step 1: …</em> or <em>Connect to Practice</em> become styled headings.</li>
               <li class="wide">Each line is its own paragraph. Indent two spaces to nest a list.</li>
               <li class="wide">Pasting from Word or Google Docs keeps headings, bold, lists, links and tables.</li>
+              <li class="wide"><strong>Upload Doc</strong> (or drop a .docx on the text box) reads a completed Word document, such as one from the <a href="../templates.html" target="_blank" rel="noopener">Templates page</a>, and builds it in the chosen Template style. Word Heading 1, 2 and 3 become the title, sections and smaller headings. For the Assignment style, <em>Image:</em> with <em>Alt text:</em> adds a picture and <em>Callout Box:</em> boxes the list under it.</li>
               <li class="wide"><strong>Learning Resource Interactive:</strong> first line is the title, then optional <em>Eyebrow:</em>, <em>Image:</em>, <em>Alt text:</em>, <em>Caption:</em> and <em>Your task:</em> lines. Each <code>##</code> heading is a case (<em>Label:</em>, <em>Claim to check:</em>, <em>Claim label:</em>, <em>Jump label:</em>, <em>Source:</em>). <code>###</code> headings before the question line are evidence drop-downs; those after it are answer choices with their reasoning below. A <code>##</code> section with no question becomes the Your turn box. <em>Closing note:</em> ends the page.</li>
               <li class="wide">Snippets, Quick Checks, Flashcards and emoji are added on the <strong>Edit</strong> tab.</li>
             </ul>
@@ -511,6 +515,8 @@ body.resizing { cursor: ew-resize; user-select: none; }
   const BOX_PRACTICE = 'background-color: #f7f9fb; border-width: 1px 1px 1px 5px; border-style: solid; border-color: #d7e2ec #d7e2ec #d7e2ec #00406e; border-radius: 6px; padding: 20px; margin-bottom: 24px;';
   const BOX_TIP = 'background: #f7fafc; border-left: 6px solid #f2a900; padding: 18px; border-radius: 10px; margin: 18px 0;';
   const BOX_REMEMBER = 'background: #e8f0f7; border-left: 6px solid #00406e; padding: 20px; border-radius: 12px; margin-top: 22px;';
+  // "Blue Call Out Box" from the Callout Box page of html-code.html (Assignment "Callout Box:" lines).
+  const BOX_BLUE = 'background: #e8f0f7; border-left: 6px solid #003366; padding: 20px; border-radius: 8px; color: #17324d;';
   const BOX_AI = 'background-color: #fff5f5; border-width: 5px 1px 1px; border-style: solid; border-color: #b42332 #edc6c6 #edc6c6; border-radius: 12px; padding: 24px; margin: 20px 0px; font-family: Arial, sans-serif; color: #27343b; line-height: 1.7;';
   // Table design from the Tables page of html-code.html ("Table with Hover and Dark Border").
   const TABLE_ATTRS = 'class="ic-Table ic-Table--hover-row" style="border-collapse: collapse; width: 100%; border: 1px solid #000000;"';
@@ -769,7 +775,8 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
     return `<a href="${esc(href)}" target="_blank" rel="noopener">${text}</a>`;
   }
   function inline(text) {
-    const re = /\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)|(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]'])/g;
+    // Link text may hold one [placeholder] of its own: [[Reading title]](https://...).
+    const re = /\[((?:[^\[\]]|\[[^\[\]]*\])+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)|(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]'])/g;
     let out = '', last = 0, m;
     while ((m = re.exec(text))) {
       out += emphasis(esc(text.slice(last, m.index)));
@@ -887,12 +894,13 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
         const k = headingKind(tok.text, cfg);
         const next = tokens.slice(i + 1).find(t => t.type !== 'blank');
         if (k && !/[.!?]$/.test(tok.text)) { out.push({ type: 'heading', level: k, text: tok.text.replace(/:\s*$/, '') }); return; }
-        if (next && next.type !== 'heading' && looksLikeTitle(tok.text) && !/^\*\*.*:\*\*$/.test(tok.text)) {
+        if (!cfg.trustHeadings && next && next.type !== 'heading' && looksLikeTitle(tok.text) && !/^\*\*.*:\*\*$/.test(tok.text)) {
           out.push({ type: 'heading', level: 2, text: tok.text }); return;
         }
         const call = tok.text.match(/^(?:\*\*)?(strategy for success|strategy tip|tip|helpful tip|remember|important|reminder|note)(?:\*\*)?\s*:(?:\*\*)?\s*(.*)$/i);
         if (call) {
-          const label = call[1].replace(/\b\w/g, c => c.toUpperCase()).replace(/\bFor\b/, 'for');
+          // A label typed in capitals (NOTE:) stays that way.
+          const label = call[1] === call[1].toUpperCase() ? call[1] : call[1].replace(/\b\w/g, c => c.toUpperCase()).replace(/\bFor\b/, 'for');
           out.push({ type: 'callout', tone: /remember|important|reminder|note/i.test(call[1]) ? 'remember' : 'tip', label, text: call[2] });
           return;
         }
@@ -915,13 +923,14 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
     // items: li tokens; returns [html, nextIndex]
     const baseIndent = items[start].indent;
     const tag = items[start].ordered ? 'ol' : 'ul';
-    const typeAttr = items[start].ordered && items[start].alpha ? ' style="list-style-type: lower-alpha;"' : (opts.olStyle && tag === 'ol' ? ` style="${opts.olStyle}"` : '');
+    const typeAttr = items[start].ordered && items[start].alpha ? ' style="list-style-type: lower-alpha;"' : (opts.olStyle && tag === 'ol' ? ` style="${opts.olStyle}"` :
+      (tag === 'ul' && opts.inside === 'ol' ? ' style="list-style-type: disc;"' : ''));
     const lines = [`${pad}<${tag}${typeAttr}>`];
     let i = start;
     const lis = [];
     while (i < items.length && items[i].indent >= baseIndent) {
       if (items[i].indent > baseIndent + 1) {
-        const [sub, ni] = renderList(items, i, pad + '        ', false, {});
+        const [sub, ni] = renderList(items, i, pad + '        ', false, { inside: tag });
         if (lis.length) lis[lis.length - 1].children.push(sub);
         i = ni; continue;
       }
@@ -1004,6 +1013,14 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
         firstP = false;
       } else if (b.type === 'video') out.push(renderVideo(b, pad));
       else if (b.type === 'callout') out.push(renderCallout(b, pad));
+      else if (b.type === 'image') out.push(`${pad}<p><img src="${esc(b.src)}" alt="${esc(b.alt)}" /></p>`);
+      else if (b.type === 'box') {
+        out.push(`${pad}<div style="${BOX_BLUE}">`);
+        if (b.heading) out.push(`${pad}    <h4 style="color: #003366;">${inline(b.heading.replace(/^\*\*(.*)\*\*$/, '$1'))}</h4>`);
+        const body = renderBody(b.blocks, pad + '    ', {});
+        if (body) out.push(body);
+        out.push(`${pad}</div>`);
+      }
       else if (b.type === 'hr') out.push(`${pad}${HR}`);
       else if (b.type === 'table') out.push(renderTable(b, pad));
       i++;
@@ -1304,11 +1321,60 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
     return out.filter(Boolean).join('\n') + '\n';
   }
 
+  /* Assignment Word template lines: "Image: <address>" with an optional "Alt text: ..." line after it becomes a
+     picture, and "Callout Box: <heading>" puts the list (or paragraph) right after it in the Blue Call Out Box. */
+  function assignmentExtras(tokens) {
+    const out = [];
+    const nextIdx = i => { let j = i + 1; while (j < tokens.length && tokens[j].type === 'blank') j++; return j; };
+    for (let i = 0; i < tokens.length; i++) {
+      const t = tokens[i];
+      const text = t.type === 'p' ? t.text : '';
+      let m = text.match(/^(?:\*\*)?image(?:\*\*)?\s*:\s*(?:\*\*)?\s*(.*)$/i);
+      if (m) {
+        let rest = m[1].trim(), src = '';
+        const md = rest.match(/^\[[^\]]*\]\((\S+?)\)\s*/);
+        const br = rest.match(/^(\[[^\]]*\])\s*/);
+        const url = rest.match(/^(https?:\/\/\S+)\s*/);
+        if (md) { src = md[1]; rest = rest.slice(md[0].length); }
+        else if (url) { src = url[1]; rest = rest.slice(url[0].length); }
+        else if (br) { src = br[1]; rest = rest.slice(br[0].length); }
+        if (src) {
+          let alt = rest.replace(/^[-–—:]\s*/, '');
+          const j = nextIdx(i);
+          const a = tokens[j] && tokens[j].type === 'p' && tokens[j].text.match(/^(?:\*\*)?alt(?:ernative)?[ -]text(?:\*\*)?\s*:\s*(?:\*\*)?\s*(.*)$/i);
+          if (a) { alt = a[1]; i = j; }
+          out.push({ type: 'image', src, alt: alt.replace(/\*\*|__/g, '').trim() });
+          continue;
+        }
+      }
+      m = text.match(/^(?:\*\*)?(?:call[- ]?out )?box(?:\*\*)?\s*:\s*(?:\*\*)?\s*(.*?)(?:\*\*)?$/i);
+      if (m) {
+        const blocks = [];
+        let j = nextIdx(i);
+        if (tokens[j] && tokens[j].type === 'li') {
+          // The box holds the whole list, nested items included.
+          while (j < tokens.length && (tokens[j].type === 'li' || (tokens[j].type === 'blank' && tokens[j + 1] && tokens[j + 1].type === 'li'))) blocks.push(tokens[j++]);
+          i = j - 1;
+        } else if (tokens[j] && tokens[j].type === 'p') { blocks.push(tokens[j]); i = j; }
+        out.push({ type: 'box', heading: m[1].trim(), blocks });
+        continue;
+      }
+      out.push(t);
+    }
+    return out;
+  }
+
+
   function convert(text, styleKey) {
-    const cfg = STYLES[styleKey];
-    const raw = tokenize(text);
+    let cfg = STYLES[styleKey];
+    let raw = tokenize(text);
     if (cfg.family === 'interactive') return interactiveConvert(raw);
     if (cfg.classic) return classicConvert(raw, cfg);
+    if (styleKey === 'assignment') {
+      raw = assignmentExtras(raw);
+      // With Word heading styles (## and ### lines) in the text, only those lines become headings.
+      if (raw.some(t => t.type === 'heading' && t.forced && t.level >= 2)) cfg = { ...cfg, trustHeadings: true };
+    }
     const input = styleKey === 'assignment' ? assignmentInput(raw) : cfg.family === 'discussion' ? discussionInput(raw) : {tokens: raw};
     const tokens = classify(input.tokens, cfg).map(t => t.type === 'assignmentBody' ? {...t, type: 'p'} : t);
     const titleTok = tokens.find(t => t.type === 'title');
@@ -1394,7 +1460,8 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
 
     if (cfg.family === 'assignment') {
       sections.forEach((s, i) => {
-        if (i || !input.hasPromptBanner) out.push(HR);
+        // No rule between the banner and a first section that follows it directly.
+        if (i || (!input.hasPromptBanner && intro.some(b => b.type !== 'blank'))) out.push(HR);
         out.push(`<h3 style="color: ${BLUE};"><strong>${headingText(s.heading)}</strong></h3>`);
         // Assignment 2 puts academic integrity and AI-use expectations in its red policy card.
         if (styleKey === 'assignment-2' && /academic integrity|\bai\b|artificial intelligence|collaboration|honesty|plagiarism|policy/i.test(s.heading)) {
@@ -1482,7 +1549,9 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
       if (/^H[1-6]$/.test(tag)) {
         flush();
         const level = Math.min(+tag[1], 3);
-        lines.push('#'.repeat(level) + ' ' + inlineText(node).replace(/\*\*/g, '').replace(/\s+/g, ' ').trim());
+        const text = inlineText(node).replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+        // A heading that already starts with ## (as in the Learning Resources Option 3 Word template) keeps its own level.
+        lines.push(/^#{1,3} /.test(text) ? text : '#'.repeat(level) + ' ' + text);
         return;
       }
       if (tag === 'UL' || tag === 'OL') {
@@ -2832,6 +2901,82 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
     updateStat();
     say('Example loaded. Edit it or replace it with your own text.', { label: 'Go to Edit →', run: () => selectTab('edit') });
   });
+  /* ---------- Upload Doc (.docx) ----------
+     The Word file is read in the browser with mammoth.js (prototype/vendor, loaded on first use), turned into
+     HTML, then through htmlToMarkup: the same path as a paste from Word. Word Heading 1/2/3 (and Title) become
+     #, ## and ### lines; lists, bold, italic, links and tables are kept. The chosen Template style is applied. */
+  let mammothLoading = null;
+  function loadMammoth() {
+    if (window.mammoth) return Promise.resolve(window.mammoth);
+    if (!mammothLoading) mammothLoading = new Promise((ok, fail) => {
+      const tag = document.createElement('script');
+      tag.src = 'vendor/mammoth.browser.min.js';
+      tag.onload = () => ok(window.mammoth);
+      tag.onerror = () => { mammothLoading = null; fail(new Error('mammoth')); };
+      document.head.appendChild(tag);
+    });
+    return mammothLoading;
+  }
+  const DOCX_STYLE_MAP = [
+    "p[style-name='Title'] => h1:fresh",
+    "p[style-name='Subtitle'] => h2:fresh",
+    "p[style-name='Heading 4'] => h3:fresh",
+    "p[style-name='Quote'] => p:fresh",
+    "p[style-name='Intense Quote'] => p:fresh"
+  ];
+  async function uploadDoc(file) {
+    if (!file) return;
+    if (!/\.docx$/i.test(file.name)) {
+      say(/\.doc$/i.test(file.name) ? 'That is an older .doc file. Open it in Word, save it as .docx, and upload it again.' : 'Upload a Word document (.docx).');
+      return;
+    }
+    const btn = $('uploadBtn');
+    btn.disabled = true;
+    say('Reading ' + file.name + '…');
+    let markup;
+    try {
+      const lib = await loadMammoth();
+      const res = await lib.convertToHtml({ arrayBuffer: await file.arrayBuffer() }, { styleMap: DOCX_STYLE_MAP });
+      htmlToMarkup.skipped = 0;
+      markup = htmlToMarkup(res.value).replace(/\n{3,}/g, '\n\n').trim();
+    } catch (x) {
+      say(x && x.message === 'mammoth' ? 'The Word reader could not load. Check your connection and try again.'
+        : 'That file could not be read. Open it in Word, save it as .docx, and try again, or copy and paste its text.');
+      return;
+    } finally { btn.disabled = false; }
+    if (!markup) { say('That Word document has no text to use.'); return; }
+    const before = { text: src.value, ops: ops.slice(), manual: manualHtml, history: history.slice(), style: appliedStyle };
+    src.value = markup;
+    appliedStyle = styleSel.value;
+    markStylePending();
+    ops = [];
+    leaveManual();
+    run();
+    updateStat();
+    selectTab('srctext');
+    const pics = htmlToMarkup.skipped;
+    const styleName = styleSel.options[styleSel.selectedIndex].text;
+    say(`Uploaded ${file.name} as ${styleName}.` + (pics ? ` ${pics} picture${pics > 1 ? 's' : ''} left an "Image:" line: upload each to Canvas Files and put its address on that line.` : '') + ' To use another style, pick it above and select Apply style.',
+      before.text || before.manual !== null ? { label: 'Undo', run: () => {
+        src.value = before.text; ops = before.ops; appliedStyle = before.style; markStylePending(); run(); updateStat();
+        if (before.manual !== null) { preview.innerHTML = before.manual; preview.contentEditable = 'true'; history = before.history; setManual(before.manual); }
+        say('Restored your earlier text.');
+      } } : { label: 'Go to Edit →', run: () => selectTab('edit') });
+  }
+  $('uploadBtn').addEventListener('click', () => $('uploadInput').click());
+  $('uploadInput').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; uploadDoc(f); });
+  // Drop a .docx file on the Original content panel.
+  const srcPanel = $('sourceWrap');
+  const hasFile = e => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
+  srcPanel.addEventListener('dragover', e => { if (!hasFile(e)) return; e.preventDefault(); srcPanel.classList.add('dropping'); });
+  srcPanel.addEventListener('dragleave', e => { if (!srcPanel.contains(e.relatedTarget)) srcPanel.classList.remove('dropping'); });
+  srcPanel.addEventListener('drop', e => {
+    srcPanel.classList.remove('dropping');
+    if (!hasFile(e) || !e.dataTransfer.files.length) return;
+    e.preventDefault();
+    uploadDoc(e.dataTransfer.files[0]);
+  });
+
   // Clear can be undone from the toast, so a slip doesn't lose a draft.
   $('clearBtn').addEventListener('click', () => {
     if (!src.value && manualHtml === null) { src.focus(); return; }
