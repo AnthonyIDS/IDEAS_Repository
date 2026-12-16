@@ -848,6 +848,9 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
       let m = t.match(/^(#{1,4})\s+(.*)$/);
       // A Word heading that is really a labelled sentence ("Overview: This module examines ... .") stays a paragraph.
       if (m && /^(?:\*\*)?[A-Z][^:\[\]()*]{0,40}:(?:\*\*)?\s+\S+(?:\s+\S+){5,}.*[.!?]$/.test(m[2])) { tokens.push({ type: 'p', text: m[2] }); return; }
+      // So does a sentence-length one (15+ words), such as an intro or objective typed in a Heading style.
+      // It gets a closing period if it has no end punctuation.
+      if (m && m[2].trim().split(/\s+/).length >= 15) { tokens.push({ type: 'p', text: /[.!?:)"'”’\]]$/.test(m[2].trim()) ? m[2].trim() : m[2].trim() + '.' }); return; }
       if (m) { tokens.push({ type: 'heading', level: Math.min(m[1].length, 3), text: m[2].replace(/^\*\*(.*)\*\*$/, '$1'), forced: true }); return; }
       const indent = (line.match(/^[ \t]*/)[0].replace(/\t/g, '    ').length);
       m = t.match(/^([-*•·▪◦‣–—o§])\s+(.*)$/);
