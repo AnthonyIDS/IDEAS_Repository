@@ -846,6 +846,8 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
       }
       if (/^([-*_])(\s*\1){2,}$/.test(t)) { tokens.push({ type: 'hr' }); return; }
       let m = t.match(/^(#{1,4})\s+(.*)$/);
+      // A Word heading that is really a labelled sentence ("Overview: This module examines ... .") stays a paragraph.
+      if (m && /^(?:\*\*)?[A-Z][^:\[\]()*]{0,40}:(?:\*\*)?\s+\S+(?:\s+\S+){5,}.*[.!?]$/.test(m[2])) { tokens.push({ type: 'p', text: m[2] }); return; }
       if (m) { tokens.push({ type: 'heading', level: Math.min(m[1].length, 3), text: m[2].replace(/^\*\*(.*)\*\*$/, '$1'), forced: true }); return; }
       const indent = (line.match(/^[ \t]*/)[0].replace(/\t/g, '    ').length);
       m = t.match(/^([-*•·▪◦‣–—o§])\s+(.*)$/);
@@ -1318,7 +1320,10 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
     });
     out.push(HR_END);
     if (cfg.classic.tail) out.push('<p>&nbsp;</p>');
-    return out.filter(Boolean).join('\n') + '\n';
+    let html = out.filter(Boolean).join('\n') + '\n';
+    // Module Overview Option 1 marks its opening "Overview:" label with <b>, as on Anthony's Module 1 page.
+    if (cfg.family === 'overview-1') html = html.replace(/<p><strong>Overview:<\/strong>/g, '<p><b>Overview:</b>');
+    return html;
   }
 
   /* Assignment Word template lines: "Image: <address>" with an optional "Alt text: ..." line after it becomes a
