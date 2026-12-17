@@ -1028,6 +1028,10 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
       }
       else if (b.type === 'hr') out.push(`${pad}${HR}`);
       else if (b.type === 'table') out.push(renderTable(b, pad));
+      // Never drop text: a heading where the layout has no place for one (such as a Step line before the
+      // first section) is kept as a small heading, and any other block with text as a paragraph.
+      else if (b.type === 'heading') out.push(`${pad}<h4><strong>${headingText(b.text)}</strong></h4>`);
+      else if (b.text) out.push(`${pad}<p>${labelled(b.text)}</p>`);
       i++;
     }
     return out.join('\n');
@@ -1373,16 +1377,32 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
   }
 
 
+  /* "...each of the following landforms:" then three or more short lines (Horn / Arête / Cirque) typed as
+     plain paragraphs: those lines become a bulleted list. */
+  function shortLineLists(tokens) {
+    const short = t => t && t.type === 'p' && t.text.trim().split(/\s+/).length <= 4 && !/[.!?:;,]$/.test(t.text.trim()) && !/https?:|\]\(/.test(t.text);
+    const out = tokens.slice();
+    for (let i = 0; i < out.length; i++) {
+      if (!(out[i].type === 'p' && /:(\*\*)?$/.test(out[i].text.trim()))) continue;
+      let j = i + 1;
+      while (out[j] && out[j].type === 'blank') j++;
+      let k = j;
+      while (short(out[k])) k++;
+      if (k - j >= 3) for (let n = j; n < k; n++) out[n] = { type: 'li', ordered: false, indent: 0, text: out[n].text.trim() };
+    }
+    return out;
+  }
+
   function convert(text, styleKey) {
     let cfg = STYLES[styleKey];
     let raw = tokenize(text);
     if (cfg.family === 'interactive') return interactiveConvert(raw);
+    // With Word heading styles (## and ### lines) in the text, a plain Title Case line (like "Horn") stays
+    // a paragraph; only those lines and known section names (Purpose, Step 1: ...) become headings.
+    if (raw.some(t => t.type === 'heading' && t.forced && t.level >= 2)) cfg = { ...cfg, trustHeadings: true };
+    raw = shortLineLists(raw);
     if (cfg.classic) return classicConvert(raw, cfg);
-    if (styleKey === 'assignment') {
-      raw = assignmentExtras(raw);
-      // With Word heading styles (## and ### lines) in the text, only those lines become headings.
-      if (raw.some(t => t.type === 'heading' && t.forced && t.level >= 2)) cfg = { ...cfg, trustHeadings: true };
-    }
+    if (styleKey === 'assignment') raw = assignmentExtras(raw);
     const input = styleKey === 'assignment' ? assignmentInput(raw) : cfg.family === 'discussion' ? discussionInput(raw) : {tokens: raw};
     const tokens = classify(input.tokens, cfg).map(t => t.type === 'assignmentBody' ? {...t, type: 'p'} : t);
     const titleTok = tokens.find(t => t.type === 'title');
