@@ -1378,9 +1378,10 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
 
 
   /* "...each of the following landforms:" then three or more short lines (Horn / Arête / Cirque) typed as
-     plain paragraphs: those lines become a bulleted list. */
+     plain paragraphs (or in a Word heading style): those lines become a bulleted list. */
   function shortLineLists(tokens) {
-    const short = t => t && t.type === 'p' && t.text.trim().split(/\s+/).length <= 4 && !/[.!?:;,]$/.test(t.text.trim()) && !/https?:|\]\(/.test(t.text);
+    // An item may also be typed in a Word heading style (## Horn), unless it is a known section name.
+    const short = t => t && (t.type === 'p' || (t.type === 'heading' && t.forced && !headingKind(t.text, {}))) && t.text.trim().split(/\s+/).length <= 4 && !/[.!?:;,]$/.test(t.text.trim()) && !/https?:|\]\(/.test(t.text);
     const out = tokens.slice();
     for (let i = 0; i < out.length; i++) {
       if (!(out[i].type === 'p' && /:(\*\*)?$/.test(out[i].text.trim()))) continue;
