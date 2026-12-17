@@ -1707,6 +1707,33 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
   const parse = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content; };
   const elementsOf = frag => Array.from(frag.childNodes).filter(n => n.nodeType === 1);
 
+  // Bullets / Numbering: Prototype-only list designs, shown just before Tables. Each uses only what Canvas keeps:
+  // <ul>/<ol>, an inline list-style-type, and the start attribute on a numbered list.
+  const LIST_GROUP = '🔢 Bullets / Numbering';
+  const LIST_SNIPPETS = [
+    ['Bullets: Disc ●', '<ul style="list-style-type: disc;">\n  <li>[First item]</li>\n  <li>[Second item]</li>\n  <li>[Third item]</li>\n</ul>'],
+    ['Bullets: Circle ○', '<ul style="list-style-type: circle;">\n  <li>[First item]</li>\n  <li>[Second item]</li>\n  <li>[Third item]</li>\n</ul>'],
+    ['Bullets: Square ■', '<ul style="list-style-type: square;">\n  <li>[First item]</li>\n  <li>[Second item]</li>\n  <li>[Third item]</li>\n</ul>'],
+    ['No bullets (plain list)', '<ul style="list-style-type: none; padding-left: 0;">\n  <li>[First item]</li>\n  <li>[Second item]</li>\n  <li>[Third item]</li>\n</ul>'],
+    ['Check mark list ✅', '<ul style="list-style-type: none; padding-left: 0.5em;">\n  <li><span aria-hidden="true">✅</span> [First item]</li>\n  <li><span aria-hidden="true">✅</span> [Second item]</li>\n  <li><span aria-hidden="true">✅</span> [Third item]</li>\n</ul>'],
+    ['Numbers: 1, 2, 3', '<ol style="list-style-type: decimal;">\n  <li>[First step]</li>\n  <li>[Second step]</li>\n  <li>[Third step]</li>\n</ol>'],
+    ['Numbers: 01, 02, 03', '<ol style="list-style-type: decimal-leading-zero;">\n  <li>[First step]</li>\n  <li>[Second step]</li>\n  <li>[Third step]</li>\n</ol>'],
+    ['Letters: a, b, c', '<ol style="list-style-type: lower-alpha;">\n  <li>[First choice]</li>\n  <li>[Second choice]</li>\n  <li>[Third choice]</li>\n</ol>'],
+    ['Letters: A, B, C', '<ol style="list-style-type: upper-alpha;">\n  <li>[First choice]</li>\n  <li>[Second choice]</li>\n  <li>[Third choice]</li>\n</ol>'],
+    ['Roman numerals: i, ii, iii', '<ol style="list-style-type: lower-roman;">\n  <li>[First part]</li>\n  <li>[Second part]</li>\n  <li>[Third part]</li>\n</ol>'],
+    ['Roman numerals: I, II, III', '<ol style="list-style-type: upper-roman;">\n  <li>[First part]</li>\n  <li>[Second part]</li>\n  <li>[Third part]</li>\n</ol>'],
+    ['Numbers starting at 4', '<ol style="list-style-type: decimal;" start="4">\n  <li>[Step 4]</li>\n  <li>[Step 5]</li>\n  <li>[Step 6]</li>\n</ol>'],
+    ['Nested: bullets with sub-bullets', '<ul style="list-style-type: disc;">\n  <li>[Main point]\n    <ul style="list-style-type: circle;">\n      <li>[Detail]</li>\n      <li>[Detail]</li>\n    </ul>\n  </li>\n  <li>[Main point]\n    <ul style="list-style-type: circle;">\n      <li>[Detail]</li>\n    </ul>\n  </li>\n</ul>'],
+    ['Nested: numbers with lettered steps', '<ol style="list-style-type: decimal;">\n  <li>[Main step]\n    <ol style="list-style-type: lower-alpha;">\n      <li>[Sub-step]</li>\n      <li>[Sub-step]</li>\n    </ol>\n  </li>\n  <li>[Main step]\n    <ol style="list-style-type: lower-alpha;">\n      <li>[Sub-step]</li>\n    </ol>\n  </li>\n</ol>'],
+    ['Nested: outline I, A, 1', '<ol style="list-style-type: upper-roman;">\n  <li>[Main topic]\n    <ol style="list-style-type: upper-alpha;">\n      <li>[Subtopic]\n        <ol style="list-style-type: decimal;">\n          <li>[Detail]</li>\n        </ol>\n      </li>\n      <li>[Subtopic]</li>\n    </ol>\n  </li>\n  <li>[Main topic]</li>\n</ol>']
+  ];
+  // Puts the list designs into the library just before Tables (or at the end if there is no Tables category).
+  function addListSnippets() {
+    const at = library.findIndex(x => /tables?$/i.test(x.group));
+    const items = LIST_SNIPPETS.map(([name, html]) => ({ group: LIST_GROUP, name, html, preview: html }));
+    library.splice(at < 0 ? library.length : at, 0, ...items);
+  }
+
   async function loadLibrary() {
     try {
       const res = await fetch('../html-code.html', { cache: 'no-store' });
@@ -1761,6 +1788,7 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
         });
       });
       if (!library.length) throw new Error('empty');
+      addListSnippets();
       renderCategories();
       try {
         const last = JSON.parse(localStorage.getItem('t2tp-snippet') || 'null');
@@ -1775,6 +1803,7 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
 
   // Short directions for snippets whose text format isn't obvious, matched to the category name.
   const SNIP_TIPS = [
+    [/bullets|numbering/i, 'Each highlighted line becomes one list item. Markers you typed (like <code>-</code>, <code>1.</code> or <code>a)</code>) are removed. In a numbered list, starting the first line with a number like <code>4.</code> continues from 4. In the Nested designs, each line ending in <code>:</code> (or, if there are none, each heading) becomes a main item, and the lines under it become its sub-items.'],
     [/request activity/i, 'Start with a heading for the title. Describe each option as <code>Option: when to choose it</code>, then put one request per line ending in its option, like <code>Find a peer-reviewed article (Library database)</code>. Words after it become the feedback.'],
     [/quick check/i, 'Highlight the question and its answers. End the correct answer with <code>*</code>, like <code>Check reliable sources *</code>.'],
     [/true\s*\/\s*false/i, 'Put each statement on its own line ending in <code>(True)</code> or <code>(False)</code>. Words after it become the feedback.'],
@@ -2011,6 +2040,100 @@ Closing note: This ungraded practice supports *Evaluate AI Outputs*, the fourth 
     if (!root) return null;
 
     if (root.tagName === 'HR') return { nodes: [root], keep: true };
+
+    // Bullets / Numbering (Prototype list designs): every highlighted line becomes a list item in the design's
+    // style. Typed markers ("-", "•", "1.", "a)") are dropped. A first line numbered 2 or more sets where a
+    // numbered list starts. Nested designs: a heading or a line ending in ":" is a main item and the lines
+    // under it are its sub-items; a highlighted list keeps its own levels.
+    if (roots.length === 1 && /^(UL|OL)$/.test(root.tagName)) {
+      const MARK = /^\s*(?:[-–—•●○■▪*✅✔☐]|\(?(?:\d{1,3}|[a-z]|[ivxlcdm]{1,6})[.)])\s+/i;
+      const items = [];
+      let src = null;
+      const add = (html, level, head) => {
+        html = html.replace(/^\s+|\s+$/g, '').replace(/^<span aria-hidden="true">[^<]{1,4}<\/span>\s*/, ''); // a check mark list's own icon
+        let num = null;
+        if (!html.startsWith('<')) {
+          num = html.match(/^\s*(\d{1,3})[.)]\s+/);
+          html = html.replace(MARK, '');
+        }
+        const text = clean(html.replace(/<[^>]+>/g, ' '));
+        if (text) items.push({ html, level, head: !!head, colon: /:$/.test(text), num: num ? +num[1] : 0, src });
+      };
+      const walk = (list, depth) => Array.from(list.children).forEach(li => {
+        if (li.tagName !== 'LI') return;
+        const first = !items.length && +(list.getAttribute('start') || 0);
+        const own = li.cloneNode(true);
+        own.querySelectorAll(':scope > ul, :scope > ol').forEach(l => l.remove());
+        add(own.innerHTML, depth);
+        if (first > 1 && items.length) items[0].num = first; // a highlighted numbered list that starts later keeps its start
+        li.querySelectorAll(':scope > ul, :scope > ol').forEach(l => walk(l, depth + 1));
+      });
+      blocks.forEach(b => {
+        src = b;
+        if (/^(UL|OL)$/.test(b.tagName)) walk(b, 0);
+        else if (isHeading(b)) add(clean(b.textContent), 0, true);
+        else b.innerHTML.split(/<br\s*\/?>/i).forEach(part => add(part, 0));
+      });
+      if (!items.length) return null;
+      // The design's list at each level: the top list, then its sub-list, then that one's sub-list.
+      const levels = [root];
+      for (let l = root; (l = l.querySelector(':scope > li > ul, :scope > li > ol'));) levels.push(l);
+      const lead = [];
+      if (levels.length > 1) {
+        // Main items and sub-items from headings and lines ending in ":", when there are any.
+        // Lines ending in ":" lead when there are any; otherwise headings do.
+        const byColon = items.some(it => it.colon);
+        const isMain = it => (byColon ? it.colon : it.head);
+        if (items.some(isMain) && items.every(it => it.level === 0)) {
+          let parent = false;
+          items.forEach(it => { if (isMain(it)) parent = true; else it.level = parent ? 1 : 0; });
+        }
+      } else {
+        // A flat list: a heading or a lead-in line ending in ":" at the top stays above the list.
+        if (items.length > 1 && (items[0].head || items[0].colon) && !/^(UL|OL)$/.test(items[0].src.tagName) && items[1].src !== items[0].src) {
+          lead.push(items.shift().src);
+        }
+      }
+      const startAt = items[0].num;
+      const liTpl = root.querySelector('li');
+      const icon = liTpl && Array.from(liTpl.children).find(c => c.tagName === 'SPAN' && c.getAttribute('aria-hidden') === 'true');
+      const makeLi = html => {
+        const li = document.createElement('li');
+        if (icon) { li.appendChild(icon.cloneNode(true)); li.appendChild(document.createTextNode(' ')); }
+        li.appendChild(parse(html));
+        return li;
+      };
+      const top = root.cloneNode(false);
+      if (top.tagName === 'OL' && startAt) { if (startAt > 1) top.setAttribute('start', String(startAt)); else top.removeAttribute('start'); }
+      const stack = [top];
+      const pad = n => document.createTextNode('\n' + '  '.repeat(n));
+      items.forEach(it => {
+        let lv = Math.min(it.level, levels.length - 1);
+        while (stack.length - 1 > lv) stack.pop();
+        while (stack.length - 1 < lv) {
+          const host = stack[stack.length - 1].lastElementChild;
+          if (!host) break;
+          const sub = levels[stack.length].cloneNode(false);
+          sub.removeAttribute('start');
+          host.appendChild(pad(stack.length * 2));
+          host.appendChild(sub);
+          stack.push(sub);
+        }
+        const list = stack[stack.length - 1];
+        list.appendChild(pad((stack.length - 1) * 2 + 1));
+        list.appendChild(makeLi(it.html));
+      });
+      // Close each list on its own line so the HTML view reads like the design's code.
+      const closeUp = (list, depth) => {
+        Array.from(list.children).forEach(li => {
+          const sub = li.querySelector(':scope > ul, :scope > ol');
+          if (sub) { closeUp(sub, depth + 1); li.appendChild(pad(depth * 2 + 1)); }
+        });
+        list.appendChild(pad(depth * 2));
+      };
+      closeUp(top, 0);
+      return { nodes: [...lead, top] };
+    }
 
     // Emoji: a single labelled emoji goes in front of the first highlighted line's words. An emoji already
     // at the start or end of that line (like the ones template headings carry) is swapped for the new one.
